@@ -46,7 +46,8 @@ def signature(record):
     h = sha256()
     for name in sorted(set(record['sources'] + record['examples'] + record['tests'])):
         data = path(name).read_bytes()
-        if name.endswith(('.py', '.cmd', '.md', '.toml')):
+        if name.endswith(('.py', '.cmd', '.md', '.toml')) or (
+                name.startswith('tests/fixtures/') and name.endswith('.json')):
             data = data.replace(b'\r\n', b'\n')
         h.update(name.encode() + b'\0' + sha256(data).digest())
     return h.hexdigest()

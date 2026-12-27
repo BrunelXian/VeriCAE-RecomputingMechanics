@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "study": "run001",
-  "hash_policy": "SHA-256 of sorted unique UTF-8 paths + NUL + binary file hashes across sources, tests and examples. Python, CMD, TOML and Markdown use LF for comparison.",
+  "hash_policy": "SHA-256 of sorted unique UTF-8 paths + NUL + binary file hashes across sources, tests and examples. Python, CMD, TOML, Markdown and test fixture JSON use LF for comparison. Inputs retain their raw bytes.",
   "records": [
     {
       "id": "TECH-0001",
@@ -948,7 +948,7 @@
       "reuse": "固定案例",
       "visibility": "公开",
       "result": "本次核对 562 个不同物理阶次及 68 个同模型别名",
-      "sha256": "38c94995c49033a930e0ed1ff9e91879e3bdb79ecdfddb1d5533a520d95b5d18"
+      "sha256": "62ac9f7d75aa33f6b298f4977f1ef21c49740efb83b08ee32c40e8b72172d862"
     },
     {
       "id": "TECH-0028",
@@ -1723,7 +1723,7 @@
       "reuse": "可按条件复用",
       "visibility": "公开",
       "result": "本次漏登记与断链负例均拒绝，连续两次正常检查结果一致",
-      "sha256": "bad8b85b07d8ca753ce7f998805359f1eb4bc824200e3c64243527127771bcaa"
+      "sha256": "d4c856da4cdf926faf529e7905bfcf3b7f1dd793ec58bbc44ffe735561bc3bed"
     },
     {
       "id": "TECH-0050",
