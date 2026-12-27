@@ -1,0 +1,251 @@
+{
+  "frozen": "2026-12-27T01:39:19.376+08:00",
+  "atol": "2e-11",
+  "meaning": "仅软件回归，对第一版已出结果锁定位置、数值与判定。不是新的科研容差或独立证据。",
+  "rows": {
+    "C1": [
+      {
+        "mu": 1,
+        "gamma": 1,
+        "delta": 0.4,
+        "n": 30,
+        "mode": 1,
+        "reference": 0.850678,
+        "center": "0.8506780403230",
+        "ok": true
+      },
+      {
+        "mu": 1,
+        "gamma": 1,
+        "delta": 0.4,
+        "n": 30,
+        "mode": 2,
+        "reference": 1.980129,
+        "center": "1.9801293093869",
+        "ok": true
+      },
+      {
+        "mu": 1,
+        "gamma": 1,
+        "delta": 0.4,
+        "n": 30,
+        "mode": 3,
+        "reference": 4.945079,
+        "center": "4.9450794018323",
+        "ok": true
+      },
+      {
+        "mu": 1,
+        "gamma": 1,
+        "delta": 0.6,
+        "n": 30,
+        "mode": 1,
+        "reference": 0.810481,
+        "center": "0.8104807475275",
+        "ok": true
+      },
+      {
+        "mu": 1,
+        "gamma": 1,
+        "delta": 0.6,
+        "n": 30,
+        "mode": 2,
+        "reference": 2.045433,
+        "center": "2.0454329838031",
+        "ok": true
+      },
+      {
+        "mu": 1,
+        "gamma": 1,
+        "delta": 0.6,
+        "n": 30,
+        "mode": 3,
+        "reference": 4.978225,
+        "center": "4.9782253439839",
+        "ok": true
+      },
+      {
+        "mu": 1,
+        "gamma": 1,
+        "delta": 0.8,
+        "n": 30,
+        "mode": 1,
+        "reference": 0.772802,
+        "center": "0.7728018204576",
+        "ok": true
+      },
+      {
+        "mu": 1,
+        "gamma": 1,
+        "delta": 0.8,
+        "n": 30,
+        "mode": 2,
+        "reference": 2.103698,
+        "center": "2.1036976106748",
+        "ok": true
+      },
+      {
+        "mu": 1,
+        "gamma": 1,
+        "delta": 0.8,
+        "n": 30,
+        "mode": 3,
+        "reference": 5.015764,
+        "center": "5.0157641102224",
+        "ok": true
+      }
+    ],
+    "C2": [
+      {
+        "mu": 0.2,
+        "gamma": 0,
+        "delta": 0,
+        "n": 46,
+        "mode": 1,
+        "reference": 1.616402,
+        "center": "1.6163996601559",
+        "ok": false
+      },
+      {
+        "mu": 0.2,
+        "gamma": 0,
+        "delta": 0,
+        "n": 46,
+        "mode": 2,
+        "reference": 4.267062,
+        "center": "4.2670615668648",
+        "ok": true
+      },
+      {
+        "mu": 0.2,
+        "gamma": 0,
+        "delta": 0,
+        "n": 46,
+        "mode": 3,
+        "reference": 7.318373,
+        "center": "7.3183726733425",
+        "ok": true
+      },
+      {
+        "mu": 0.2,
+        "gamma": 0,
+        "delta": 0,
+        "n": 46,
+        "mode": 4,
+        "reference": 10.401563,
+        "center": "10.4015626326658",
+        "ok": true
+      },
+      {
+        "mu": 0.2,
+        "gamma": 0,
+        "delta": 0,
+        "n": 46,
+        "mode": 5,
+        "reference": 13.506702,
+        "center": "13.5067022483872",
+        "ok": true
+      },
+      {
+        "mu": 0.4,
+        "gamma": 0.3,
+        "delta": 0,
+        "n": 42,
+        "mode": 1,
+        "reference": 1.42986,
+        "center": "1.4298599100336",
+        "ok": true
+      },
+      {
+        "mu": 0.4,
+        "gamma": 0.3,
+        "delta": 0,
+        "n": 42,
+        "mode": 2,
+        "reference": 3.036912,
+        "center": "3.0369108882971",
+        "ok": false
+      },
+      {
+        "mu": 0.4,
+        "gamma": 0.3,
+        "delta": 0,
+        "n": 42,
+        "mode": 3,
+        "reference": 5.234071,
+        "center": "5.2340715905163",
+        "ok": false
+      },
+      {
+        "mu": 0.4,
+        "gamma": 0.3,
+        "delta": 0,
+        "n": 42,
+        "mode": 4,
+        "reference": 8.135284,
+        "center": "8.1352840234641",
+        "ok": true
+      },
+      {
+        "mu": 0.4,
+        "gamma": 0.3,
+        "delta": 0,
+        "n": 42,
+        "mode": 5,
+        "reference": 11.195621,
+        "center": "11.1956205666095",
+        "ok": true
+      },
+      {
+        "mu": 2,
+        "gamma": 0.9,
+        "delta": 0,
+        "n": 39,
+        "mode": 1,
+        "reference": 0.818981,
+        "center": "0.8189765874641",
+        "ok": false
+      },
+      {
+        "mu": 2,
+        "gamma": 0.9,
+        "delta": 0,
+        "n": 39,
+        "mode": 2,
+        "reference": 1.620778,
+        "center": "1.6207773091499",
+        "ok": false
+      },
+      {
+        "mu": 2,
+        "gamma": 0.9,
+        "delta": 0,
+        "n": 39,
+        "mode": 3,
+        "reference": 4.826015,
+        "center": "4.8260136192351",
+        "ok": false
+      },
+      {
+        "mu": 2,
+        "gamma": 0.9,
+        "delta": 0,
+        "n": 39,
+        "mode": 4,
+        "reference": 7.913892,
+        "center": "7.9138923986273",
+        "ok": true
+      },
+      {
+        "mu": 2,
+        "gamma": 0.9,
+        "delta": 0,
+        "n": 39,
+        "mode": 5,
+        "reference": 11.039366,
+        "center": "11.0393660176680",
+        "ok": true
+      }
+    ]
+  }
+}

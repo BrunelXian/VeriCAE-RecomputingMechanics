@@ -1,0 +1,210 @@
+{
+  "B01": {
+    "corrected": {
+      "I": {
+        "abs_error": 1.4551915228366852e-11,
+        "limit": 0.0010666667666666668,
+        "observed": 106666.66666666669,
+        "ok": true,
+        "ratio": 1.0000000000000002,
+        "reference": 106666.66666666667
+      },
+      "force": {
+        "abs_error": 0.0,
+        "limit": 1.0000100000000001e-05,
+        "observed": 1000.0,
+        "ok": true,
+        "ratio": 1.0,
+        "reference": 1000.0
+      },
+      "moment": {
+        "abs_error": 0.0,
+        "limit": 0.0050000001,
+        "observed": 500000.0,
+        "ok": true,
+        "ratio": 1.0,
+        "reference": 500000.0
+      },
+      "tip": {
+        "abs_error": 1.7763568394002505e-15,
+        "limit": 5.5903571428571435e-08,
+        "observed": 5.5803571428571415,
+        "ok": true,
+        "ratio": 0.9999999999999997,
+        "reference": 5.580357142857143
+      }
+    },
+    "first_status": "failed",
+    "inferred_EI_ratio": 0.2500000000000001,
+    "injected": {
+      "I": {
+        "abs_error": 80000.0,
+        "limit": 0.0010666667666666668,
+        "observed": 26666.66666666667,
+        "ok": false,
+        "ratio": 0.25000000000000006,
+        "reference": 106666.66666666667
+      },
+      "force": {
+        "abs_error": 0.0,
+        "limit": 1.0000100000000001e-05,
+        "observed": 1000.0,
+        "ok": true,
+        "ratio": 1.0,
+        "reference": 1000.0
+      },
+      "moment": {
+        "abs_error": 0.0,
+        "limit": 0.0050000001,
+        "observed": 500000.0,
+        "ok": true,
+        "ratio": 1.0,
+        "reference": 500000.0
+      },
+      "tip": {
+        "abs_error": 16.741071428571423,
+        "limit": 5.5903571428571435e-08,
+        "observed": 22.321428571428566,
+        "ok": false,
+        "ratio": 3.9999999999999987,
+        "reference": 5.580357142857143
+      }
+    },
+    "normal": {
+      "I": {
+        "abs_error": 1.4551915228366852e-11,
+        "limit": 0.0010666667666666668,
+        "observed": 106666.66666666669,
+        "ok": true,
+        "ratio": 1.0000000000000002,
+        "reference": 106666.66666666667
+      },
+      "force": {
+        "abs_error": 0.0,
+        "limit": 1.0000100000000001e-05,
+        "observed": 1000.0,
+        "ok": true,
+        "ratio": 1.0,
+        "reference": 1000.0
+      },
+      "moment": {
+        "abs_error": 0.0,
+        "limit": 0.0050000001,
+        "observed": 500000.0,
+        "ok": true,
+        "ratio": 1.0,
+        "reference": 500000.0
+      },
+      "tip": {
+        "abs_error": 1.7763568394002505e-15,
+        "limit": 5.5903571428571435e-08,
+        "observed": 5.5803571428571415,
+        "ok": true,
+        "ratio": 0.9999999999999997,
+        "reference": 5.580357142857143
+      }
+    },
+    "recheck": "done",
+    "tasks": {
+      "changed": 3,
+      "control": 7,
+      "normal": 3
+    }
+  },
+  "B02": {
+    "T_right": {
+      "abs_error": 0.0,
+      "limit": 4.3e-08,
+      "observed": 330.0,
+      "ok": true,
+      "reference": 330.0
+    },
+    "balance": {
+      "abs_error": 1.8189894035458565e-12,
+      "limit": 1e-08,
+      "observed": 1.8189894035458565e-12,
+      "ok": true,
+      "reference": 0.0
+    },
+    "flux_left": {
+      "abs_error": 1.3642420526593924e-12,
+      "limit": 4.1000000000000004e-07,
+      "observed": 4000.0000000000014,
+      "ok": true,
+      "reference": 4000.0
+    },
+    "flux_right": {
+      "abs_error": 6.821210263296962e-13,
+      "limit": 2.1000000000000003e-07,
+      "observed": 2000.0000000000007,
+      "ok": true,
+      "reference": 2000.0
+    },
+    "max_free_residual": {
+      "abs_error": 5.5706550483591855e-12,
+      "limit": 1e-08,
+      "observed": 5.5706550483591855e-12,
+      "ok": true,
+      "reference": 0.0
+    },
+    "max_mid_error": {
+      "abs_error": 0.05859375,
+      "limit": 0.05859376,
+      "observed": 0.05859375,
+      "ok": true,
+      "reference": 0.0
+    },
+    "max_node_error": {
+      "abs_error": 0.0,
+      "limit": 1e-08,
+      "observed": 0.0,
+      "ok": true,
+      "reference": 0.0
+    }
+  },
+  "C2_comparison": "failed",
+  "C3_print_intervals": [
+    [
+      0,
+      9,
+      3
+    ],
+    [
+      9,
+      9,
+      9
+    ],
+    [
+      9,
+      9,
+      9
+    ]
+  ],
+  "recovery": {
+    "after": {
+      "compare": "done",
+      "reference": "done",
+      "solve": "done"
+    },
+    "attempts": {
+      "compare": 1,
+      "reference": 1,
+      "solve": 2
+    },
+    "before": {
+      "compare": "waiting",
+      "reference": "done",
+      "solve": "running"
+    },
+    "first_receipt_unchanged": true,
+    "interrupted": {
+      "compare": "blocked",
+      "reference": "done",
+      "solve": "interrupted"
+    },
+    "late_rejected": "inactive or obsolete instance",
+    "recomputed_same_values": true
+  },
+  "scope": "Fixed observations only. Batch IDs, random cases and process IDs remain with each rerun.",
+  "study_id": "run001"
+}

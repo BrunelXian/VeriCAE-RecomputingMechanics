@@ -1,0 +1,32 @@
+{
+  "paper": "P01",
+  "claim": "C2collision",
+  "version": 1,
+  "at": "2026-12-27T05:49:31.812+08:00",
+  "prior": "在 γ=0、p=7 时 guard_review 给出 μ 在 (0.2,0.3) 存在正二重根。尚未计算临界质量及数字化丢根序列。",
+  "question": "把临界质量比前后的相邻十进制有理数送入求解器，正根数和后续停机是否改变？连续体有无对应的碰撞？",
+  "rule": "以有理数推导 P7 判别式并证实临界点唯一，0.2 至 0.3 二分包围，取逐档向下、向上截到 k 位。对照参数 γ=0，左端理想固支，比较每侧 p=7 正根数，p=3..72 的前五根、两档阈值下六种规则的停止位置，并用独立连续体弱式判断有没有相同丢根。精度不足的根或未通过夹界明确标出。表面碰撞以相同显示值及两根区间分离为准，不推断所有连续谱。",
+  "digits": [
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    24,
+    30,
+    36
+  ],
+  "bits": 120,
+  "interval": [
+    "0.2",
+    "0.3"
+  ],
+  "gamma": "0",
+  "sources": {
+    "inputs/C2_probe.json": "074a2e185cc872a532557018609da4037b8a321ce8b2424cff7b5460a46fe257",
+    "runs/P01/joint/guard_review/receipt.json": "3a1afe050e942a1bd5132b40e284b9cab77d94e757c857297fd783093bb1cff5",
+    "runs/P01/joint/guard_review/out/details.json": "b618ccb69c546d9f70934b9246849549e466ec5475fde8e01d2a03e628adc02d",
+    "runs/P01/joint/guard_review/out/report.md": "d5f6d9e25609f49ce05ea892bba30733a08950ed66fb4e4199974f9c2d885b11"
+  }
+}

@@ -1,0 +1,2046 @@
+{
+  "paper": "P01",
+  "claim": "EXT",
+  "at": "2026-12-27T01:32:16.633+08:00",
+  "rows": [
+    {
+      "table": "3",
+      "group": "1",
+      "mode": "1",
+      "printed": "4.995742",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "1",
+      "mode": "2",
+      "printed": "8.080354",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "1",
+      "mode": "3",
+      "printed": "11.176983",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "2",
+      "mode": "1",
+      "printed": "5.043666",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "2",
+      "mode": "2",
+      "printed": "8.123404",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "2",
+      "mode": "3",
+      "printed": "11.212177",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "3",
+      "mode": "1",
+      "printed": "5.876812",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "3",
+      "mode": "2",
+      "printed": "8.971967",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "3",
+      "mode": "3",
+      "printed": "11.959541",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "4",
+      "mode": "1",
+      "printed": "3.742159",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "4",
+      "mode": "2",
+      "printed": "6.648044",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "4",
+      "mode": "3",
+      "printed": "9.679520",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "5",
+      "mode": "1",
+      "printed": "3.832191",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "5",
+      "mode": "2",
+      "printed": "6.714075",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "5",
+      "mode": "3",
+      "printed": "9.728076",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "6",
+      "mode": "1",
+      "printed": "5.003168",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "6",
+      "mode": "2",
+      "printed": "7.861698",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "6",
+      "mode": "3",
+      "printed": "10.699028",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "7",
+      "mode": "1",
+      "printed": "2.677212",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "7",
+      "mode": "2",
+      "printed": "5.319243",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "7",
+      "mode": "3",
+      "printed": "8.225463",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "8",
+      "mode": "1",
+      "printed": "2.766044",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "8",
+      "mode": "2",
+      "printed": "5.454186",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "8",
+      "mode": "3",
+      "printed": "8.316068",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "9",
+      "mode": "1",
+      "printed": "3.587605",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "9",
+      "mode": "2",
+      "printed": "6.973598",
+      "unit": "lambda"
+    },
+    {
+      "table": "3",
+      "group": "9",
+      "mode": "3",
+      "printed": "9.743540",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "1",
+      "mode": "1",
+      "printed": "2.365255",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "1",
+      "mode": "2",
+      "printed": "4.321753",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "1",
+      "mode": "3",
+      "printed": "7.046657",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "1",
+      "mode": "4",
+      "printed": "9.984168",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "1",
+      "mode": "5",
+      "printed": "13.006049",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "2",
+      "mode": "1",
+      "printed": "2.478762",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "2",
+      "mode": "2",
+      "printed": "4.361232",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "2",
+      "mode": "3",
+      "printed": "7.017856",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "2",
+      "mode": "4",
+      "printed": "9.947356",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "2",
+      "mode": "5",
+      "printed": "12.971575",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "3",
+      "mode": "1",
+      "printed": "1.735489",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "3",
+      "mode": "2",
+      "printed": "3.462256",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "3",
+      "mode": "3",
+      "printed": "6.450325",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "3",
+      "mode": "4",
+      "printed": "9.538063",
+      "unit": "lambda"
+    },
+    {
+      "table": "4",
+      "group": "3",
+      "mode": "5",
+      "printed": "12.652027",
+      "unit": "lambda"
+    },
+    {
+      "table": "5",
+      "group": "1",
+      "mode": "1",
+      "printed": "3.655457",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "1",
+      "mode": "2",
+      "printed": "22.057170",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "1",
+      "mode": "3",
+      "printed": "61.705310",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "1",
+      "mode": "4",
+      "printed": "120.906022",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "1",
+      "mode": "5",
+      "printed": "199.861952",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "2",
+      "mode": "1",
+      "printed": "4.166817",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "2",
+      "mode": "2",
+      "printed": "22.147658",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "2",
+      "mode": "3",
+      "printed": "61.737714",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "2",
+      "mode": "4",
+      "printed": "120.922563",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "2",
+      "mode": "5",
+      "printed": "199.871959",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "3",
+      "mode": "1",
+      "printed": "4.728886",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "3",
+      "mode": "2",
+      "printed": "22.260250",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "3",
+      "mode": "3",
+      "printed": "61.778194",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "3",
+      "mode": "4",
+      "printed": "120.943235",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "3",
+      "mode": "5",
+      "printed": "199.884466",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "4",
+      "mode": "1",
+      "printed": "1.617825",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "4",
+      "mode": "2",
+      "printed": "16.278070",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "4",
+      "mode": "3",
+      "printed": "50.905327",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "4",
+      "mode": "4",
+      "printed": "105.202925",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "4",
+      "mode": "5",
+      "printed": "179.234716",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "5",
+      "mode": "1",
+      "printed": "1.838580",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "5",
+      "mode": "2",
+      "printed": "16.389697",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "5",
+      "mode": "3",
+      "printed": "50.943271",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "5",
+      "mode": "4",
+      "printed": "105.221608",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "5",
+      "mode": "5",
+      "printed": "179.245759",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "6",
+      "mode": "1",
+      "printed": "2.078853",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "6",
+      "mode": "2",
+      "printed": "16.528532",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "6",
+      "mode": "3",
+      "printed": "50.990665",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "6",
+      "mode": "4",
+      "printed": "105.244957",
+      "unit": "Omega"
+    },
+    {
+      "table": "5",
+      "group": "6",
+      "mode": "5",
+      "printed": "179.259562",
+      "unit": "Omega"
+    },
+    {
+      "table": "6",
+      "group": "1",
+      "mode": "1",
+      "printed": "1.805116",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "1",
+      "mode": "2",
+      "printed": "4.531398",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "1",
+      "mode": "3",
+      "printed": "7.682833",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "2",
+      "mode": "1",
+      "printed": "1.519992",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "2",
+      "mode": "2",
+      "printed": "4.343868",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "2",
+      "mode": "3",
+      "printed": "7.542352",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "3",
+      "mode": "1",
+      "printed": "1.373710",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "3",
+      "mode": "2",
+      "printed": "4.289385",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "3",
+      "mode": "3",
+      "printed": "7.507076",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "4",
+      "mode": "1",
+      "printed": "1.180605",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "4",
+      "mode": "2",
+      "printed": "4.242897",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "4",
+      "mode": "3",
+      "printed": "7.478641",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "5",
+      "mode": "1",
+      "printed": "2.392498",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "5",
+      "mode": "2",
+      "printed": "5.375538",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "5",
+      "mode": "3",
+      "printed": "8.914100",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "6",
+      "mode": "1",
+      "printed": "1.949576",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "6",
+      "mode": "2",
+      "printed": "5.190742",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "6",
+      "mode": "3",
+      "printed": "8.804084",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "7",
+      "mode": "1",
+      "printed": "1.744152",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "7",
+      "mode": "2",
+      "printed": "5.145041",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "7",
+      "mode": "3",
+      "printed": "8.779423",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "8",
+      "mode": "1",
+      "printed": "1.485704",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "8",
+      "mode": "2",
+      "printed": "5.108415",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "8",
+      "mode": "3",
+      "printed": "8.760286",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "9",
+      "mode": "1",
+      "printed": "1.759470",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "9",
+      "mode": "2",
+      "printed": "3.493510",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "9",
+      "mode": "3",
+      "printed": "5.666955",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "10",
+      "mode": "1",
+      "printed": "1.459658",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "10",
+      "mode": "2",
+      "printed": "2.870282",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "10",
+      "mode": "3",
+      "printed": "5.298093",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "11",
+      "mode": "1",
+      "printed": "1.312503",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "11",
+      "mode": "2",
+      "printed": "2.590249",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "11",
+      "mode": "3",
+      "printed": "5.182562",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "12",
+      "mode": "1",
+      "printed": "1.122787",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "12",
+      "mode": "2",
+      "printed": "2.228088",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "12",
+      "mode": "3",
+      "printed": "5.079316",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "13",
+      "mode": "1",
+      "printed": "2.268663",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "13",
+      "mode": "2",
+      "printed": "3.648385",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "13",
+      "mode": "3",
+      "printed": "6.290136",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "14",
+      "mode": "1",
+      "printed": "1.808854",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "14",
+      "mode": "2",
+      "printed": "2.949114",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "14",
+      "mode": "3",
+      "printed": "5.974270",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "15",
+      "mode": "1",
+      "printed": "1.608437",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "15",
+      "mode": "2",
+      "printed": "2.640890",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "15",
+      "mode": "3",
+      "printed": "5.888834",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "16",
+      "mode": "1",
+      "printed": "1.363162",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "16",
+      "mode": "2",
+      "printed": "2.253207",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "16",
+      "mode": "3",
+      "printed": "5.818075",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "17",
+      "mode": "1",
+      "printed": "1.634324",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "17",
+      "mode": "2",
+      "printed": "2.779846",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "17",
+      "mode": "3",
+      "printed": "5.472032",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "18",
+      "mode": "1",
+      "printed": "1.312147",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "18",
+      "mode": "2",
+      "printed": "2.301968",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "18",
+      "mode": "3",
+      "printed": "5.214797",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "19",
+      "mode": "1",
+      "printed": "1.168702",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "19",
+      "mode": "2",
+      "printed": "2.082917",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "19",
+      "mode": "3",
+      "printed": "5.129180",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "20",
+      "mode": "1",
+      "printed": "0.991773",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "20",
+      "mode": "2",
+      "printed": "1.795562",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "20",
+      "mode": "3",
+      "printed": "5.051225",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "21",
+      "mode": "1",
+      "printed": "1.954460",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "21",
+      "mode": "2",
+      "printed": "3.048977",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "21",
+      "mode": "3",
+      "printed": "6.199473",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "22",
+      "mode": "1",
+      "printed": "1.511025",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "22",
+      "mode": "2",
+      "printed": "2.514297",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "22",
+      "mode": "3",
+      "printed": "5.939125",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "23",
+      "mode": "1",
+      "printed": "1.334368",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "23",
+      "mode": "2",
+      "printed": "2.261011",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "23",
+      "mode": "3",
+      "printed": "5.867125",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "24",
+      "mode": "1",
+      "printed": "1.124886",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "24",
+      "mode": "2",
+      "printed": "1.935209",
+      "unit": "lambda"
+    },
+    {
+      "table": "6",
+      "group": "24",
+      "mode": "3",
+      "printed": "5.807008",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "1",
+      "mode": "1",
+      "printed": "0.467440",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "1",
+      "mode": "2",
+      "printed": "1.854354",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "1",
+      "mode": "3",
+      "printed": "4.358113",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "2",
+      "mode": "1",
+      "printed": "0.755247",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "2",
+      "mode": "2",
+      "printed": "1.948854",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "2",
+      "mode": "3",
+      "printed": "4.454283",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "3",
+      "mode": "1",
+      "printed": "0.934568",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "3",
+      "mode": "2",
+      "printed": "2.182581",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "3",
+      "mode": "3",
+      "printed": "4.834589",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "4",
+      "mode": "1",
+      "printed": "0.455279",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "4",
+      "mode": "2",
+      "printed": "1.694337",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "4",
+      "mode": "3",
+      "printed": "4.290900",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "5",
+      "mode": "1",
+      "printed": "0.730454",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "5",
+      "mode": "2",
+      "printed": "1.790888",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "5",
+      "mode": "3",
+      "printed": "4.390606",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "6",
+      "mode": "1",
+      "printed": "0.893032",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "6",
+      "mode": "2",
+      "printed": "2.022673",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "6",
+      "mode": "3",
+      "printed": "4.779324",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "7",
+      "mode": "1",
+      "printed": "0.441668",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "7",
+      "mode": "2",
+      "printed": "1.583463",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "7",
+      "mode": "3",
+      "printed": "4.256810",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "8",
+      "mode": "1",
+      "printed": "0.703347",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "8",
+      "mode": "2",
+      "printed": "1.685046",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "8",
+      "mode": "3",
+      "printed": "4.358455",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "9",
+      "mode": "1",
+      "printed": "0.850076",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "9",
+      "mode": "2",
+      "printed": "1.921416",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "9",
+      "mode": "3",
+      "printed": "4.751734",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "10",
+      "mode": "1",
+      "printed": "0.461893",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "10",
+      "mode": "2",
+      "printed": "1.165266",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "10",
+      "mode": "3",
+      "printed": "2.480518",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "11",
+      "mode": "1",
+      "printed": "0.700855",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "11",
+      "mode": "2",
+      "printed": "1.197686",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "11",
+      "mode": "3",
+      "printed": "2.634190",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "12",
+      "mode": "1",
+      "printed": "0.801468",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "12",
+      "mode": "2",
+      "printed": "1.238412",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "12",
+      "mode": "3",
+      "printed": "2.891271",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "13",
+      "mode": "1",
+      "printed": "0.443598",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "13",
+      "mode": "2",
+      "printed": "1.873048",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "13",
+      "mode": "3",
+      "printed": "4.436802",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "14",
+      "mode": "1",
+      "printed": "0.712291",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "14",
+      "mode": "2",
+      "printed": "1.983125",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "14",
+      "mode": "3",
+      "printed": "4.530416",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "15",
+      "mode": "1",
+      "printed": "0.873804",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "15",
+      "mode": "2",
+      "printed": "2.248241",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "15",
+      "mode": "3",
+      "printed": "4.905603",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "16",
+      "mode": "1",
+      "printed": "0.434100",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "16",
+      "mode": "2",
+      "printed": "1.729272",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "16",
+      "mode": "3",
+      "printed": "4.345483",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "17",
+      "mode": "1",
+      "printed": "0.693283",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "17",
+      "mode": "2",
+      "printed": "1.837962",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "17",
+      "mode": "3",
+      "printed": "4.442982",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "18",
+      "mode": "1",
+      "printed": "0.843081",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "18",
+      "mode": "2",
+      "printed": "2.092539",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "18",
+      "mode": "3",
+      "printed": "4.827034",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "19",
+      "mode": "1",
+      "printed": "0.423220",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "19",
+      "mode": "2",
+      "printed": "1.621961",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "19",
+      "mode": "3",
+      "printed": "4.295470",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "20",
+      "mode": "1",
+      "printed": "0.671929",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "20",
+      "mode": "2",
+      "printed": "1.732486",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "20",
+      "mode": "3",
+      "printed": "4.395387",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "21",
+      "mode": "1",
+      "printed": "0.809974",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "21",
+      "mode": "2",
+      "printed": "1.984642",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "21",
+      "mode": "3",
+      "printed": "4.784972",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "22",
+      "mode": "1",
+      "printed": "0.439333",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "22",
+      "mode": "2",
+      "printed": "1.162500",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "22",
+      "mode": "3",
+      "printed": "2.520126",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "23",
+      "mode": "1",
+      "printed": "0.671065",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "23",
+      "mode": "2",
+      "printed": "1.184762",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "23",
+      "mode": "3",
+      "printed": "2.684893",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "24",
+      "mode": "1",
+      "printed": "0.773954",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "24",
+      "mode": "2",
+      "printed": "1.212624",
+      "unit": "lambda"
+    },
+    {
+      "table": "7",
+      "group": "24",
+      "mode": "3",
+      "printed": "2.960296",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "1",
+      "mode": "1",
+      "printed": "3.040849",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "1",
+      "mode": "2",
+      "printed": "4.467180",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "1",
+      "mode": "3",
+      "printed": "6.414410",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "1",
+      "mode": "4",
+      "printed": "9.275327",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "1",
+      "mode": "5",
+      "printed": "12.386059",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "2",
+      "mode": "1",
+      "printed": "3.212264",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "2",
+      "mode": "2",
+      "printed": "4.534256",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "2",
+      "mode": "3",
+      "printed": "6.790956",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "2",
+      "mode": "4",
+      "printed": "9.644895",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "2",
+      "mode": "5",
+      "printed": "12.718672",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "3",
+      "mode": "1",
+      "printed": "3.287363",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "3",
+      "mode": "2",
+      "printed": "4.573221",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "3",
+      "mode": "3",
+      "printed": "7.055045",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "3",
+      "mode": "4",
+      "printed": "10.025324",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "3",
+      "mode": "5",
+      "printed": "13.170195",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "4",
+      "mode": "1",
+      "printed": "3.301342",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "4",
+      "mode": "2",
+      "printed": "4.593605",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "4",
+      "mode": "3",
+      "printed": "7.193192",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "4",
+      "mode": "4",
+      "printed": "10.269813",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "4",
+      "mode": "5",
+      "printed": "13.481548",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "5",
+      "mode": "1",
+      "printed": "3.305610",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "5",
+      "mode": "2",
+      "printed": "4.606423",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "5",
+      "mode": "3",
+      "printed": "7.281878",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "5",
+      "mode": "4",
+      "printed": "10.447553",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "5",
+      "mode": "5",
+      "printed": "13.735090",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "6",
+      "mode": "1",
+      "printed": "3.306290",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "6",
+      "mode": "2",
+      "printed": "4.608634",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "6",
+      "mode": "3",
+      "printed": "7.297425",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "6",
+      "mode": "4",
+      "printed": "10.480341",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "6",
+      "mode": "5",
+      "printed": "13.785262",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "7",
+      "mode": "1",
+      "printed": "2.245640",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "7",
+      "mode": "2",
+      "printed": "3.085425",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "7",
+      "mode": "3",
+      "printed": "5.012758",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "7",
+      "mode": "4",
+      "printed": "6.909753",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "7",
+      "mode": "5",
+      "printed": "9.467826",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "8",
+      "mode": "1",
+      "printed": "2.252278",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "8",
+      "mode": "2",
+      "printed": "3.344475",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "8",
+      "mode": "3",
+      "printed": "5.185750",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "8",
+      "mode": "4",
+      "printed": "7.133266",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "8",
+      "mode": "5",
+      "printed": "9.687458",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "9",
+      "mode": "1",
+      "printed": "2.286237",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "9",
+      "mode": "2",
+      "printed": "3.552484",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "9",
+      "mode": "3",
+      "printed": "5.362055",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "9",
+      "mode": "4",
+      "printed": "7.480911",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "9",
+      "mode": "5",
+      "printed": "10.095681",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "10",
+      "mode": "1",
+      "printed": "2.361331",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "10",
+      "mode": "2",
+      "printed": "3.716708",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "10",
+      "mode": "3",
+      "printed": "5.446658",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "10",
+      "mode": "4",
+      "printed": "7.822812",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "10",
+      "mode": "5",
+      "printed": "10.503637",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "11",
+      "mode": "1",
+      "printed": "2.388664",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "11",
+      "mode": "2",
+      "printed": "3.784661",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "11",
+      "mode": "3",
+      "printed": "5.478384",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "11",
+      "mode": "4",
+      "printed": "7.989398",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "11",
+      "mode": "5",
+      "printed": "10.748348",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "12",
+      "mode": "1",
+      "printed": "2.392129",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "12",
+      "mode": "2",
+      "printed": "3.793924",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "12",
+      "mode": "3",
+      "printed": "5.482812",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "12",
+      "mode": "4",
+      "printed": "8.013382",
+      "unit": "lambda"
+    },
+    {
+      "table": "8",
+      "group": "12",
+      "mode": "5",
+      "printed": "10.786828",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "1",
+      "mode": "1",
+      "printed": "1.916690",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "1",
+      "mode": "2",
+      "printed": "4.642225",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "1",
+      "mode": "3",
+      "printed": "7.693415",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "1",
+      "mode": "4",
+      "printed": "10.742333",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "1",
+      "mode": "5",
+      "printed": "13.796984",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "2",
+      "mode": "1",
+      "printed": "2.099078",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "2",
+      "mode": "2",
+      "printed": "4.656327",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "2",
+      "mode": "3",
+      "printed": "7.696487",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "2",
+      "mode": "4",
+      "printed": "10.743459",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "2",
+      "mode": "5",
+      "printed": "13.797515",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "3",
+      "mode": "1",
+      "printed": "1.917866",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "3",
+      "mode": "2",
+      "printed": "4.557427",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "3",
+      "mode": "3",
+      "printed": "7.646115",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "3",
+      "mode": "4",
+      "printed": "10.709758",
+      "unit": "lambda"
+    },
+    {
+      "table": "9",
+      "group": "3",
+      "mode": "5",
+      "printed": "13.772349",
+      "unit": "lambda"
+    }
+  ],
+  "source": "eb9cbdfe445a51e4514da6ac63c25335a6bfcdffa57f84cbec2b6741f082435e",
+  "models": "662b455af7972915fcac28f0ead86b06453b3ad3c673d9e514925ca0a08466a5"
+}

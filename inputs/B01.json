@@ -1,0 +1,33 @@
+{
+  "paper": "B01",
+  "domain": "benchmark",
+  "claim": "B1",
+  "version": 1,
+  "frozen": "2026-12-27T01:11:20+08:00",
+  "source": "首夜手册 §6 自建工程基准，无实验标定。",
+  "params": {
+    "L": 1000,
+    "b": 20,
+    "h": 40,
+    "E": 210000,
+    "q": 1
+  },
+  "units": {
+    "L": "mm",
+    "b": "mm",
+    "h": "mm",
+    "E": "N/mm²",
+    "q": "N/mm",
+    "I": "mm⁴",
+    "tip": "mm",
+    "force": "N",
+    "moment": "N·mm"
+  },
+  "constraints": "静力，左端转角及挠度为零，右自由。小挠度 Euler–Bernoulli 梁，沿高弯曲，全长均布，比较幅值。",
+  "reference": "独立 I=bh³/12，tip=qL⁴/(8EI)，force=qL，moment=qL²/2。",
+  "n": 8,
+  "rtol": 1e-8,
+  "atol": 1e-10,
+  "error": "|值−参考| ≤ atol + rtol·|参考|。各量用各自单位，零值用绝对限。",
+  "justification": "等截面常载下精确积分 Hermite 端点及反力可达舍入精度，留出组装的数值裕度。单元内误差另外检查。"
+}

@@ -1,0 +1,18 @@
+{
+  "paper": "P01",
+  "claim": "LAG-TRANSFER",
+  "version": 1,
+  "frozen": "2026-12-27T04:42:37.428+08:00",
+  "sources": {
+    "inputs/C2_latency.json": "a872685c1cab82d6810dc31959476f8764ce35395323d5f1a7954f6b3a1df2d3",
+    "runs/P01/latency01/summary.json": "b00c0973cbb58dccdaecb7cdbad39dc8aa4674f22d08fbe8438db6991931a7e0",
+    "runs/P01/latency01/bands.json": "198fe2b3ab682cf2cdad9c25c6b5743a218c20634888e7c780d5c352e271f816",
+    "runs/P01/orders01/stats/summary.json": "7abb5a3d3d220ab73b300a521ccee8ae255140bdc0f61f49cf76a62590feb953",
+    "runs/P01/ritz01/comparison.csv": "ac912d31067ec691eb7a127a99ee32bfc455873cecf83ced924e73b348af9eb1",
+    "runs/P01/joint01/rules.csv": "e6a333bcb16861ab6e0147f1db7a06a07d9a414c0f8adf97652570900067b367",
+    "inputs/targets.json": "8b6b9b7205dd03f76181077afca3437352455a2fb632b8dd263c73eea85d3c81"
+  },
+  "origin": "已看表2，延迟回取的 224 规则中 #64 和 #69 在理想固支、统一 ε=1e−5 和 n=max输出p 时命中 15/15 加三个列标。其他表的历史对比也已看过，但尚未按这两个规则评分。属于同论文内的事后迁移，不能称盲预测。",
+  "policy": "两个候选都从最早能比较的正根开始。取同一正根序号相邻 Ω 绝对变化，连续 3 或 4 个差 ≤10^-5 时返回该段起点（决策最高幂减3或减4），表头 n 若有则取各阶输出最高幂的最大值。缺根打断，不跳步。沿用 orders01 双分支，主先验为表2所得理想 primary；both=10^9 是事先已有的大刚度备选，逐项列明。原阈值 1e−6 和不回取另作对照。统计两规则预测差异和停止后再次违例。保留每个缺值，不剔除不收敛组。三次与四次分列不择优。各阶从不使用印刷目标作停止条件。",
+  "metrics": "分别报告表3至9 共291项主分支的阈值命中与误差、相对连续体变化，及表1高阶9项、表2拟合15项，半末位规则不变。先按 p=3…128；横向仅比较相同起始方向；表格目标与阶次采用冻结的统一录入。其他表格若按同一策略无法解释，应明确该策略在该表内具有局限。"
+}

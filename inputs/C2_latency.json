@@ -1,0 +1,26 @@
+{
+  "paper": "P01",
+  "claim": "C2lag",
+  "frozen": "2026-12-27T04:40:21.534+08:00",
+  "version": 1,
+  "origin": "二审及补证已证实 p=22 命中而其上一步不满足 Ω 停机条件。主会话检查 stopping/roots.csv 发现下一个 λ 差约 9.72e−7。前五例都在 p≡3(mod 4)，可与零系数重复的两步相邻。已知表值和六格失败，属于事后解释。",
+  "question": "峰值后错取前一步或混用 λ 和 Ω，能否同时解释表2全部 15 格、n=46,42,39？",
+  "conventions": "主动扩大到四种变化量（λ、Ω 的绝对差及除以前一步的相对差），相邻 p；连续 1、2、3、4 个差满足阈值后取该串的任一步（含第一对差的前一步）。每阶从可比较的最早步起。另测只对相邻且行列式多项式不同的相邻阶差作三角检查。因原文定义与此不同，所有备选均标修改解释。",
+  "objective": "分别报告固定 ε=1e−6 的解，与所有统一实数阈值 ε≥0 下的上界和最佳见证，初始阶段只允许前128次。不得从看过参考值的拟合中宣称独立验证。对同一支持、统一规则与阈值，计算先最大化总格数、再最大化列标命中的记录。列标分别全局取输出的 p 或 p+1、停止决策点的 p 或 p+1，取本列五阶最大。允许连续 1…4 项时并查 λ 相邻差的特定例。保留每项规则最优阈值区间与尚不确定的判定。",
+  "assumptions": "原理想固支 primary 和 Kt=Kr=10^9 的 both 各评一遍。原理想先验是正文。固定近似扫描 p=3至128，按各次多项式不同正根升序，不跨过去寻找更早的前根。连续判据只许索引连续，缺根中断串。",
+  "sources": {
+    "inputs/C2.json": "4bf030543a8253318ab859402126bc9099da71cb079009126ee6bf7b6cf0ce5b",
+    "runs/P01/read01/stopping/out/six.csv": "a4e74a122f2c5b5a84ef8f0bff19e40bf2b14cb295b2fcd279df75f9d05eb6e9",
+    "runs/P01/joint01/rules.csv": "e6a333bcb16861ab6e0147f1db7a06a07d9a414c0f8adf97652570900067b367",
+    "runs/P01/orders01/order.json": "1d25f5964444c99e4cf5693fc6e553035e550c4018f153c7f07b9b5f3c321c63",
+    "runs/P01/orders01/stats/summary.json": "7abb5a3d3d220ab73b300a521ccee8ae255140bdc0f61f49cf76a62590feb953"
+  },
+  "raw": {
+    "q2g01_both": "a6bcd3eacbc59a98afb38d86f16345fd05d1de8601b58d15146cea9dd090c84c",
+    "q2g01_primary": "30a979b1cdbe66e32acc81b4fc66479ad94073e4c8bb7d021458883354d5e292",
+    "q2g02_both": "2dd0b1cdccd416bdca021b703c8f563efa86b7f3618e2bfc51e4c43ce007fdf8",
+    "q2g02_primary": "0cddc11412fbcd19a88d39ef7b32f5a89d9a4d7a85690167b9a0779f9a504262",
+    "q2g03_both": "5461c5a447f6f171c1710e9f4639402be6d2692e9fd1d909fa000b0f1ccd2810",
+    "q2g03_primary": "359d43fc51e6a8840ad14fbdef15fb600ea80e8b3475288b0c9cbdf7590eeabe"
+  }
+}

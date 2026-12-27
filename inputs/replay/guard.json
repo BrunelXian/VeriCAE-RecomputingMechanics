@@ -1,0 +1,10 @@
+{
+  "scope": "Numerical replay only. The earlier investigation and its receipts remain private.",
+  "protocol": "inputs/CHANGE_guard.json",
+  "sources": {
+    "inputs/CHANGE_guard.json": "6bad20dfdb66de2c345a75abfa28e03a7a314223d04b0fe4f28cd261df608c8a",
+    "inputs/CHANGE_streak.json": "9237d0405f2997e582c98029de982b439a305248a2a9def12b1437a56ac67c48",
+    "inputs/CHANGE_draw.json": "c51b2f9bd2d70892530d075e022fd74f80d9bfeff441fc3b23a1bfd82bd435e2",
+    "inputs/CHANGE_predict.json": "73a317532ffe6fe4c896a098051845e0f369f5a35f36aa2ed316c1b69d5d5ed7"
+  }
+}

@@ -1,0 +1,1826 @@
+{
+  "schema": 1,
+  "study": "run001",
+  "hash_policy": "SHA-256 of sorted unique UTF-8 paths + NUL + binary file hashes across sources, tests and examples. Python, CMD, TOML and Markdown use LF for comparison.",
+  "records": [
+    {
+      "id": "TECH-0001",
+      "name": "按依赖派工",
+      "area": "调度",
+      "purpose": "为可恢复的研究任务提供按依赖派工能力",
+      "entry": "src/hatchery.py:Hatchery.plan",
+      "sources": [
+        "src/hatchery.py",
+        "src/study.py",
+        "src/dispatch.py",
+        "src/cli.py",
+        "src/__init__.py"
+      ],
+      "examples": [
+        "inputs/B01.json"
+      ],
+      "tests": [
+        "tests/test_hatchery.py",
+        "tests/test_flow.py",
+        "tests/__init__.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_hatchery.py",
+      "inputs": "带任务 ID、输入版本和追加理由的依赖图",
+      "output": "每个目录独立的 SQLite 队列及票据",
+      "failure": "缺依赖、重复键或越权角色被接受",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "通用流程",
+      "adaptation": "每个研究单元独立建目录，定义角色和计算处理器",
+      "limitations": "单机事务队列，不发起模型调用",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_hatchery.py 回归通过，覆盖所列入口",
+      "sha256": "9dbcf85b0c3532c2060303cf5bf49a5b36c1fb51638652489d33106feddf6209"
+    },
+    {
+      "id": "TECH-0002",
+      "name": "核验宿主交付",
+      "area": "调度",
+      "purpose": "为可恢复的研究任务提供核验宿主交付能力",
+      "entry": "src/mission.py:collect",
+      "sources": [
+        "src/mission.py",
+        "src/host.py",
+        "src/brief.py"
+      ],
+      "examples": [
+        "inputs/B01.json"
+      ],
+      "tests": [
+        "tests/test_mission.py",
+        "tests/test_host.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_mission.py",
+      "inputs": "宿主任务单、实例、产物及原单位",
+      "output": "受理结果、摘要和签收快照",
+      "failure": "接纳错实例、越界文件或缺项交付",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库，真实派发另需宿主",
+      "scope": "通用流程",
+      "adaptation": "先登记输入和任务，由宿主真实派发再收件",
+      "limitations": "宿主身份和可见范围需外部核实",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_mission.py 回归通过，覆盖所列入口",
+      "sha256": "37de44cd08e3fafa2a1792c4865939f868457570f98ee990dd6c4b3870b505d4"
+    },
+    {
+      "id": "TECH-0003",
+      "name": "修订输入与失效传播",
+      "area": "调度",
+      "purpose": "为可恢复的研究任务提供修订输入与失效传播能力",
+      "entry": "src/hatchery.py:Hatchery.put",
+      "sources": [
+        "src/hatchery.py",
+        "src/units.py",
+        "src/study.py"
+      ],
+      "examples": [
+        "inputs/B02.json"
+      ],
+      "tests": [
+        "tests/test_revisions.py",
+        "tests/test_revised_terms.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_revisions.py",
+      "inputs": "同一逻辑输入的新版本、单位与理由",
+      "output": "失效的后继任务和可复用的旧记录",
+      "failure": "修订后仍采纳过期结果",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "通用流程",
+      "adaptation": "先声明变更影响范围再修订副本",
+      "limitations": "不自动迁移旧协议",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_revisions.py 回归通过，覆盖所列入口",
+      "sha256": "e7c194ff94ae28b7468310b1f5e792a7fe244f8dd0227d0b158eb55c11926541"
+    },
+    {
+      "id": "TECH-0004",
+      "name": "复查追加调查的依据",
+      "area": "调度",
+      "purpose": "为可恢复的研究任务提供复查追加调查的依据能力",
+      "entry": "src/renewal.py:changes",
+      "sources": [
+        "src/renewal.py",
+        "src/mission.py"
+      ],
+      "examples": [
+        "inputs/B01.json"
+      ],
+      "tests": [
+        "tests/test_premises.py",
+        "tests/test_renewal.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_premises.py",
+      "inputs": "测量引用及前后两次签收",
+      "output": "失效前提、调查建议和审阅状态",
+      "failure": "依据替换后仍沿用旧建议",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "通用流程",
+      "adaptation": "为每个调查登记触发它的测量",
+      "limitations": "研究决策和实际委派依赖宿主",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_premises.py 回归通过，覆盖所列入口",
+      "sha256": "cba68d94f987aaaecf8d1b170800b28373d13f6ce8d10a9be246459459770151"
+    },
+    {
+      "id": "TECH-0005",
+      "name": "进程中断恢复与迟交拒收",
+      "area": "调度",
+      "purpose": "为可恢复的研究任务提供进程中断恢复与迟交拒收能力",
+      "entry": "src/interruption.py:demonstrate",
+      "sources": [
+        "src/interruption.py",
+        "src/hatchery.py"
+      ],
+      "examples": [
+        "inputs/B01.json"
+      ],
+      "tests": [
+        "src/interruption.py",
+        "tests/test_hatchery.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m src.interruption",
+      "inputs": "含实例号和租期的静力梁队列",
+      "output": "领取次数、首张签收摘要、迟交结果",
+      "failure": "首张签收改变、迟交被接纳或次数偏离 1/2/1",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "通用流程",
+      "adaptation": "用新目录演练，在确认进程退出后恢复准确实例",
+      "limitations": "实测覆盖本地子进程退出，未覆盖整机断电",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次进程恢复后首项签收不变，迟交拒绝，领取次数为 1/2/1",
+      "sha256": "e4055456093b58a02577101962b3919dab4750c8ff90e30431b0bde84b9c6c79"
+    },
+    {
+      "id": "TECH-0006",
+      "name": "重建事件账本",
+      "area": "调度",
+      "purpose": "为可恢复的研究任务提供重建事件账本能力",
+      "entry": "src/ledger.py:replay",
+      "sources": [
+        "src/ledger.py",
+        "src/lineage.py",
+        "src/hatchery.py"
+      ],
+      "examples": [
+        "inputs/B01.json"
+      ],
+      "tests": [
+        "tests/test_ledger.py",
+        "tests/test_lineage.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_ledger.py",
+      "inputs": "事件序列、快照和签收链",
+      "output": "重建状态及证据引用",
+      "failure": "重放与持久化状态不符",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "通用流程",
+      "adaptation": "沿用事件格式并独立保存可信摘要",
+      "limitations": "一致性检查不能证明原始结论真实",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_ledger.py 回归通过，覆盖所列入口",
+      "sha256": "ae7aaeab675f00d82d4614cab7ba693cdd6065d617da7049234bd2c785b0b7df"
+    },
+    {
+      "id": "TECH-0007",
+      "name": "测量收件与事后重算",
+      "area": "调度",
+      "purpose": "为可恢复的研究任务提供测量收件与事后重算能力",
+      "entry": "src/measurement.py:verify",
+      "sources": [
+        "src/measurement.py",
+        "src/recheck.py",
+        "src/receipt_checks.py",
+        "src/assessment.py"
+      ],
+      "examples": [
+        "inputs/B01.json",
+        "inputs/B02.json"
+      ],
+      "tests": [
+        "tests/test_measurement.py",
+        "tests/test_receipt_checks.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_measurement.py",
+      "inputs": "任务指定的模型、网格和带单位测量",
+      "output": "逐任务核查与原协议评估",
+      "failure": "错网格、伪造观测或错方向通过",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "通用流程",
+      "adaptation": "为新处理器补登记数值检查规则",
+      "limitations": "只能复算已编码的观测量",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_measurement.py 回归通过，覆盖所列入口",
+      "sha256": "992b6858f4a2931408451dd80475fa8334f9ab820cff0be2b9cd665af99d6ee0"
+    },
+    {
+      "id": "TECH-0008",
+      "name": "校验单位与数值声明",
+      "area": "调度",
+      "purpose": "为可恢复的研究任务提供校验单位与数值声明能力",
+      "entry": "src/units.py:validate",
+      "sources": [
+        "src/units.py",
+        "src/dispatch.py"
+      ],
+      "examples": [
+        "inputs/B01.json",
+        "inputs/B02.json",
+        "inputs/C1.json"
+      ],
+      "tests": [
+        "tests/test_units.py",
+        "tests/test_numeric_window.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_units.py",
+      "inputs": "输入字段、单位拼写和数值文本",
+      "output": "通过契约的输入或明确异常",
+      "failure": "接纳不相容单位、歧义数字或非有限量",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "通用流程",
+      "adaptation": "给新观测添加输入与输出单位契约",
+      "limitations": "不提供任意量纲换算",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_units.py 回归通过，覆盖所列入口",
+      "sha256": "3981c4515f65f631ca95bff109ce3d40344063867d25462106deacb0b9df9e2a"
+    },
+    {
+      "id": "TECH-0009",
+      "name": "算静力梁端挠度与反力",
+      "area": "基准",
+      "purpose": "在可比较的工程算例中算静力梁端挠度与反力",
+      "entry": "src/beam.py:solve",
+      "sources": [
+        "src/beam.py",
+        "src/pilot.py"
+      ],
+      "examples": [
+        "inputs/B01.json"
+      ],
+      "tests": [
+        "tests/test_beam.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m src.pilot inputs/B01.json",
+      "inputs": "长度和截面 mm、弹模 N/mm²、均布载荷 N/mm",
+      "output": "挠度 mm、力 N、力矩 N·mm 和节点场",
+      "failure": "超过 B01 绝对限加相对限",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "工程基准",
+      "adaptation": "仅在相同物理假设下替换几何、载荷和网格",
+      "limitations": "线性小变形 Euler–Bernoulli 悬臂梁",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次正常挠度约 5.580357 mm，受控换宽高约 22.321429 mm",
+      "sha256": "dfd42e588aed6168c7448c6f29963ba718431de76fe99f32e634a6ddedd55340"
+    },
+    {
+      "id": "TECH-0010",
+      "name": "按异常触发调查和复测",
+      "area": "基准",
+      "purpose": "在可比较的工程算例中按异常触发调查和复测",
+      "entry": "src/study.py:react",
+      "sources": [
+        "src/study.py",
+        "src/assessment.py",
+        "src/ambiguity.py"
+      ],
+      "examples": [
+        "inputs/B01.json",
+        "inputs/AMB.json"
+      ],
+      "tests": [
+        "tests/test_assessment.py",
+        "tests/test_flow.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_assessment.py",
+      "inputs": "原协议、实测场和受控干预",
+      "output": "初判、调查、复测及独立评估",
+      "failure": "未超差即增派、吞掉首次失败或复测仍错",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "工程基准",
+      "adaptation": "为新模型声明可观测量和鉴别实验",
+      "limitations": "力与力矩一致不能排除截面方向错误",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_assessment.py 回归通过，覆盖所列入口",
+      "sha256": "eb396f534610fa52faffc0e565a8b5e26d22182e11ab15ca21278a5ce8e0be87"
+    },
+    {
+      "id": "TECH-0011",
+      "name": "算一维稳态导热",
+      "area": "基准",
+      "purpose": "在可比较的工程算例中算一维稳态导热",
+      "entry": "src/heat.py:solve",
+      "sources": [
+        "src/heat.py"
+      ],
+      "examples": [
+        "inputs/B02.json"
+      ],
+      "tests": [
+        "tests/test_heat.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_heat.py",
+      "inputs": "长度 m、导热率 W/(m·K)、源项 W/m³、温度 K",
+      "output": "节点温度 K、边界热流 W/m²",
+      "failure": "违反边界、平衡或 B02 容差",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "工程基准",
+      "adaptation": "换材料与网格后重核能量平衡",
+      "limitations": "左定温右对流且截面恒定",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_heat.py 回归通过，覆盖所列入口",
+      "sha256": "ba2525505224218b8816743ff67c2774cf5e57234b50df0482f4f37eeb3744af"
+    },
+    {
+      "id": "TECH-0012",
+      "name": "反演热参数的可行区间",
+      "area": "基准",
+      "purpose": "在可比较的工程算例中反演热参数的可行区间",
+      "entry": "src/thermometry.py:corners",
+      "sources": [
+        "src/thermometry.py",
+        "src/enclosure.py"
+      ],
+      "examples": [
+        "inputs/B02.json"
+      ],
+      "tests": [
+        "tests/test_numeric_window.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_numeric_window.py",
+      "inputs": "指定读数箱及 SI 制热边界",
+      "output": "导热率、换热系数和温度的有理界",
+      "failure": "读数约束或单调性证书不成立",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "工程基准",
+      "adaptation": "替换观测箱并重新推导消元与单调性",
+      "limitations": "读数箱写在函数中，B02 提供物理背景",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_numeric_window.py 回归通过，覆盖所列入口",
+      "sha256": "40138f24ae65666e37145528839c0eeab00e3f3ac06f09831d39d59b471dd82c"
+    },
+    {
+      "id": "TECH-0013",
+      "name": "分析载荷与根部弹簧",
+      "area": "基准",
+      "purpose": "在可比较的工程算例中分析载荷与根部弹簧",
+      "entry": "src/probe_beam.py:solve",
+      "sources": [
+        "src/probe_beam.py",
+        "src/probe.py"
+      ],
+      "examples": [
+        "inputs/B01.json",
+        "inputs/PROBE.json"
+      ],
+      "tests": [
+        "tests/test_probe_beam.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_probe_beam.py",
+      "inputs": "多项式分布载荷、根部弹簧和网格，N 与 mm",
+      "output": "位移和反力",
+      "failure": "精确载荷解与装配结果超出测试限",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "工程基准",
+      "adaptation": "按边界设定平移和转动刚度",
+      "limitations": "端部观测通常无法唯一归因",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_probe_beam.py 回归通过，覆盖所列入口",
+      "sha256": "7c4ddec48dbd911047a181439112878e86ddfe698331296189df48f29818cf3e"
+    },
+    {
+      "id": "TECH-0014",
+      "name": "选择辨识测点",
+      "area": "基准",
+      "purpose": "在可比较的工程算例中选择辨识测点",
+      "entry": "src/sensor.py:row",
+      "sources": [
+        "src/sensor.py",
+        "src/probecheck.py",
+        "src/probe.py"
+      ],
+      "examples": [
+        "inputs/PROBE.json"
+      ],
+      "tests": [
+        "tests/test_sensor.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_sensor.py",
+      "inputs": "测点坐标、通道、响应及读数精度",
+      "output": "格林函数响应与系数约束",
+      "failure": "预测区间排除独立观测或矩阵奇异",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "工程基准",
+      "adaptation": "重新给出候选载荷和测量分辨率",
+      "limitations": "只适用指定线性梁模型",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_sensor.py 回归通过，覆盖所列入口",
+      "sha256": "87fc7d03d2df8d50e8beb8973a8bde82165f6d32c6c902e1e7b8cb145b878460"
+    },
+    {
+      "id": "TECH-0015",
+      "name": "均匀悬臂梁特征根",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发均匀悬臂梁特征根",
+      "entry": "src/modal.py:roots",
+      "sources": [
+        "src/modal.py",
+        "src/study.py"
+      ],
+      "examples": [
+        "inputs/C1.json",
+        "inputs/C2.json"
+      ],
+      "tests": [
+        "tests/test_research.py",
+        "tests/test_public_replay.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_research.py",
+      "inputs": "无量纲端质量、回转半径及偏心距",
+      "output": "按阶排列的 λ＝√Ω",
+      "failure": "根次错配或检索精度不足",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "逐项重建边界并检查零端块极限",
+      "limitations": "扫描本身不保证没有漏根",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_research.py 回归通过，覆盖所列入口",
+      "sha256": "30bee3dc1285667188667a2d27c71b657277b9ed65d4082531fc5f30b691b6c9"
+    },
+    {
+      "id": "TECH-0016",
+      "name": "逐阶判定印刷值",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发逐阶判定印刷值",
+      "entry": "src/spectral_window.py:judge",
+      "sources": [
+        "src/spectral_window.py",
+        "src/modal.py",
+        "src/enclosure.py"
+      ],
+      "examples": [
+        "inputs/C1.json",
+        "inputs/C2.json"
+      ],
+      "tests": [
+        "tests/test_numeric_window.py",
+        "tests/test_public_replay.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_numeric_window.py",
+      "inputs": "印刷 λ、阶次和绝对限 5×10⁻⁷",
+      "output": "逐阶相容、超差或未决",
+      "failure": "未决被计为通过或错阶匹配",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "换论文时先冻结原表列、精度和舍入约定",
+      "limitations": "印刷相容与连续梁 Ω 精度分开统计",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次表 1 选列 9/9，表 2 选列 9/15，保留六项超差",
+      "sha256": "2e5cdc87d561c7aa062fdc4c723700892defbc980bbd9850512906f1138ad5b4"
+    },
+    {
+      "id": "TECH-0017",
+      "name": "复查均匀梁截断阶数",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发复查均匀梁截断阶数",
+      "entry": "src/series.py:scan",
+      "sources": [
+        "src/series.py"
+      ],
+      "examples": [
+        "inputs/C3.json",
+        "inputs/truncation.json"
+      ],
+      "tests": [
+        "tests/test_demo_lock.py",
+        "tests/test_series_orders.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_demo_lock.py",
+      "inputs": "位移最高幂、端参数与印刷区间",
+      "output": "各截断的区间根数分类",
+      "failure": "预期唯一根的区间无根或结论未决",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "区分项数与最高幂，独立指定截断约定",
+      "limitations": "同一印刷窗相符不能识别作者算法",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次 test_demo_lock.py 回归通过，覆盖所列入口",
+      "sha256": "10459ac3ec4882d5e5e94be8ea38e432731fa5b26a5c2cf7570974dd9a3bc1f3"
+    },
+    {
+      "id": "TECH-0018",
+      "name": "生成变截面梁有限级数",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发生成变截面梁有限级数",
+      "entry": "src/taylor.py:Expansion.determinants",
+      "sources": [
+        "src/taylor.py",
+        "src/degree.py",
+        "src/cases.py"
+      ],
+      "examples": [
+        "inputs/DEG.json"
+      ],
+      "tests": [
+        "tests/test_series_orders.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_series_orders.py",
+      "inputs": "无量纲截面比、支承、轴力和最高幂",
+      "output": "按 z＝Ω² 升幂的特征多项式",
+      "failure": "与独立构造冲突或数值条件超出范围",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "根据新系数与边界重建递推",
+      "limitations": "只表示有限截断模型",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_series_orders.py 回归通过，覆盖所列入口",
+      "sha256": "309a38fc6dadbb5a376d46ec011e4f32e29b7cda7bc3f0d6f06cca63f72b10d3"
+    },
+    {
+      "id": "TECH-0019",
+      "name": "隔离正实根与检查搜索尾部",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发隔离正实根与检查搜索尾部",
+      "entry": "src/isolation.py:isolate",
+      "sources": [
+        "src/isolation.py",
+        "src/root_tail.py"
+      ],
+      "examples": [
+        "inputs/DEG_bounds.json"
+      ],
+      "tests": [
+        "tests/test_tail.py",
+        "tests/test_series_orders.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_tail.py",
+      "inputs": "有理多项式、根数、窗口和位数",
+      "output": "互不重叠的根区间及尾部判定",
+      "failure": "聚簇仍未分开、目标阶不足或尾部未排除",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "按阶次设置搜索上界与精度",
+      "limitations": "仅限给定多项式，未决不可强行排序",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_tail.py 回归通过，覆盖所列入口",
+      "sha256": "db345579b601ffe6947b5a0cd9427f5ce82d659e5294b724af704a04120e2a26"
+    },
+    {
+      "id": "TECH-0020",
+      "name": "分派根簇加密",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发分派根簇加密",
+      "entry": "src/cluster.py:schedule",
+      "sources": [
+        "src/cluster.py",
+        "src/isolation.py"
+      ],
+      "examples": [
+        "inputs/C2_refine.json",
+        "inputs/replay/cluster.json"
+      ],
+      "tests": [
+        "tests/test_cluster.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_cluster.py",
+      "inputs": "根隔离失败证据和加密限制",
+      "output": "仅对未决根簇追加的任务与回执",
+      "failure": "已解决项重复领取或失败来源不明",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "声明哪些失败允许提高精度",
+      "limitations": "提高精度未必能分开重根",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次 test_cluster.py 回归通过，覆盖所列入口",
+      "sha256": "63de988ecf8b72b6b5013c6accad7a191cf028d52130544a8a1e5887c7f86807"
+    },
+    {
+      "id": "TECH-0021",
+      "name": "复根圆盘计数",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发复根圆盘计数",
+      "entry": "src/disk.py:count",
+      "sources": [
+        "src/disk.py"
+      ],
+      "examples": [
+        "inputs/BAND_local.json"
+      ],
+      "tests": [
+        "tests/test_physical_window.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_physical_window.py",
+      "inputs": "有限特征式、复圆心和半径",
+      "output": "圆盘根数或未决",
+      "failure": "严格计数条件不满足",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "单独选择圆盘并检查边界",
+      "limitations": "只约束所选复圆盘",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_physical_window.py 回归通过，覆盖所列入口",
+      "sha256": "a2721de4726b2eeb55e74fac533d048845f7c1d461af200dbb496fcd5657bd57"
+    },
+    {
+      "id": "TECH-0022",
+      "name": "连续梁 Ritz 频窗",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发连续梁 Ritz 频窗",
+      "entry": "src/ritz.py:certify",
+      "sources": [
+        "src/ritz.py",
+        "src/cases.py"
+      ],
+      "examples": [
+        "inputs/BAND_models.json"
+      ],
+      "tests": [
+        "tests/test_research.py",
+        "tests/test_adaptive.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_research.py",
+      "inputs": "无量纲梁模型、基底阶数、目标根序与单位",
+      "output": "λ 或 Ω 的同阶上下界",
+      "failure": "两端计数不能夹住目标阶",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "验证正性与余项假设，逐级增加基底",
+      "limitations": "模型系数误差不在数值界内",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_research.py 回归通过，覆盖所列入口",
+      "sha256": "1073f1a79264a6e9366ada757647762f80c014c0d17564ca2c9d5b4a63027407"
+    },
+    {
+      "id": "TECH-0023",
+      "name": "从模型映射到印刷表",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发从模型映射到印刷表",
+      "entry": "src/cases.py:cases",
+      "sources": [
+        "src/cases.py",
+        "src/tabledata.py",
+        "src/extended.py",
+        "src/penalty.py"
+      ],
+      "examples": [
+        "inputs/EXT.json",
+        "inputs/targets.json",
+        "inputs/PEN.json",
+        "inputs/DEG_PEN.json"
+      ],
+      "tests": [
+        "tests/test_series_orders.py",
+        "tests/test_replication.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_series_orders.py",
+      "inputs": "表号、组号、观测量及边界方案",
+      "output": "模型映射、原始值与逐组对照",
+      "failure": "缺行、单位错位或参数映射错误",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "按新论文逐表转录并独立复核参数",
+      "limitations": "表 5 使用 Ω，其他表按各自协议",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次 test_series_orders.py 回归通过，覆盖所列入口",
+      "sha256": "942a6cb3ee195647672ebd7426a04eab2ae2ab5a15524fa3353df2b8dab9b51d"
+    },
+    {
+      "id": "TECH-0024",
+      "name": "物理上界筛查",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发物理上界筛查",
+      "entry": "src/band.py:bubble",
+      "sources": [
+        "src/band.py"
+      ],
+      "examples": [
+        "inputs/BAND_models.json"
+      ],
+      "tests": [
+        "tests/test_physical_window.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_physical_window.py",
+      "inputs": "正性条件、模态序号和无量纲梁参数",
+      "output": "变分上界及单侧排除证据",
+      "failure": "候选超出上界或稳定性前提不满足",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "换模型后重新证明试函数可容许性",
+      "limitations": "未超出上界仍需同阶验证",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_physical_window.py 回归通过，覆盖所列入口",
+      "sha256": "21f6ef282aea6dd9848f984de503f0fa4eb5dd55a67c9f9475649a535dbf55be"
+    },
+    {
+      "id": "TECH-0025",
+      "name": "结合步间差与真误差窗停机",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发结合步间差与真误差窗停机",
+      "entry": "src/guard.py:certify",
+      "sources": [
+        "src/guard.py",
+        "src/guard_all.py",
+        "src/screen.py",
+        "src/ordercheck.py"
+      ],
+      "examples": [
+        "inputs/CHANGE_guard.json",
+        "inputs/replay/guard.json",
+        "inputs/CHANGE_streak.json",
+        "inputs/CHANGE_draw.json",
+        "inputs/CHANGE_predict.json",
+        "inputs/reference/streak.json"
+      ],
+      "tests": [
+        "tests/test_adaptive.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_adaptive.py",
+      "inputs": "相邻 Ω、声明误差限和惯性计数",
+      "output": "按序列选择的候选及拒收原因",
+      "failure": "候选越界或主元未决",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "分别约定步间阈值与物理误差限",
+      "limitations": "连续三次步差小也可能超差",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_adaptive.py 回归通过，覆盖所列入口",
+      "sha256": "ff8ee9cde2e9b5f2ebee7d8c7fa908bdf8c2d760433b67020ac30e8edb7d1a2f"
+    },
+    {
+      "id": "TECH-0026",
+      "name": "识别缺阶并换端重算",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发识别缺阶并换端重算",
+      "entry": "src/adaptive.py:schedule",
+      "sources": [
+        "src/adaptive.py",
+        "src/adaptive_check.py",
+        "src/guard.py",
+        "src/receipt_checks.py"
+      ],
+      "examples": [
+        "inputs/CHANGE_auto.json",
+        "inputs/BAND_models.json",
+        "inputs/CHANGE_blind.json"
+      ],
+      "tests": [
+        "tests/test_adaptive.py",
+        "tests/test_receipt_checks.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_adaptive.py",
+      "inputs": "锁定协议、158 组无量纲梁参数及缺阶清单",
+      "output": "首轮交付、失败记录和反向补算任务",
+      "failure": "缺阶不全、误收同名错方向任务或输入摘要漂移",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "新论文需重建范围和摘要，变参使用独立修订分支",
+      "limitations": "本次只复测分支和输入，不宣称重算全部 562 阶",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次测试单阶缺失、拒收错误方向和不应补发的分支",
+      "sha256": "6804cb7007fb395b8d337762e6e3f51dc8ba4b1b6240ad56b75cd544167b78e1"
+    },
+    {
+      "id": "TECH-0027",
+      "name": "重建收件与核对覆盖",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发重建收件与核对覆盖",
+      "entry": "src/adaptive_check.py:reference",
+      "sources": [
+        "src/adaptive_check.py",
+        "src/adaptive.py"
+      ],
+      "examples": [
+        "inputs/CHANGE_auto.json",
+        "inputs/BAND_models.json",
+        "inputs/replay/holdout.json",
+        "inputs/reference/bounds.json",
+        "inputs/reference/penalty.csv",
+        "tests/fixtures/known_primary.json"
+      ],
+      "tests": [
+        "tests/test_public_replay.py",
+        "tests/test_adaptive.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_public_replay.py",
+      "inputs": "按模型、变体和阶次索引的参照窗",
+      "output": "模型与物理根序集合、逐项复核数据",
+      "failure": "缺阶、重复映射或非法区间",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "另存独立参照并在求解后加入",
+      "limitations": "覆盖核对本身不能确认每个频率准确",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次核对 562 个不同物理阶次及 68 个同模型别名",
+      "sha256": "38c94995c49033a930e0ed1ff9e91879e3bdb79ecdfddb1d5533a520d95b5d18"
+    },
+    {
+      "id": "TECH-0028",
+      "name": "区分粗端和细端展开",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发区分粗端和细端展开",
+      "entry": "src/reverse.py:reverse",
+      "sources": [
+        "src/reverse.py",
+        "src/late.py",
+        "src/taylor.py"
+      ],
+      "examples": [
+        "inputs/REVERSE.json",
+        "inputs/LATE.json"
+      ],
+      "tests": [
+        "src/reverse.py",
+        "tests/test_series_orders.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -c \"from src import reverse,degree; print(reverse.reverse(next(degree.models([6])))[1])\"",
+      "inputs": "截面比、支承和端体参数",
+      "output": "变换后的物理模型及谱尺度",
+      "failure": "端体质量或刚度缩放关系不成立",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "逐一验证反向变换和原标度",
+      "limitations": "表 6 变换要求等比锥度且无轴力和地基",
+      "implementation": "已实现",
+      "validation": "接口抽验",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次表 6 首组反向变换通过内部比例校验，尺度为 6/5",
+      "sha256": "53ce421098094fc64ec31de42aba2205c1f26d84be39cd334fbbc8641a581ddc"
+    },
+    {
+      "id": "TECH-0029",
+      "name": "用 Frobenius 级数独立夹根",
+      "area": "频谱",
+      "purpose": "从物理条件和数值判据出发用 Frobenius 级数独立夹根",
+      "entry": "src/frobenius.py:brackets",
+      "sources": [
+        "src/frobenius.py"
+      ],
+      "examples": [
+        "inputs/BAND_models.json"
+      ],
+      "tests": [
+        "src/frobenius.py",
+        "tests/test_research.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -c \"from fractions import Fraction as Q; from src.frobenius import brackets; print(brackets(Q(1,5),Q(0)))\"",
+      "inputs": "表 6 截面比 2、端质量与惯量",
+      "output": "前三个变号候选有理区间",
+      "failure": "不足三个分离区间",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "新截面需另推级数和余项",
+      "limitations": "另需独立计数排除间隙漏根",
+      "implementation": "已实现",
+      "validation": "接口抽验",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次示例 m＝1/5、j＝0，得到三个分离的变号区间",
+      "sha256": "620a6db2fa6e7e1fedb761ee4a55f3b785d82650c5057d6e4db617cedb9f25ca"
+    },
+    {
+      "id": "TECH-0030",
+      "name": "跟踪有限根序跳变",
+      "area": "判别实验",
+      "purpose": "为区分不同模型解释而跟踪有限根序跳变",
+      "entry": "src/fold.py:critical",
+      "sources": [
+        "src/fold.py",
+        "src/origin.py",
+        "src/origin_precision.py"
+      ],
+      "examples": [
+        "inputs/CHANGE_origin.json",
+        "inputs/replay/origin.json",
+        "inputs/CHANGE_sample.json"
+      ],
+      "tests": [
+        "tests/test_origin.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_origin.py",
+      "inputs": "人工扰动的质量比、有限截断和候选区间",
+      "output": "临界比区间、根序和换端复核",
+      "failure": "候选根序或窗口无法确认",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "重建质量参数族及临界条件",
+      "limitations": "117 次幂试验源自表 8 人工扰动",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次 test_origin.py 回归通过，覆盖所列入口",
+      "sha256": "300ac9f6a9908eea26d834267bcceb3f7333b3cd48ad812eae4aaebc91fb234d"
+    },
+    {
+      "id": "TECH-0031",
+      "name": "辨别谱碰撞与连续模态",
+      "area": "判别实验",
+      "purpose": "为区分不同模型解释而辨别谱碰撞与连续模态",
+      "entry": "src/collision.py:critical",
+      "sources": [
+        "src/collision.py",
+        "src/root_tail.py"
+      ],
+      "examples": [
+        "inputs/C2_collision.json"
+      ],
+      "tests": [
+        "tests/test_tail.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_tail.py",
+      "inputs": "低阶有限多项式与无量纲端质量",
+      "output": "临界参数及碰撞判别",
+      "failure": "根间隙或独立连续界不支持判别",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "重新建立连续模型对照",
+      "limitations": "低阶碰撞不能外推为实际连续谱",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次 test_tail.py 回归通过，覆盖所列入口",
+      "sha256": "b791741267eb2d6f07bb60c254b52a472399d51d19ea7794b266f5da416b7460"
+    },
+    {
+      "id": "TECH-0032",
+      "name": "比较停机和报告滞后",
+      "area": "判别实验",
+      "purpose": "为区分不同模型解释而比较停机和报告滞后",
+      "entry": "src/latency.py:bands",
+      "sources": [
+        "src/latency.py",
+        "src/lag_transfer.py",
+        "src/joint.py"
+      ],
+      "examples": [
+        "inputs/C2_latency.json",
+        "inputs/C2_transfer.json",
+        "inputs/JOINT.json"
+      ],
+      "tests": [
+        "tests/test_latency.py",
+        "tests/test_joint.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_latency.py",
+      "inputs": "逐阶区间、阈值和报告位置",
+      "output": "可行阈值带与停止标签",
+      "failure": "区间不相交、缺阶或标签冲突",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "先定义首停与返回位置再留出其他表验证",
+      "limitations": "事后拟合不证明历史停机程序",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次 test_latency.py 回归通过，覆盖所列入口",
+      "sha256": "54e8ff46912d89ff4ceb30c4dff550d02c25171259bd1a36eda549d9126894e4"
+    },
+    {
+      "id": "TECH-0033",
+      "name": "构造停机规则判别工况",
+      "area": "判别实验",
+      "purpose": "为区分不同模型解释而构造停机规则判别工况",
+      "entry": "src/probe_lag.py:stop",
+      "sources": [
+        "src/probe_lag.py",
+        "src/ordercheck.py"
+      ],
+      "examples": [
+        "inputs/C2_probe.json",
+        "inputs/replay/probe_lag.json"
+      ],
+      "tests": [
+        "tests/test_probe_lag.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_probe_lag.py",
+      "inputs": "无量纲频谱、候选首停规则及质量比",
+      "output": "规则预测与可区分条件",
+      "failure": "预测区间重叠或对输入精度不稳",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "保留与原表独立的判别参数",
+      "limitations": "缺作者逐阶记录，不能据此作因果归因",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次 test_probe_lag.py 回归通过，覆盖所列入口",
+      "sha256": "cd50ed1e147591833e97458485ce694c6984b6612481799853e722099d42c812"
+    },
+    {
+      "id": "TECH-0034",
+      "name": "检验共同支承假设",
+      "area": "判别实验",
+      "purpose": "为区分不同模型解释而检验共同支承假设",
+      "entry": "src/pair.py:exclude",
+      "sources": [
+        "src/pair.py",
+        "src/flexwindow.py",
+        "src/joint.py"
+      ],
+      "examples": [
+        "inputs/C2_pair.json",
+        "inputs/JOINT_range.json",
+        "inputs/replay/pair.json"
+      ],
+      "tests": [
+        "tests/test_pair.py",
+        "tests/test_joint.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_pair.py",
+      "inputs": "表中两个频率区间与支承参数域",
+      "output": "共同支承可行性及局部边界",
+      "failure": "区间符号或覆盖无法确认",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "重建支承方程及搜索域",
+      "limitations": "局部区间的结论不能推广到所有支承",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次 test_pair.py 回归通过，覆盖所列入口",
+      "sha256": "91863f16de0fe57a2f7e873ea52de425901d91cd91c192f61ba4a51c02dfeb57"
+    },
+    {
+      "id": "TECH-0035",
+      "name": "检查端惯性候选",
+      "area": "判别实验",
+      "purpose": "为区分不同模型解释而检查端惯性候选",
+      "entry": "src/inertial.py:check_window",
+      "sources": [
+        "src/inertial.py"
+      ],
+      "examples": [
+        "inputs/C2.json"
+      ],
+      "tests": [
+        "tests/test_certificates.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_certificates.py",
+      "inputs": "端质量矩阵、阶次和印刷 λ",
+      "output": "正定条件与惯性计数结论",
+      "failure": "非半正定矩阵、主元未决或舍入不符",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "用新的端体动能重建矩阵",
+      "limitations": "只验证给定候选",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次 test_certificates.py 回归通过，覆盖所列入口",
+      "sha256": "a1ab4e6ccf1a39f57ddff092885937edc6050d5bb55e9bd539ddc9ed6d2305b5"
+    },
+    {
+      "id": "TECH-0036",
+      "name": "核验楔形梁振型残差",
+      "area": "判别实验",
+      "purpose": "为区分不同模型解释而核验楔形梁振型残差",
+      "entry": "src/shape_tail.py:solve",
+      "sources": [
+        "src/shape_tail.py",
+        "src/shape.py",
+        "src/wedge.py"
+      ],
+      "examples": [
+        "inputs/SHAPE.json",
+        "inputs/reference/wedge_print.json"
+      ],
+      "tests": [
+        "tests/test_numeric_window.py",
+        "tests/test_series_orders.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_numeric_window.py",
+      "inputs": "归一化位移、端斜率和 Ω",
+      "output": "级数余项、边界残差与敏感度",
+      "failure": "残差区间排除零或余项超限",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "换边界后重建初值与归一化",
+      "limitations": "文中楔形示例与表 8 需分开",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次 test_numeric_window.py 回归通过，覆盖所列入口",
+      "sha256": "4d3165a7ce1b23098a15946c6120ccf1452bcc25fedc93bf72bb28fdd4b12d9e"
+    },
+    {
+      "id": "TECH-0037",
+      "name": "估计振型一致性",
+      "area": "判别实验",
+      "purpose": "为区分不同模型解释而估计振型一致性",
+      "entry": "src/mac.py:loss",
+      "sources": [
+        "src/mac.py",
+        "src/wedge.py"
+      ],
+      "examples": [
+        "inputs/MAC.json"
+      ],
+      "tests": [
+        "tests/test_mac.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_mac.py",
+      "inputs": "印刷振型多项式、弱式和谱隙",
+      "output": "模态夹角和相关性界",
+      "failure": "无有效谱隙或能量界",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "按质量内积与独立谱隙重算",
+      "limitations": "单一相关性不能验证完整模型",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次回归核验弱式、相关性尺度不变性和印刷舍入界",
+      "sha256": "ff08f9b783d0e755138b58fc16a1caff254b1de2b866d68f99f9e1789a62e3f5"
+    },
+    {
+      "id": "TECH-0038",
+      "name": "有理区间显示与舍入",
+      "area": "判别实验",
+      "purpose": "为区分不同模型解释而有理区间显示与舍入",
+      "entry": "src/display.py:confirmed",
+      "sources": [
+        "src/display.py",
+        "src/display_audit.py",
+        "src/origin_precision.py"
+      ],
+      "examples": [
+        "inputs/C2.json"
+      ],
+      "tests": [
+        "tests/test_display.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_display.py",
+      "inputs": "非负有理上下界和显示位数",
+      "output": "可确定的小数位和争议标记",
+      "failure": "区间跨越舍入分界",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "先声明位数与半末位规则",
+      "limitations": "显示值不可代替原始区间",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_display.py 回归通过，覆盖所列入口",
+      "sha256": "20e8a9fca2d9c6c3274581372b269bd1c8cce4106f6770f260df154c638c544a"
+    },
+    {
+      "id": "TECH-0039",
+      "name": "从图框标定网格",
+      "area": "图表",
+      "purpose": "沿论文图表的读数和参数从图框标定网格",
+      "entry": "src/digitize.py:digitize",
+      "sources": [
+        "src/digitize.py",
+        "src/plotcheck.py"
+      ],
+      "examples": [
+        "inputs/P01.json",
+        "inputs/plot_points.json"
+      ],
+      "tests": [
+        "src/digitize.py",
+        "tests/test_field_decisions.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m src.digitize --save (\"runs/grid-\" + [guid]::NewGuid().ToString(\"N\"))",
+      "inputs": "图元坐标 pt、图框和来源摘要",
+      "output": "grid.csv 和投影标定残差",
+      "failure": "来源不符或框线残差超过半点",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "换图需重新取得可使用的顶点与轴锚点",
+      "limitations": "原文核读和图元提取仍需外部步骤",
+      "implementation": "已实现",
+      "validation": "接口抽验",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次六组图框均通过半点残差检验",
+      "sha256": "973db9d5dfff40d13af437d32b1c50c9c612acfbc604df96cbe2f749bae8e115"
+    },
+    {
+      "id": "TECH-0040",
+      "name": "复算图 6 对数轴假设",
+      "area": "图表",
+      "purpose": "沿论文图表的读数和参数复算图 6 对数轴假设",
+      "entry": "src/newedge.py:axes",
+      "sources": [
+        "src/newedge.py",
+        "src/shift.py",
+        "src/surface.py"
+      ],
+      "examples": [
+        "inputs/FIG.json",
+        "inputs/FIG_shift.json",
+        "inputs/FIG_v2.json"
+      ],
+      "tests": [
+        "tests/test_field_decisions.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_field_decisions.py",
+      "inputs": "刻度号、无量纲弹簧参数和网格映射",
+      "output": "修订坐标与新边缘点",
+      "failure": "端点越界、重复计算或原网格证据失配",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "保留原判，再独立校验刻痕",
+      "limitations": "未标端点属推断，完整分析需先生成对应队列",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次 test_field_decisions.py 回归通过，覆盖所列入口",
+      "sha256": "02491cf06fbba00e0df61e6d651bd3a9018907095b2530284395353ac3212f40"
+    },
+    {
+      "id": "TECH-0041",
+      "name": "核对网格上的变化方向",
+      "area": "图表",
+      "purpose": "沿论文图表的读数和参数核对网格上的变化方向",
+      "entry": "src/fieldcheck.py:parse",
+      "sources": [
+        "src/fieldcheck.py",
+        "src/surface.py"
+      ],
+      "examples": [
+        "inputs/FIG_grid.json"
+      ],
+      "tests": [
+        "tests/test_field_decisions.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_field_decisions.py",
+      "inputs": "整数网格、特征值区间和惯性签名",
+      "output": "共享顶点和有限差分方向",
+      "failure": "签名无效或区间重叠导致方向未决",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "先声明步长、坐标约定与预期方向",
+      "limitations": "网格方向不证明域内处处单调",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次 test_field_decisions.py 回归通过，覆盖所列入口",
+      "sha256": "6eba0c2eb849aa714fda6873e8f8c44ad168d864c464cfac3ad46ea55ccc8533"
+    },
+    {
+      "id": "TECH-0042",
+      "name": "图 4 参数反演与半径边界",
+      "area": "图表",
+      "purpose": "沿论文图表的读数和参数图 4 参数反演与半径边界",
+      "entry": "src/inverse.py:case",
+      "sources": [
+        "src/inverse.py",
+        "src/radiuscheck.py",
+        "src/nodal.py"
+      ],
+      "examples": [
+        "inputs/INV.json",
+        "inputs/NODE.json"
+      ],
+      "tests": [
+        "src/inverse.py",
+        "tests/test_certificates.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -c \"from src.inverse import case; print(case(0,0))\"",
+      "inputs": "读图区间、轴力和端质量",
+      "output": "候选参数集与弱式界",
+      "failure": "消元块非正定或采样点不全",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "重新验证消元条件并冻结观测误差",
+      "limitations": "图 4 的特定支承和正拉力假设",
+      "implementation": "已实现",
+      "validation": "接口抽验",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次只核查零载模型构造和有理矩阵子程序，未重跑全域反演",
+      "sha256": "56a0acd0284078bbd433153b028fa274556e16ecb9fb60e655581eef2f24f5a3"
+    },
+    {
+      "id": "TECH-0043",
+      "name": "打包和离线核验",
+      "area": "交付",
+      "purpose": "在交付前打包和离线核验",
+      "entry": "src/bundle.py:audit",
+      "sources": [
+        "src/bundle.py",
+        "src/brief.py"
+      ],
+      "examples": [
+        "inputs/B01.json"
+      ],
+      "tests": [
+        "tests/test_flow.py",
+        "tests/test_ledger.py",
+        "tests/test_mission.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_flow.py",
+      "inputs": "单个任务目录和已登记证据",
+      "output": "载荷清单、校验结论与交付包",
+      "failure": "路径越界、摘要不符或出现未登记证据",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "通用流程",
+      "adaptation": "先核实所有输入和允许分发范围",
+      "limitations": "导出包仍须独立保密审查",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_flow.py 回归通过，覆盖所列入口",
+      "sha256": "f45776c24a51cd91f54cba27843f314ff0eb2f74777efd4f8096852f74c5803c"
+    },
+    {
+      "id": "TECH-0044",
+      "name": "锁定复跑协议及原始字节",
+      "area": "交付",
+      "purpose": "在交付前锁定复跑协议及原始字节",
+      "entry": "src/replay_inputs.py:load",
+      "sources": [
+        "src/replay_inputs.py",
+        "src/regression.py",
+        "src/reproduce.py"
+      ],
+      "examples": [
+        "inputs/decisions.json",
+        "inputs/replay/cluster.json",
+        "inputs/replay/guard.json",
+        "inputs/replay/holdout.json",
+        "inputs/replay/origin.json",
+        "inputs/replay/pair.json",
+        "inputs/replay/probe_lag.json"
+      ],
+      "tests": [
+        "tests/test_public_replay.py",
+        "tests/test_demo_lock.py",
+        "tests/test_replication.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_public_replay.py",
+      "inputs": "模型与协议文件、已登记的 SHA-256",
+      "output": "冻结输入或版本不符异常",
+      "failure": "更换协议和清单后仍被接受",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "通用流程",
+      "adaptation": "登记新基线并保留可信仓库版本",
+      "limitations": "摘要依赖代码和初始基线可信",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次 test_public_replay.py 回归通过，覆盖所列入口",
+      "sha256": "da64394560b125a1e3f1fd9160d8db1395878ef19a1b690fdadef4be9a27b5c7"
+    },
+    {
+      "id": "TECH-0045",
+      "name": "运行离线演示与报告",
+      "area": "交付",
+      "purpose": "在交付前运行离线演示与报告",
+      "entry": "src/demo.py:run_demo",
+      "sources": [
+        "src/demo.py",
+        "src/summary_view.py",
+        "src/regression.py",
+        "src/edition.py",
+        "src/cli.py",
+        "RUN_DEMO.cmd"
+      ],
+      "examples": [
+        "inputs/B01.json",
+        "inputs/B02.json",
+        "inputs/C1.json",
+        "inputs/C2.json",
+        "inputs/C3.json"
+      ],
+      "tests": [
+        "tests/test_summary_view.py",
+        "tests/test_demo_lock.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m src.cli demo",
+      "inputs": "工程基准、论文选列与冻结断言",
+      "output": "新批次摘要、对照结果和离线页面",
+      "failure": "初次故障消失、比较状态变动或恢复失败",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "为新模型添加最小输入与逐项断言",
+      "limitations": "包含随机新工况，目录和耗时会变",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次演示保留受控失败与表 2 超差",
+      "sha256": "e3b04c031a40c8de69844227afcceb4673f2f18c754eb55a5cd01daa8f55acbd"
+    },
+    {
+      "id": "TECH-0046",
+      "name": "从主张追到公开证据",
+      "area": "交付",
+      "purpose": "在交付前从主张追到公开证据",
+      "entry": "src/catalog.py:verify",
+      "sources": [
+        "src/catalog.py",
+        "src/offline.py",
+        "src/edition.py"
+      ],
+      "examples": [
+        "inputs/P01.json"
+      ],
+      "tests": [
+        "tests/test_public_replay.py",
+        "tests/test_certificates.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m src.offline",
+      "inputs": "主张清单、文件摘要和相对链接",
+      "output": "可查验的证据链及断链报告",
+      "failure": "缺失记录、摘要错位、失效锚点或活动内容",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "通用流程",
+      "adaptation": "为每项主张写清缺失证据及范围",
+      "limitations": "静态检查不代表浏览器渲染通过",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次检查公开主张摘要及链接，包含断链负例",
+      "sha256": "29288b4fe87927e939c621bd185b58d57fc9302a4ff17d86c830b1991acfe86c"
+    },
+    {
+      "id": "TECH-0047",
+      "name": "验证单点扰动与失败判据",
+      "area": "交付",
+      "purpose": "在交付前验证单点扰动与失败判据",
+      "entry": "tools/check_public.py:probe",
+      "sources": [
+        "tools/check_public.py"
+      ],
+      "examples": [
+        "inputs/C1.json",
+        "reports/run001/checks.json"
+      ],
+      "tests": [
+        "tools/check_public.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 tools/check_public.py $summary --probe",
+      "inputs": "新生成摘要和临时改动的一阶参考值",
+      "output": "单阶异常、调查建议及签收位置",
+      "failure": "求解值变化、其他阶误报或丢失调查建议",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "替换观测对象后重新设计负对照",
+      "limitations": "只测试明确的比较规则",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次只修改首阶参考值，恰好一项异常且有调查建议",
+      "sha256": "dadba690fa9415d0bed7d6989f1af6a43af24ad51717071d12cf5573011c9f57"
+    },
+    {
+      "id": "TECH-0048",
+      "name": "由复跑摘要生成公开报告",
+      "area": "交付",
+      "purpose": "在交付前由复跑摘要生成公开报告",
+      "entry": "tools/render_report.py:main",
+      "sources": [
+        "tools/render_report.py",
+        "src/edition.py"
+      ],
+      "examples": [
+        "inputs/C1.json",
+        "inputs/C2.json",
+        "reports/run001/checks.json"
+      ],
+      "tests": [
+        "tools/render_report.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 tools/render_report.py $summary",
+      "inputs": "已核验摘要、研究编号和公开输入",
+      "output": "Markdown、离线 HTML 及证据索引",
+      "failure": "摘要未核验、断链或主张与输入不符",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "更换模板中的来源、表号和协议",
+      "limitations": "历史研究结论需人工核对出处",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次按新批次核查五个文件的内容",
+      "sha256": "f9f570fd08fefc3848d4dfe2d3d88780a2308458cc70a450be2ab637798c5eb6"
+    },
+    {
+      "id": "TECH-0049",
+      "name": "核对技术登记与变更",
+      "area": "交付",
+      "purpose": "在交付前核对技术登记与变更",
+      "entry": "tools/check_registry.py:check",
+      "sources": [
+        "tools/check_registry.py"
+      ],
+      "examples": [
+        ".codex/agents/izsha.toml"
+      ],
+      "tests": [
+        "tools/check_registry.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 tools/check_registry.py",
+      "inputs": "稳定 ID、实现、测试、示例和摘要",
+      "output": "漏登记、路径与内容一致性检查",
+      "failure": "重复 ID、缺失文件、内容变化或断链",
+      "origin": "项目自研，run001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "通用流程",
+      "adaptation": "增量核对后手工登记新技术并更新摘要",
+      "limitations": "静态关联不能证明科学结论",
+      "implementation": "已实现",
+      "validation": "回归实测",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次漏登记与断链负例均拒绝，连续两次正常检查结果一致",
+      "sha256": "bad8b85b07d8ca753ce7f998805359f1eb4bc824200e3c64243527127771bcaa"
+    },
+    {
+      "id": "TECH-0050",
+      "name": "重建有限特征式并数根",
+      "area": "独立算法",
+      "purpose": "从独立计算路径重建有限特征式并数根",
+      "entry": "tools/technology_verifier.py:series",
+      "sources": [
+        "tools/technology_verifier.py"
+      ],
+      "examples": [
+        "inputs/C1.json"
+      ],
+      "tests": [
+        "tools/technology_verifier.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 tools/technology_verifier.py",
+      "inputs": "表 1 首组端参数、位移最高幂 30 和 λ 窗口",
+      "output": "z＝λ⁴ 的有理多项式、前缀和窗内根数",
+      "failure": "前方仍有根、窗口边界为根或窗内根数偏离 1",
+      "origin": "run001 第八审数值算法移植，公开版自行回归",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "换模型需重新推导状态方程和端部条件",
+      "limitations": "历史第八审算法移植，此次为首阶自检",
+      "implementation": "已实现",
+      "validation": "接口抽验",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次原窗只有一根，人工上移 0.0001 后无根",
+      "sha256": "ff2287a89a384d953cee703b28bb0f4e7a92fdb21a8925bf8f93824b0fbf19b8"
+    },
+    {
+      "id": "TECH-0051",
+      "name": "用分段余项界核对连续根序",
+      "area": "独立算法",
+      "purpose": "从独立计算路径用分段余项界核对连续根序",
+      "entry": "tools/technology_verifier.py:pairtest",
+      "sources": [
+        "tools/technology_verifier.py"
+      ],
+      "examples": [
+        "inputs/C1.json"
+      ],
+      "tests": [
+        "tools/technology_verifier.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 tools/technology_verifier.py",
+      "inputs": "正截面、非负地基、无量纲 z 和分段试函数",
+      "output": "有理余项界修正后的上下惯性计数",
+      "failure": "试函数端迹不符、零主元或夹界计数不一致",
+      "origin": "run001 第八审数值算法移植，公开版自行回归",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "模型方法",
+      "adaptation": "核对正性、能量型和边界后再选择试点",
+      "limitations": "仅复查一个已知频窗，不继承历史版本的独立签收",
+      "implementation": "已实现",
+      "validation": "接口抽验",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "本次原窗两端计数为 0、1，两套界一致，扰动后均为 1",
+      "sha256": "ff2287a89a384d953cee703b28bb0f4e7a92fdb21a8925bf8f93824b0fbf19b8"
+    },
+    {
+      "id": "TECH-0052",
+      "name": "证明人工质量族第五阶上界",
+      "area": "独立算法",
+      "purpose": "从独立计算路径证明人工质量族第五阶上界",
+      "entry": "tools/technology_verifier.py:captest",
+      "sources": [
+        "tools/technology_verifier.py"
+      ],
+      "examples": [
+        "inputs/CHANGE_sample.json"
+      ],
+      "tests": [
+        "tools/technology_verifier.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 tools/technology_verifier.py",
+      "inputs": "表 8 人工扰动模型，μ 在 0.6671 到 0.9173",
+      "output": "多项式试空间中第五阶 λ 小于 13.2 的证据",
+      "failure": "未找到五个负主元或质量族不符",
+      "origin": "run001 第八审数值算法移植，公开版自行回归",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "run001 专项",
+      "adaptation": "换几何与支承需重建试空间和质量单调性",
+      "limitations": "只适用于此人工质量族，不能归于论文原工况",
+      "implementation": "已实现",
+      "validation": "接口抽验",
+      "reuse": "固定案例",
+      "visibility": "公开",
+      "result": "本次九次试多项式已得到五个负主元",
+      "sha256": "4176c3ac7c5b5fa3e906742b7d28c7004d1e1504d93fb4a17b87859b01fb1c87"
+    }
+  ],
+  "retired": []
+}

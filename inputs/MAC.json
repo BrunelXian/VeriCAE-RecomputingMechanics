@@ -1,0 +1,59 @@
+{
+  "paper": "P01",
+  "claim": "MAC",
+  "version": 1,
+  "frozen": "2026-12-27T03:14:46.827+08:00",
+  "origin": {
+    "page": "pp.102–104 Eq.66–79 and unnumbered mode",
+    "pdf": "7e554991c9aec93b9f7afce848720923e1dd3daa1bd57bc5457305ecf8e0946e",
+    "readback": "runs/P01/degree/degree_read/out/wedge_print.json",
+    "sha256": "839942ddf9d79ead83d851f3451fd551b60f4e11a0303fcaa45180f589ef7cf2"
+  },
+  "objective": "印刷振型与第一阶连续解相似到何种程度，能否从相似度推断模态有效？独立检查质量内积、变形能内积、Rayleigh 商、强形式残差。",
+  "exposure": "主会话已读原文、已知式(69)残差和频率。两条诊断是事后调查，不重新判定原表，不设置工程合格阈值。",
+  "model": {
+    "coordinate": "X from 0 to 1, Euler–Bernoulli transverse deflection w. derivatives in X. u(0)=1 normalization. all dimensionless. no foundation, no eccentricity or rotary mass.",
+    "stiffness": "a(u,v)=int_0^1 [(1-X/3)^3 u''v'' + (16/27)u'v']dX + 100u(0)v(0)+u'(0)v'(0)+(800/27)[u(1)v(1)+u'(1)v'(1)].",
+    "mass": "m(u,v)=int_0^1 (1-X/3)uv dX+(5/6)u(1)v(1). eigenvalue z=Omega^2=a/m.",
+    "request": "First three ordered positive modes, u(0)=1, signed. Please provide at least one polynomial representation for the first mode, with convergence/error limitations."
+  },
+  "printed": {
+    "shape": {
+      "n": 27,
+      "variable": "X",
+      "ordering": "ascending powers, 0..26, C0 factored out",
+      "coefficients": [
+        "1",
+        "16.767780",
+        "8.38389",
+        "-12.21596",
+        "-5.021388",
+        "1.619472",
+        "1.771573",
+        "0.489858",
+        "0.0757699",
+        "0.0248059",
+        "0.019772",
+        "0.0119799",
+        "0.00587826",
+        "0.00262539",
+        "0.00112961",
+        "0.000477649",
+        "0.000199575",
+        "0.0000825243",
+        "0.0000338004",
+        "0.0000137245",
+        "5.529254e-6",
+        "2.211929e-6",
+        "8.79243e-7",
+        "3.4749e-7",
+        "1.366155e-7",
+        "5.345408e-8",
+        "2.082368e-8"
+      ]
+    },
+    "omega": "5.226878",
+    "rounding": "±半末位，常量1精确，系数按各自实际显示小数处理。"
+  },
+  "metrics": "MAC_m=(m(p,u1))²/(m(p,p)m(u1,u1))，MAC_a 同理。分开报告 1−MAC、√[a(p,p)/m(p,p)] 和 Ω、能量相对误差，不用近似吻合代替验算。对印刷末位做包围或标记近似。力学一致性按余项、左右自然边界和能量分别验算。"
+}

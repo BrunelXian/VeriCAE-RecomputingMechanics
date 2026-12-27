@@ -1,0 +1,77 @@
+{
+  "name": "AMB",
+  "domain": "benchmark",
+  "at": "2026-12-27T03:28:08.147+08:00",
+  "protocol": 1,
+  "reference": {
+    "inputs/B01.json": "624138fc1860e10d7dc4ca736e1ecd0e6dd026740838488e2533b8c7d06e1440",
+    "inputs/B02.json": "cb493fed870010eb948408024a64ffbee959a42efb3754ed64d2e8586f5ea582"
+  },
+  "origin": "开发者已知 v19 质量审查的两项传热反例。以下先冻结干预和预期，再做独立复算。均为人工构造，未使用实验资料。",
+  "purpose": "检验观测通过能否确认模型参数相同。只在计算和冻结比较之后核对求解任务实际领到的输入。物理参数差异与数值误差分列。",
+  "method": "每个变体独立创建目标协议，先按原输入运行。仅改模型后再运行，保留两轮。沿用各协议中逐量容差，不按结果改变。额外对照两条解析曲线在跨中和右端的值。温度以 K、位移以 mm、面积用 mm²。原 CI 工作流不改变。",
+  "variants": [
+    {
+      "name": "equal_ends",
+      "case": "B02",
+      "n": 1,
+      "base": {
+        "T_inf": 250
+      },
+      "alternate": {
+        "k": 1
+      },
+      "intervene": {
+        "q": 31500
+      },
+      "expected": [
+        true,
+        false
+      ],
+      "extra_mesh": 2,
+      "mesh_expected": false,
+      "why": "等端温度时一个线性单元无温度梯度，当前七项不能识别 k。源强升高5%应能区分。加到两个单元应能分辨。"
+    },
+    {
+      "name": "ambient_end",
+      "case": "B02",
+      "n": 16,
+      "base": {
+        "T_inf": 370
+      },
+      "alternate": {
+        "h": 500
+      },
+      "intervene": {
+        "q": 31500
+      },
+      "expected": [
+        true,
+        false
+      ],
+      "extra_mesh": 32,
+      "mesh_expected": true,
+      "why": "端点恰等于环境温度，热流为零，所有网格均无法区分 h。源强升高5%应能区分。"
+    },
+    {
+      "name": "iso_inertia",
+      "case": "B01",
+      "n": 8,
+      "base": {},
+      "alternate": {
+        "b": 2.5,
+        "h": 80
+      },
+      "intervene": {
+        "q": 1.05
+      },
+      "expected": [
+        true,
+        true
+      ],
+      "extra_mesh": 16,
+      "mesh_expected": true,
+      "why": "惯性矩相同。位移、截面惯性矩和端力均不能分辨。增加载荷或加密网格仍不能。测面积可分辨，基准不考虑失稳和截面非线性。"
+    }
+  ]
+}

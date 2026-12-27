@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VeriCAE · run001 · Beam frequencies</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#182f36;font:16px/1.6 system-ui,sans-serif}
+main,header>div{margin:auto;width:min(1100px,92%)}header{background:#112f38;color:#fff;padding:32px 0 42px}
+header p{color:#c3dadd;max-width:740px}nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#bde7db}a{color:#006454;text-underline-offset:4px}h1,h2{line-height:1.12;letter-spacing:-.035em}
+h1{font-size:clamp(32px,5vw,58px);max-width:830px;margin:.6em 0 .32em}h2{font-size:28px}
+small,.label{font-size:13px;letter-spacing:.08em;font-weight:600}section{margin:28px 0;padding:24px;background:white;border:1px solid #d8e0dc;border-radius:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:20px}
+.cols section{margin:0}strong{font-variant-numeric:tabular-nums}b{font-size:30px}
+.scroll{overflow:auto}table{font:14px/1.5 ui-monospace,monospace;border-collapse:collapse;width:100%;text-align:right}
+td,th{padding:6px 10px;white-space:nowrap;border-bottom:1px solid #dde6e2}
+th{color:#395861;font-size:13px}.fail{color:#9c3721;background:#fff1e9}.ok{color:#006453}
+.axis{display:grid;grid-template-columns:120px 1fr 92px;align-items:center;gap:12px;font:14px/1.6 ui-monospace,monospace;margin:6px 0}
+.rail{position:relative;height:26px;background:#eff3f3;border-radius:3px}
+.window{position:absolute;left:45%;width:10%;height:100%;background:#d1e9df}
+.zero{position:absolute;left:50%;width:1px;height:100%;background:#41575f}
+.mark{position:absolute;top:7px;height:12px;background:#a83b26;border-radius:2px}
+.val{text-align:right}footer{margin:34px 0 60px}p{max-width:86ch}
+@media(max-width:600px){.axis{grid-template-columns:78px 1fr 64px;gap:5px;font-size:11px}section{padding:14px}}
+@media print{body{background:white}header{color:#17343c;background:white}header p,nav a{color:#17343c}tr,.axis{break-inside:avoid}.scroll{overflow:visible}table{font-size:10px}td,th{padding:4px}}
+</style></head>
+<body><header><div><small>VERICAE &nbsp; / &nbsp; run001 &nbsp; / &nbsp; COMPUTATIONAL MECHANICS</small>
+<h1>Six frequencies fall outside the printed precision</h1>
+<p>Independent calculation of a cantilever with a rigid end body. All nine selected Table 1 values agree.
+Six of fifteen Table 2 values differ. The original stopping history is unknown.</p>
+<nav><a href="#C2">Table 2</a><a href="#C1">Table 1</a><a href="#controls">Controls</a>
+<a href="REPORT.md">Report</a><a href="../../README.zh-CN.md" lang="zh">中文复跑</a></nav></div></header>
+<main><section><div class="label">P01 &nbsp; / &nbsp; TABLE 2</div><h2>Five below, one above</h2>
+<p>Signed residuals for the six discrepancies in millionths of λ = √Ω. Each label gives μ and mode.
+The pale green band spans the acceptable range of ±0.5. Full horizontal scale −5 to +5.</p>
+<div class="axis"><span>μ 0.2 · 1</span><div class="rail" aria-hidden="true"><span class="window"></span><span class="zero"></span><span class="mark" style="left:26.60156%;width:23.39844%"></span></div><span class="val">-2.3398</span></div><div class="axis"><span>μ 0.4 · 2</span><div class="rail" aria-hidden="true"><span class="window"></span><span class="zero"></span><span class="mark" style="left:38.88297%;width:11.11703%"></span></div><span class="val">-1.1117</span></div><div class="axis"><span>μ 0.4 · 3</span><div class="rail" aria-hidden="true"><span class="window"></span><span class="zero"></span><span class="mark" style="left:50.00000%;width:5.90516%"></span></div><span class="val">+0.5905</span></div><div class="axis"><span>μ 2 · 1</span><div class="rail" aria-hidden="true"><span class="window"></span><span class="zero"></span><span class="mark" style="left:5.87464%;width:44.12536%"></span></div><span class="val">-4.4125</span></div><div class="axis"><span>μ 2 · 2</span><div class="rail" aria-hidden="true"><span class="window"></span><span class="zero"></span><span class="mark" style="left:43.09150%;width:6.90850%"></span></div><span class="val">-0.6909</span></div><div class="axis"><span>μ 2 · 3</span><div class="rail" aria-hidden="true"><span class="window"></span><span class="zero"></span><span class="mark" style="left:36.19235%;width:13.80765%"></span></div><span class="val">-1.3808</span></div>
+<p>At μ = 2, γ = 0.9, the first mode has the largest absolute residual. The error criterion
+compares computed minus printed λ. It differs from the paper’s convergence test on Ω.</p></section>
+<section id="C2"><h2>Table 2 · 9/15 inside</h2>
+        <div class="scroll"><table><thead><tr><th>μ</th><th>γ</th><th>δ</th><th>n</th>
+        <th>Mode</th><th>Printed</th><th>Computed</th><th>Δ × 10⁶</th><th>Window</th></tr></thead>
+        <tbody><tr class="fail"><td>0.2</td><td>0</td><td>0</td><td>46</td><td>1</td><td>1.616402</td><td>1.616399660156</td><td>-2.339844</td><td>below</td></tr><tr class="ok"><td>0.2</td><td>0</td><td>0</td><td>46</td><td>2</td><td>4.267062</td><td>4.267061566865</td><td>-0.433135</td><td>inside</td></tr><tr class="ok"><td>0.2</td><td>0</td><td>0</td><td>46</td><td>3</td><td>7.318373</td><td>7.318372673342</td><td>-0.326658</td><td>inside</td></tr><tr class="ok"><td>0.2</td><td>0</td><td>0</td><td>46</td><td>4</td><td>10.401563</td><td>10.401562632666</td><td>-0.367334</td><td>inside</td></tr><tr class="ok"><td>0.2</td><td>0</td><td>0</td><td>46</td><td>5</td><td>13.506702</td><td>13.506702248387</td><td>+0.248387</td><td>inside</td></tr><tr class="ok"><td>0.4</td><td>0.3</td><td>0</td><td>42</td><td>1</td><td>1.429860</td><td>1.429859910034</td><td>-0.089966</td><td>inside</td></tr><tr class="fail"><td>0.4</td><td>0.3</td><td>0</td><td>42</td><td>2</td><td>3.036912</td><td>3.036910888297</td><td>-1.111703</td><td>below</td></tr><tr class="fail"><td>0.4</td><td>0.3</td><td>0</td><td>42</td><td>3</td><td>5.234071</td><td>5.234071590516</td><td>+0.590516</td><td>above</td></tr><tr class="ok"><td>0.4</td><td>0.3</td><td>0</td><td>42</td><td>4</td><td>8.135284</td><td>8.135284023464</td><td>+0.023464</td><td>inside</td></tr><tr class="ok"><td>0.4</td><td>0.3</td><td>0</td><td>42</td><td>5</td><td>11.195621</td><td>11.195620566610</td><td>-0.433390</td><td>inside</td></tr><tr class="fail"><td>2</td><td>0.9</td><td>0</td><td>39</td><td>1</td><td>0.818981</td><td>0.818976587464</td><td>-4.412536</td><td>below</td></tr><tr class="fail"><td>2</td><td>0.9</td><td>0</td><td>39</td><td>2</td><td>1.620778</td><td>1.620777309150</td><td>-0.690850</td><td>below</td></tr><tr class="fail"><td>2</td><td>0.9</td><td>0</td><td>39</td><td>3</td><td>4.826015</td><td>4.826013619235</td><td>-1.380765</td><td>below</td></tr><tr class="ok"><td>2</td><td>0.9</td><td>0</td><td>39</td><td>4</td><td>7.913892</td><td>7.913892398627</td><td>+0.398627</td><td>inside</td></tr><tr class="ok"><td>2</td><td>0.9</td><td>0</td><td>39</td><td>5</td><td>11.039366</td><td>11.039366017668</td><td>+0.017668</td><td>inside</td></tr></tbody></table></div>
+        <p><a href="../../inputs/C2.json">Protocol and values</a> ·
+        <a href="frequencies.csv">Full precision and interval endpoints</a></p></section><section id="C1"><h2>Table 1 · n = 30 · 9/9 inside</h2>
+        <div class="scroll"><table><thead><tr><th>μ</th><th>γ</th><th>δ</th><th>n</th>
+        <th>Mode</th><th>Printed</th><th>Computed</th><th>Δ × 10⁶</th><th>Window</th></tr></thead>
+        <tbody><tr class="ok"><td>1</td><td>1</td><td>0.4</td><td>30</td><td>1</td><td>0.850678</td><td>0.850678040323</td><td>+0.040323</td><td>inside</td></tr><tr class="ok"><td>1</td><td>1</td><td>0.4</td><td>30</td><td>2</td><td>1.980129</td><td>1.980129309387</td><td>+0.309387</td><td>inside</td></tr><tr class="ok"><td>1</td><td>1</td><td>0.4</td><td>30</td><td>3</td><td>4.945079</td><td>4.945079401832</td><td>+0.401832</td><td>inside</td></tr><tr class="ok"><td>1</td><td>1</td><td>0.6</td><td>30</td><td>1</td><td>0.810481</td><td>0.810480747528</td><td>-0.252472</td><td>inside</td></tr><tr class="ok"><td>1</td><td>1</td><td>0.6</td><td>30</td><td>2</td><td>2.045433</td><td>2.045432983803</td><td>-0.016197</td><td>inside</td></tr><tr class="ok"><td>1</td><td>1</td><td>0.6</td><td>30</td><td>3</td><td>4.978225</td><td>4.978225343984</td><td>+0.343984</td><td>inside</td></tr><tr class="ok"><td>1</td><td>1</td><td>0.8</td><td>30</td><td>1</td><td>0.772802</td><td>0.772801820458</td><td>-0.179542</td><td>inside</td></tr><tr class="ok"><td>1</td><td>1</td><td>0.8</td><td>30</td><td>2</td><td>2.103698</td><td>2.103697610675</td><td>-0.389325</td><td>inside</td></tr><tr class="ok"><td>1</td><td>1</td><td>0.8</td><td>30</td><td>3</td><td>5.015764</td><td>5.015764110222</td><td>+0.110222</td><td>inside</td></tr></tbody></table></div>
+        <p><a href="../../inputs/C1.json">Protocol and values</a> ·
+        <a href="frequencies.csv">Full precision and interval endpoints</a></p></section>
+<div class="cols" id="controls"><section><div class="label">B01 &nbsp; / &nbsp; KNOWN FAULT</div><h2>Four times the deflection</h2>
+<b>5.580357 → 22.321429</b> mm
+<p>Exchanging section width and height reduces bending stiffness to one quarter.
+Reaction force and moment stay at 1,000 N and 500,000 N·mm. The original comparison stays failed.
+Investigation and repair increase the queue from three to seven tasks. The new check recovers 5.580357 mm.</p></section>
+<section><div class="label">REC &nbsp; / &nbsp; ACTUAL WORKER EXIT</div><h2>Only one task retried</h2>
+<b>1 · 2 · 1</b> attempts<p>The worker exits before submission.
+The restarted process reuses the reference, retries the solver and compares once.
+It refuses the late delivery. A separate steady conduction case reaches 330 K at the right end.</p>
+<a href="checks.json">Read checks and decisions</a></section></div>
+<footer><p>Source · Hsin-Yi Lai, C. K. Chen, Jung-Chang Hsu, CMES 34(1), 2008, p. 105, Present.
+DOI 10.3970/cmes.2008.034.087. Table 1 includes three extension observations at δ = 0.8.</p>
+<p><a href="../../inputs/P01.json">Model and provenance</a> · <a href="claims.json">Evidence map</a> ·
+<a href="../../README.md">Run locally</a></p></footer></main></body></html>

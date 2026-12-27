@@ -1,0 +1,212 @@
+{
+  "claims": [
+    {
+      "chain": {
+        "comparison": [
+          "reports/run001/frequencies.csv",
+          "tools/check_public.py"
+        ],
+        "inputs": [
+          "inputs/C1.json"
+        ],
+        "program": [
+          "src/modal.py",
+          "src/study.py",
+          "src/demo.py"
+        ],
+        "protocol": [
+          "inputs/C1.json"
+        ],
+        "raw": [],
+        "review": [],
+        "run": [],
+        "source": [
+          "inputs/P01.json"
+        ]
+      },
+      "domain": "paper",
+      "interpretation": "All nine selected frequencies are compatible at the displayed precision.",
+      "key": "C1",
+      "limits": "Only three modes per group. The lead reader saw the table.",
+      "location": "Lai et al. (2008), p. 105, Present",
+      "missing": {
+        "raw": "Raw receipts are generated under the new batch. Only selected outputs are published.",
+        "review": "No independent scientific sign-off is claimed for this public edition.",
+        "run": "Run the local demo to create a fresh batch."
+      },
+      "scope": "Two primary groups plus one extension",
+      "status": "supported",
+      "title": "Table 1, n=30"
+    },
+    {
+      "chain": {
+        "comparison": [
+          "reports/run001/frequencies.csv",
+          "tools/check_public.py"
+        ],
+        "inputs": [
+          "inputs/C2.json"
+        ],
+        "program": [
+          "src/modal.py",
+          "src/study.py",
+          "src/demo.py"
+        ],
+        "protocol": [
+          "inputs/C2.json"
+        ],
+        "raw": [],
+        "review": [],
+        "run": [],
+        "source": [
+          "inputs/P01.json"
+        ]
+      },
+      "domain": "paper",
+      "interpretation": "Nine of fifteen frequencies are compatible. Six differ.",
+      "key": "C2",
+      "limits": "The authors’ per-mode stopping trace is unavailable.",
+      "location": "Lai et al. (2008), p. 105, Present",
+      "missing": {
+        "raw": "Raw receipts are generated under the new batch. Only selected outputs are published.",
+        "review": "No independent scientific sign-off is claimed for this public edition.",
+        "run": "Run the local demo to create a fresh batch."
+      },
+      "scope": "Five modes per group",
+      "status": "partial",
+      "title": "Table 2, three parameter groups"
+    },
+    {
+      "chain": {
+        "comparison": [
+          "reports/run001/checks.json",
+          "tools/check_public.py"
+        ],
+        "inputs": [
+          "inputs/B01.json"
+        ],
+        "program": [
+          "src/beam.py",
+          "src/study.py",
+          "src/demo.py"
+        ],
+        "protocol": [
+          "inputs/B01.json"
+        ],
+        "raw": [],
+        "review": [],
+        "run": [],
+        "source": [
+          "inputs/B01.json"
+        ]
+      },
+      "domain": "benchmark",
+      "interpretation": "Tip deflection quadruples while force and moment balance. A separate correction passes.",
+      "key": "B01",
+      "limits": "Linear Euler–Bernoulli bending with a prescribed uniform load.",
+      "location": "inputs/B01.json",
+      "missing": {
+        "raw": "Raw receipts are generated under the new batch. Only selected outputs are published.",
+        "review": "No independent scientific sign-off is claimed for this public edition.",
+        "run": "Run the local demo to create a fresh batch."
+      },
+      "scope": "Known section swap",
+      "status": "tested",
+      "title": "Static beam"
+    },
+    {
+      "chain": {
+        "comparison": [
+          "reports/run001/checks.json",
+          "tools/check_public.py"
+        ],
+        "inputs": [
+          "inputs/B02.json"
+        ],
+        "program": [
+          "src/heat.py",
+          "src/study.py",
+          "src/demo.py"
+        ],
+        "protocol": [
+          "inputs/B02.json"
+        ],
+        "raw": [],
+        "review": [],
+        "run": [],
+        "source": [
+          "inputs/B02.json"
+        ]
+      },
+      "domain": "benchmark",
+      "interpretation": "The computed right temperature matches 330 K. Heat fluxes balance the source.",
+      "key": "B02",
+      "limits": "Constant conductivity and a prescribed convection boundary.",
+      "location": "inputs/B02.json",
+      "missing": {
+        "raw": "Raw receipts are generated under the new batch. Only selected outputs are published.",
+        "review": "No independent scientific sign-off is claimed for this public edition.",
+        "run": "Run the local demo to create a fresh batch."
+      },
+      "scope": "One-dimensional steady heat transfer",
+      "status": "tested",
+      "title": "Steady conduction"
+    },
+    {
+      "chain": {
+        "comparison": [
+          "reports/run001/checks.json",
+          "tools/check_public.py"
+        ],
+        "inputs": [
+          "inputs/B01.json"
+        ],
+        "program": [
+          "src/interruption.py",
+          "src/study.py",
+          "src/demo.py"
+        ],
+        "protocol": [
+          "inputs/B01.json"
+        ],
+        "raw": [],
+        "review": [],
+        "run": [],
+        "source": [
+          "inputs/B01.json"
+        ]
+      },
+      "domain": "workflow",
+      "interpretation": "Reference accepted once. Only the solver retries, and a late delivery is rejected.",
+      "key": "REC",
+      "limits": "This tests process loss. Power failure and media damage are outside scope.",
+      "location": "inputs/B01.json",
+      "missing": {
+        "raw": "Raw receipts are generated under the new batch. Only selected outputs are published.",
+        "review": "No independent scientific sign-off is claimed for this public edition.",
+        "run": "Run the local demo to create a fresh batch."
+      },
+      "scope": "Local worker exit",
+      "status": "tested",
+      "title": "Restart before submission"
+    }
+  ],
+  "files": {
+    "inputs/B01.json": "624138fc1860e10d7dc4ca736e1ecd0e6dd026740838488e2533b8c7d06e1440",
+    "inputs/B02.json": "cb493fed870010eb948408024a64ffbee959a42efb3754ed64d2e8586f5ea582",
+    "inputs/C1.json": "cbb034c3d79d25b18a2b6e0cc5d0fb473c125b8c7d5afdacbc5915dd2ce4a425",
+    "inputs/C2.json": "4bf030543a8253318ab859402126bc9099da71cb079009126ee6bf7b6cf0ce5b",
+    "inputs/P01.json": "c0b15da6c7479442fbe28337b9357b7ab3bcde53f879e10e0c2d8b726dfb72be",
+    "reports/run001/checks.json": "d4feec06898a0602cff4d127b0d03c022dacd89beca5b60fd66b54baf56cfacb",
+    "reports/run001/frequencies.csv": "c5db1df72da7a6d7e974a7725e2c8a2a59dcae257d8018bf3c90727d1c1b8d9a",
+    "src/beam.py": "34742c8b41d7b43e2054e53db6c6d3526a218001a5688181a97524e528c99559",
+    "src/demo.py": "64e4bed50ad5960fea9be9cb76db291b759fdbfd0ba980af726bb9a0fae698c6",
+    "src/heat.py": "899bf64582435f223bdbe5261bef1ef7c935a87b3704cee26ad67584770f9913",
+    "src/interruption.py": "b68e66b99b5758065d5523680db2e10f7fc73e3138e904a06eed29deccd69a6f",
+    "src/modal.py": "d2c1bd13c7edfd0d3c251d2b8efa911112a0db2dd31c0fbf176cda99d7263e10",
+    "src/study.py": "18533fa5526a6cd3ef0dc9cb7a26e224498bbf9c5a425538e7641aedd280beac",
+    "tools/check_public.py": "9b217cc157c611bf6561cf5d69865cc851162e217e87116ff45ad16f34d311ad"
+  },
+  "schema": 1,
+  "study_id": "run001"
+}

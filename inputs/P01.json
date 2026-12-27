@@ -1,0 +1,23 @@
+{
+  "paper": "P01",
+  "domain": "paper",
+  "doi": "10.3970/cmes.2008.034.087",
+  "source": "https://file.techscience.com/files/CMES/2008/v34n1/cmes.2008.034.087.pdf",
+  "publisher": "https://www.techscience.com/CMES/v34n1/25201",
+  "authors": "Hsin-Yi Lai, C. K. Chen, Jung-Chang Hsu",
+  "title": "Free Vibration of Non-Uniform Euler-Bernoulli Beams by the Adomian Modified Decomposition Method",
+  "version": "CMES 34(1), 2008. 出版社网页 87–116，PDF 页眉 87–113，以印刷页和 PDF 序号定位。",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "7e554991c9aec93b9f7afce848720923e1dd3daa1bd57bc5457305ecf8e0946e",
+  "method": "会话读原文。Overlord 查 PDF 5、7、8、19 渲染与正文。读表时已看到参考值。无标定。",
+  "anchor": "p.105 (PDF 19), Tables 1–2, Present；p.104 §4.1。",
+  "provenance": {
+    "alpha_b=alpha_h=1": "原文 §3.1 p.100，均匀梁",
+    "X=x/l,Y=y/l,Ω²=ρA₀ω²l⁴/(EI₀),μ=M/(ρA₀l),δ=e/l,γ=√(J/(Ml²))": "给定 (25) p.93，μ 取均匀梁特例。根号来自原页。",
+    "左固支、右自由附刚体，无地基、轴向力与左端质量": "表 1–2 表头，原文 p.105。左端零质量时 γ_L=0 仅作无惯量约定。",
+    "Y''''=λ⁴Y, λ=√Ω": "据 (26),(60) 与表头推导。正频率从小到大。",
+    "Y(0)=Y'(0)=0": "左端刚度趋于无穷的理想约束，自行选取直接施加。",
+    "Y''=μλ⁴(δY+(γ²+δ²)Y'), Y'''=−μλ⁴(Y+δY')": "由右端 (14)–(15),(30)–(31) 化简，X=1，偏心沿 +X。",
+    "μ,δ,γ,各阶 λ 参照值": "表 1、2 各行列，见协议。没有绝对长度、材料组合，不能反推 Hz。"
+  }
+}

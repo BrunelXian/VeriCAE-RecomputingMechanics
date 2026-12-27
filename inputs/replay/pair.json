@@ -1,0 +1,8 @@
+{
+  "scope": "Numerical replay only. The earlier investigation and its receipts remain private.",
+  "protocol": "inputs/C2_pair.json",
+  "sources": {
+    "inputs/C2_pair.json": "bde2adc5a071c8a21aafe074486fb66360efd0b3a530c10a9d103569751405f5",
+    "inputs/C2.json": "4bf030543a8253318ab859402126bc9099da71cb079009126ee6bf7b6cf0ce5b"
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "paper": "P01",
+  "claim": "C2probe",
+  "version": 1,
+  "frozen": "2026-12-27T04:58:54.755+08:00",
+  "background": "已知两条候选规则在表2和前期630个位置输出相同。研究执行者streak_probe刚报告 A5、B2 中心及边界两组人工见证的两种截断输出。本轮主会话未见其连续体真值，其他网格为固定参数。所有诊断仅研究数值方法，不能用合成工况检验作者历史。",
+  "question": "等到稳定的相邻差是否仍会误停？改变端质量后，误差与连续体相差多少，跳过重复的行列式是否能防止这组误停？",
+  "controls": "A、B、C复用已知表2工况，A5和B2是独立执行者设计的诊断输入。六组近邻按同一物理参数选取。另选七种质量比乘四种回转半径比的规则网格，不按成败筛选。均无量纲。每组各求前五阶，端质量质心无偏心。",
+  "rules": [
+    "lag3",
+    "lag4",
+    "change2",
+    "change3",
+    "one",
+    "cycle2"
+  ],
+  "method": "p从3到72，按每步不同正根升序。Δ=相邻Ω绝对差。one首次相邻合格报本步。lag3、lag4连续三或四次合格，回报整串起点。change2和change3分别在2或3次实际改变特征行列式且Δ合格后报本步，遇相同行列式只跳过该步，缺根则重置。cycle2只在 p=4j+3 以同一余类的前一个可比值作差，连续两次达标取本步。阈值均取1e-5和1e-6。未停算不作命中。",
+  "checks": "独立弱式上下夹界作为连续解。以输出 λ=√Ω 距连续体不超过5e-7为精度指标，与舍入到同一六位分栏。另查最早一次决定之后 Δ 又超过阈值的步数。逐项保留实际输出和决策次数。互相参照两条备选和四个对照，不据此验证论文。印刷窗和原比较不变。",
+  "modes": 5,
+  "end": 72,
+  "bits": 56,
+  "horizon": 20,
+  "cases": [
+    {
+      "label": "A",
+      "mu": 0.2,
+      "gamma": 0,
+      "origin": "original"
+    },
+    {
+      "label": "B",
+      "mu": 0.4,
+      "gamma": 0.3,
+      "origin": "original"
+    },
+    {
+      "label": "C",
+      "mu": 2,
+      "gamma": 0.9,
+      "origin": "original"
+    },
+    {
+      "label": "A5",
+      "mu": 0.16697,
+      "gamma": 0,
+      "origin": "synthetic"
+    },
+    {
+      "label": "B2",
+      "mu": 0.0507806,
+      "gamma": 0.3,
+      "origin": "synthetic"
+    },
+    {
+      "label": "Aminus",
+      "mu": 0.1668,
+      "gamma": 0,
+      "origin": "neighbour"
+    },
+    {
+      "label": "Aplus",
+      "mu": 0.1671,
+      "gamma": 0,
+      "origin": "neighbour"
+    },
+    {
+      "label": "Bminus",
+      "mu": 0.05078056,
+      "gamma": 0.3,
+      "origin": "neighbour"
+    },
+    {
+      "label": "Bplus",
+      "mu": 0.05078068,
+      "gamma": 0.3,
+      "origin": "neighbour"
+    },
+    {
+      "label": "Bbelow",
+      "mu": 0.05078,
+      "gamma": 0.3,
+      "origin": "neighbour"
+    },
+    {
+      "label": "Babove",
+      "mu": 0.050781,
+      "gamma": 0.3,
+      "origin": "neighbour"
+    },
+    {
+      "label": "G1r1",
+      "mu": 0.01,
+      "gamma": 0,
+      "origin": "grid"
+    },
+    {
+      "label": "G1r2",
+      "mu": 0.01,
+      "gamma": 0.1,
+      "origin": "grid"
+    },
+    {
+      "label": "G1r3",
+      "mu": 0.01,
+      "gamma": 0.3,
+      "origin": "grid"
+    },
+    {
+      "label": "G1r4",
+      "mu": 0.01,
+      "gamma": 0.9,
+      "origin": "grid"
+    },
+    {
+      "label": "G2r1",
+      "mu": 0.05,
+      "gamma": 0,
+      "origin": "grid"
+    },
+    {
+      "label": "G2r2",
+      "mu": 0.05,
+      "gamma": 0.1,
+      "origin": "grid"
+    },
+    {
+      "label": "G2r3",
+      "mu": 0.05,
+      "gamma": 0.3,
+      "origin": "grid"
+    },
+    {
+      "label": "G2r4",
+      "mu": 0.05,
+      "gamma": 0.9,
+      "origin": "grid"
+    },
+    {
+      "label": "G3r1",
+      "mu": 0.1,
+      "gamma": 0,
+      "origin": "grid"
+    },
+    {
+      "label": "G3r2",
+      "mu": 0.1,
+      "gamma": 0.1,
+      "origin": "grid"
+    },
+    {
+      "label": "G3r3",
+      "mu": 0.1,
+      "gamma": 0.3,
+      "origin": "grid"
+    },
+    {
+      "label": "G3r4",
+      "mu": 0.1,
+      "gamma": 0.9,
+      "origin": "grid"
+    },
+    {
+      "label": "G4r1",
+      "mu": 0.3,
+      "gamma": 0,
+      "origin": "grid"
+    },
+    {
+      "label": "G4r2",
+      "mu": 0.3,
+      "gamma": 0.1,
+      "origin": "grid"
+    },
+    {
+      "label": "G4r3",
+      "mu": 0.3,
+      "gamma": 0.3,
+      "origin": "grid"
+    },
+    {
+      "label": "G4r4",
+      "mu": 0.3,
+      "gamma": 0.9,
+      "origin": "grid"
+    },
+    {
+      "label": "G5r1",
+      "mu": 0.6,
+      "gamma": 0,
+      "origin": "grid"
+    },
+    {
+      "label": "G5r2",
+      "mu": 0.6,
+      "gamma": 0.1,
+      "origin": "grid"
+    },
+    {
+      "label": "G5r3",
+      "mu": 0.6,
+      "gamma": 0.3,
+      "origin": "grid"
+    },
+    {
+      "label": "G5r4",
+      "mu": 0.6,
+      "gamma": 0.9,
+      "origin": "grid"
+    },
+    {
+      "label": "G6r1",
+      "mu": 1,
+      "gamma": 0,
+      "origin": "grid"
+    },
+    {
+      "label": "G6r2",
+      "mu": 1,
+      "gamma": 0.1,
+      "origin": "grid"
+    },
+    {
+      "label": "G6r3",
+      "mu": 1,
+      "gamma": 0.3,
+      "origin": "grid"
+    },
+    {
+      "label": "G6r4",
+      "mu": 1,
+      "gamma": 0.9,
+      "origin": "grid"
+    },
+    {
+      "label": "G7r1",
+      "mu": 3,
+      "gamma": 0,
+      "origin": "grid"
+    },
+    {
+      "label": "G7r2",
+      "mu": 3,
+      "gamma": 0.1,
+      "origin": "grid"
+    },
+    {
+      "label": "G7r3",
+      "mu": 3,
+      "gamma": 0.3,
+      "origin": "grid"
+    },
+    {
+      "label": "G7r4",
+      "mu": 3,
+      "gamma": 0.9,
+      "origin": "grid"
+    }
+  ],
+  "sources": {
+    "inputs/C2.json": "4bf030543a8253318ab859402126bc9099da71cb079009126ee6bf7b6cf0ce5b",
+    "inputs/C2_transfer.json": "b546ab0122c8efb71209b566276174ed34275a3561d3e270ca6e21b1d21067fe",
+    "runs/P01/joint/streak_probe/ticket.json": "5d3bb073a69e32ce5f4609b336b0b0f653228e8b2363e6eb09ae8a322fb19861",
+    "runs/P01/lag_transfer01/different.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+  }
+}

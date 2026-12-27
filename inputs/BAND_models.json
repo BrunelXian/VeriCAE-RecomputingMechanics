@@ -1,0 +1,6601 @@
+{
+  "paper": "P01",
+  "claim": "BAND",
+  "at": "2026-12-27T06:20:13.270+08:00",
+  "models": {
+    "orders01/q1g01_both": {
+      "table": 1,
+      "group": 1,
+      "unit": "lambda",
+      "modes": 3,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          1,
+          0.4
+        ]
+      }
+    },
+    "orders01/q1g01_primary": {
+      "table": 1,
+      "group": 1,
+      "unit": "lambda",
+      "modes": 3,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          1,
+          0.4
+        ]
+      }
+    },
+    "orders01/q1g02_both": {
+      "table": 1,
+      "group": 2,
+      "unit": "lambda",
+      "modes": 3,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          1,
+          0.6
+        ]
+      }
+    },
+    "orders01/q1g02_primary": {
+      "table": 1,
+      "group": 2,
+      "unit": "lambda",
+      "modes": 3,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          1,
+          0.6
+        ]
+      }
+    },
+    "orders01/q1g03_both": {
+      "table": 1,
+      "group": 3,
+      "unit": "lambda",
+      "modes": 3,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          1,
+          0.8
+        ]
+      }
+    },
+    "orders01/q1g03_primary": {
+      "table": 1,
+      "group": 3,
+      "unit": "lambda",
+      "modes": 3,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          1,
+          0.8
+        ]
+      }
+    },
+    "orders01/q2g01_both": {
+      "table": 2,
+      "group": 1,
+      "unit": "lambda",
+      "modes": 5,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.2,
+          0,
+          0
+        ]
+      }
+    },
+    "orders01/q2g01_primary": {
+      "table": 2,
+      "group": 1,
+      "unit": "lambda",
+      "modes": 5,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.2,
+          0,
+          0
+        ]
+      }
+    },
+    "orders01/q2g02_both": {
+      "table": 2,
+      "group": 2,
+      "unit": "lambda",
+      "modes": 5,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.4,
+          0.3,
+          0
+        ]
+      }
+    },
+    "orders01/q2g02_primary": {
+      "table": 2,
+      "group": 2,
+      "unit": "lambda",
+      "modes": 5,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.4,
+          0.3,
+          0
+        ]
+      }
+    },
+    "orders01/q2g03_both": {
+      "table": 2,
+      "group": 3,
+      "unit": "lambda",
+      "modes": 5,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          2,
+          0.9,
+          0
+        ]
+      }
+    },
+    "orders01/q2g03_primary": {
+      "table": 2,
+      "group": 3,
+      "unit": "lambda",
+      "modes": 5,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          2,
+          0.9,
+          0
+        ]
+      }
+    },
+    "orders01/q3g01_both": {
+      "table": 3,
+      "group": 1,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g01_primary": {
+      "table": 3,
+      "group": 1,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g02_both": {
+      "table": 3,
+      "group": 2,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 4,
+        "K": 0,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g02_primary": {
+      "table": 3,
+      "group": 2,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 4,
+        "K": 0,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g03_both": {
+      "table": 3,
+      "group": 3,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 100,
+        "K": 0,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g03_primary": {
+      "table": 3,
+      "group": 3,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 100,
+        "K": 0,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g04_both": {
+      "table": 3,
+      "group": 4,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1000000000,
+          0
+        ],
+        "right": [
+          1000000000,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g04_primary": {
+      "table": 3,
+      "group": 4,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          "fixed",
+          0
+        ],
+        "right": [
+          "fixed",
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g05_both": {
+      "table": 3,
+      "group": 5,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 4,
+        "K": 0,
+        "left": [
+          1000000000,
+          0
+        ],
+        "right": [
+          1000000000,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g05_primary": {
+      "table": 3,
+      "group": 5,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 4,
+        "K": 0,
+        "left": [
+          "fixed",
+          0
+        ],
+        "right": [
+          "fixed",
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g06_both": {
+      "table": 3,
+      "group": 6,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 100,
+        "K": 0,
+        "left": [
+          1000000000,
+          0
+        ],
+        "right": [
+          1000000000,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g06_primary": {
+      "table": 3,
+      "group": 6,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 100,
+        "K": 0,
+        "left": [
+          "fixed",
+          0
+        ],
+        "right": [
+          "fixed",
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g07_both": {
+      "table": 3,
+      "group": 7,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g07_primary": {
+      "table": 3,
+      "group": 7,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g08_both": {
+      "table": 3,
+      "group": 8,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 4,
+        "K": 0,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g08_primary": {
+      "table": 3,
+      "group": 8,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 4,
+        "K": 0,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g09_both": {
+      "table": 3,
+      "group": 9,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 100,
+        "K": 0,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q3g09_primary": {
+      "table": 3,
+      "group": 9,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 100,
+        "K": 0,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q4g01_both": {
+      "table": 4,
+      "group": 1,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1000000000,
+          5
+        ],
+        "right": [
+          10,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.4,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q4g01_primary": {
+      "table": 4,
+      "group": 1,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          "fixed",
+          5
+        ],
+        "right": [
+          10,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.4,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q4g02_both": {
+      "table": 4,
+      "group": 2,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1000000000,
+          1.25
+        ],
+        "right": [
+          10,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.2,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q4g02_primary": {
+      "table": 4,
+      "group": 2,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 10,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          "fixed",
+          1.25
+        ],
+        "right": [
+          10,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.2,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q4g03_both": {
+      "table": 4,
+      "group": 3,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 2,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1000000000,
+          0.2
+        ],
+        "right": [
+          10,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q4g03_primary": {
+      "table": 4,
+      "group": 3,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 2,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          "fixed",
+          0.2
+        ],
+        "right": [
+          10,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q5g01_both": {
+      "table": 5,
+      "group": 1,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 1,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "Omega"
+    },
+    "orders01/q5g01_primary": {
+      "table": 5,
+      "group": 1,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 1,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "Omega"
+    },
+    "orders01/q5g02_both": {
+      "table": 5,
+      "group": 2,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 5,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "Omega"
+    },
+    "orders01/q5g02_primary": {
+      "table": 5,
+      "group": 2,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 5,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "Omega"
+    },
+    "orders01/q5g03_both": {
+      "table": 5,
+      "group": 3,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 10,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "Omega"
+    },
+    "orders01/q5g03_primary": {
+      "table": 5,
+      "group": 3,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 10,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "Omega"
+    },
+    "orders01/q5g04_both": {
+      "table": 5,
+      "group": 4,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 1,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "Omega"
+    },
+    "orders01/q5g04_primary": {
+      "table": 5,
+      "group": 4,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 1,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "Omega"
+    },
+    "orders01/q5g05_both": {
+      "table": 5,
+      "group": 5,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 5,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "Omega"
+    },
+    "orders01/q5g05_primary": {
+      "table": 5,
+      "group": 5,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 5,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "Omega"
+    },
+    "orders01/q5g06_both": {
+      "table": 5,
+      "group": 6,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 10,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "Omega"
+    },
+    "orders01/q5g06_primary": {
+      "table": 5,
+      "group": 6,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": 1,
+        "S": 0,
+        "S1": 0,
+        "K": 10,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "Omega"
+    },
+    "orders01/q6g01_both": {
+      "table": 6,
+      "group": 1,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g01_primary": {
+      "table": 6,
+      "group": 1,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g02_both": {
+      "table": 6,
+      "group": 2,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.6,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g02_primary": {
+      "table": 6,
+      "group": 2,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.6,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g03_both": {
+      "table": 6,
+      "group": 3,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          1,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g03_primary": {
+      "table": 6,
+      "group": 3,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          1,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g04_both": {
+      "table": 6,
+      "group": 4,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g04_primary": {
+      "table": 6,
+      "group": 4,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g05_both": {
+      "table": 6,
+      "group": 5,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g05_primary": {
+      "table": 6,
+      "group": 5,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g06_both": {
+      "table": 6,
+      "group": 6,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.6,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g06_primary": {
+      "table": 6,
+      "group": 6,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.6,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g07_both": {
+      "table": 6,
+      "group": 7,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          1,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g07_primary": {
+      "table": 6,
+      "group": 7,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          1,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g08_both": {
+      "table": 6,
+      "group": 8,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g08_primary": {
+      "table": 6,
+      "group": 8,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g09_both": {
+      "table": 6,
+      "group": 9,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g09_primary": {
+      "table": 6,
+      "group": 9,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g10_both": {
+      "table": 6,
+      "group": 10,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.6,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g10_primary": {
+      "table": 6,
+      "group": 10,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.6,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g11_both": {
+      "table": 6,
+      "group": 11,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          1,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g11_primary": {
+      "table": 6,
+      "group": 11,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          1,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g12_both": {
+      "table": 6,
+      "group": 12,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g12_primary": {
+      "table": 6,
+      "group": 12,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g13_both": {
+      "table": 6,
+      "group": 13,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g13_primary": {
+      "table": 6,
+      "group": 13,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g14_both": {
+      "table": 6,
+      "group": 14,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.6,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g14_primary": {
+      "table": 6,
+      "group": 14,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.6,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g15_both": {
+      "table": 6,
+      "group": 15,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          1,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g15_primary": {
+      "table": 6,
+      "group": 15,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          1,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g16_both": {
+      "table": 6,
+      "group": 16,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g16_primary": {
+      "table": 6,
+      "group": 16,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g17_both": {
+      "table": 6,
+      "group": 17,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g17_primary": {
+      "table": 6,
+      "group": 17,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g18_both": {
+      "table": 6,
+      "group": 18,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.6,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g18_primary": {
+      "table": 6,
+      "group": 18,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.6,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g19_both": {
+      "table": 6,
+      "group": 19,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g19_primary": {
+      "table": 6,
+      "group": 19,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g20_both": {
+      "table": 6,
+      "group": 20,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g20_primary": {
+      "table": 6,
+      "group": 20,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g21_both": {
+      "table": 6,
+      "group": 21,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g21_primary": {
+      "table": 6,
+      "group": 21,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g22_both": {
+      "table": 6,
+      "group": 22,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.6,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g22_primary": {
+      "table": 6,
+      "group": 22,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.6,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g23_both": {
+      "table": 6,
+      "group": 23,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g23_primary": {
+      "table": 6,
+      "group": 23,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g24_both": {
+      "table": 6,
+      "group": 24,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q6g24_primary": {
+      "table": 6,
+      "group": 24,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g01_both": {
+      "table": 7,
+      "group": 1,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          0.1
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g01_primary": {
+      "table": 7,
+      "group": 1,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          0.1
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g02_both": {
+      "table": 7,
+      "group": 2,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g02_primary": {
+      "table": 7,
+      "group": 2,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          1
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g03_both": {
+      "table": 7,
+      "group": 3,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          10
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g03_primary": {
+      "table": 7,
+      "group": 3,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          10
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g04_both": {
+      "table": 7,
+      "group": 4,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          0.1
+        ],
+        "bodyL": [
+          1,
+          0.8,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g04_primary": {
+      "table": 7,
+      "group": 4,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          0.1
+        ],
+        "bodyL": [
+          1,
+          0.8,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g05_both": {
+      "table": 7,
+      "group": 5,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1
+        ],
+        "bodyL": [
+          1,
+          0.8,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g05_primary": {
+      "table": 7,
+      "group": 5,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          1
+        ],
+        "bodyL": [
+          1,
+          0.8,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g06_both": {
+      "table": 7,
+      "group": 6,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          10
+        ],
+        "bodyL": [
+          1,
+          0.8,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g06_primary": {
+      "table": 7,
+      "group": 6,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          10
+        ],
+        "bodyL": [
+          1,
+          0.8,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g07_both": {
+      "table": 7,
+      "group": 7,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          0.1
+        ],
+        "bodyL": [
+          1,
+          1,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g07_primary": {
+      "table": 7,
+      "group": 7,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          0.1
+        ],
+        "bodyL": [
+          1,
+          1,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g08_both": {
+      "table": 7,
+      "group": 8,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1
+        ],
+        "bodyL": [
+          1,
+          1,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g08_primary": {
+      "table": 7,
+      "group": 8,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          1
+        ],
+        "bodyL": [
+          1,
+          1,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g09_both": {
+      "table": 7,
+      "group": 9,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          10
+        ],
+        "bodyL": [
+          1,
+          1,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g09_primary": {
+      "table": 7,
+      "group": 9,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          10
+        ],
+        "bodyL": [
+          1,
+          1,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g10_primary": {
+      "table": 7,
+      "group": 10,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1,
+          0.1
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g11_primary": {
+      "table": 7,
+      "group": 11,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1,
+          1
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g12_primary": {
+      "table": 7,
+      "group": 12,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1,
+          10
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.4
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g13_both": {
+      "table": 7,
+      "group": 13,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          0.1
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g13_primary": {
+      "table": 7,
+      "group": 13,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          0.1
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g14_both": {
+      "table": 7,
+      "group": 14,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g14_primary": {
+      "table": 7,
+      "group": 14,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          1
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g15_both": {
+      "table": 7,
+      "group": 15,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          10
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g15_primary": {
+      "table": 7,
+      "group": 15,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          10
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g16_both": {
+      "table": 7,
+      "group": 16,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          0.1
+        ],
+        "bodyL": [
+          1,
+          0.8,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g16_primary": {
+      "table": 7,
+      "group": 16,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          0.1
+        ],
+        "bodyL": [
+          1,
+          0.8,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g17_both": {
+      "table": 7,
+      "group": 17,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1
+        ],
+        "bodyL": [
+          1,
+          0.8,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g17_primary": {
+      "table": 7,
+      "group": 17,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          1
+        ],
+        "bodyL": [
+          1,
+          0.8,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g18_both": {
+      "table": 7,
+      "group": 18,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          10
+        ],
+        "bodyL": [
+          1,
+          0.8,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g18_primary": {
+      "table": 7,
+      "group": 18,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          10
+        ],
+        "bodyL": [
+          1,
+          0.8,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g19_both": {
+      "table": 7,
+      "group": 19,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          0.1
+        ],
+        "bodyL": [
+          1,
+          1,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g19_primary": {
+      "table": 7,
+      "group": 19,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          0.1
+        ],
+        "bodyL": [
+          1,
+          1,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g20_both": {
+      "table": 7,
+      "group": 20,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1
+        ],
+        "bodyL": [
+          1,
+          1,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g20_primary": {
+      "table": 7,
+      "group": 20,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          1
+        ],
+        "bodyL": [
+          1,
+          1,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g21_both": {
+      "table": 7,
+      "group": 21,
+      "variant": "both",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          10
+        ],
+        "bodyL": [
+          1,
+          1,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g21_primary": {
+      "table": 7,
+      "group": 21,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          10
+        ],
+        "bodyL": [
+          1,
+          1,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g22_primary": {
+      "table": 7,
+      "group": 22,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1,
+          0.1
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g23_primary": {
+      "table": 7,
+      "group": 23,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1,
+          1
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q7g24_primary": {
+      "table": 7,
+      "group": 24,
+      "variant": "primary",
+      "params": {
+        "ab": 1.1,
+        "ah": 1.1,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1,
+          10
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0.6
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "orders01/q8g01_primary": {
+      "table": 8,
+      "group": 1,
+      "variant": "primary",
+      "params": {
+        "ab": 1.5,
+        "ah": 1.5,
+        "S": "405/8",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1,
+          0
+        ],
+        "right": [
+          100,
+          1
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.8,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q8g02_primary": {
+      "table": 8,
+      "group": 2,
+      "variant": "primary",
+      "params": {
+        "ab": 1.5,
+        "ah": 1.5,
+        "S": "405/8",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1,
+          0.1
+        ],
+        "right": [
+          100,
+          10
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.8,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q8g03_primary": {
+      "table": 8,
+      "group": 3,
+      "variant": "primary",
+      "params": {
+        "ab": 1.5,
+        "ah": 1.5,
+        "S": "405/8",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1,
+          1
+        ],
+        "right": [
+          100,
+          100
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.8,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q8g04_primary": {
+      "table": 8,
+      "group": 4,
+      "variant": "primary",
+      "params": {
+        "ab": 1.5,
+        "ah": 1.5,
+        "S": "405/8",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1,
+          10
+        ],
+        "right": [
+          100,
+          1000
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.8,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q8g05_primary": {
+      "table": 8,
+      "group": 5,
+      "variant": "primary",
+      "params": {
+        "ab": 1.5,
+        "ah": 1.5,
+        "S": "405/8",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1,
+          100
+        ],
+        "right": [
+          100,
+          10000
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.8,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q8g06_both": {
+      "table": 8,
+      "group": 6,
+      "variant": "both",
+      "params": {
+        "ab": 1.5,
+        "ah": 1.5,
+        "S": "405/8",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1,
+          1000
+        ],
+        "right": [
+          100,
+          1000000000
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.8,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q8g06_primary": {
+      "table": 8,
+      "group": 6,
+      "variant": "primary",
+      "params": {
+        "ab": 1.5,
+        "ah": 1.5,
+        "S": "405/8",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1,
+          1000
+        ],
+        "right": [
+          100,
+          "fixed"
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0.8,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q8g07_primary": {
+      "table": 8,
+      "group": 7,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": "2/3",
+        "S": "16/27",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          100,
+          0
+        ],
+        "right": [
+          100,
+          1
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q8g08_primary": {
+      "table": 8,
+      "group": 8,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": "2/3",
+        "S": "16/27",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          100,
+          0.1
+        ],
+        "right": [
+          100,
+          10
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q8g09_primary": {
+      "table": 8,
+      "group": 9,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": "2/3",
+        "S": "16/27",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          100,
+          1
+        ],
+        "right": [
+          100,
+          100
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q8g10_primary": {
+      "table": 8,
+      "group": 10,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": "2/3",
+        "S": "16/27",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          100,
+          10
+        ],
+        "right": [
+          100,
+          1000
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q8g11_primary": {
+      "table": 8,
+      "group": 11,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": "2/3",
+        "S": "16/27",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          100,
+          100
+        ],
+        "right": [
+          100,
+          10000
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q8g12_both": {
+      "table": 8,
+      "group": 12,
+      "variant": "both",
+      "params": {
+        "ab": 1,
+        "ah": "2/3",
+        "S": "16/27",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          100,
+          1000
+        ],
+        "right": [
+          100,
+          1000000000
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q8g12_primary": {
+      "table": 8,
+      "group": 12,
+      "variant": "primary",
+      "params": {
+        "ab": 1,
+        "ah": "2/3",
+        "S": "16/27",
+        "S1": 0,
+        "K": 0,
+        "left": [
+          100,
+          1000
+        ],
+        "right": [
+          100,
+          "fixed"
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          1,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q9g01_both": {
+      "table": 9,
+      "group": 1,
+      "variant": "both",
+      "params": {
+        "ab": 0.9,
+        "ah": 0.9,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q9g01_primary": {
+      "table": 9,
+      "group": 1,
+      "variant": "primary",
+      "params": {
+        "ab": 0.9,
+        "ah": 0.9,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q9g02_both": {
+      "table": 9,
+      "group": 2,
+      "variant": "both",
+      "params": {
+        "ab": 0.9,
+        "ah": 0.9,
+        "S": 0,
+        "S1": 0,
+        "K": 5,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q9g02_primary": {
+      "table": 9,
+      "group": 2,
+      "variant": "primary",
+      "params": {
+        "ab": 0.9,
+        "ah": 0.9,
+        "S": 0,
+        "S1": 0,
+        "K": 5,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q9g03_both": {
+      "table": 9,
+      "group": 3,
+      "variant": "both",
+      "params": {
+        "ab": 0.9,
+        "ah": 0.9,
+        "S": -1,
+        "S1": 0,
+        "K": 5,
+        "left": [
+          1000000000,
+          1000000000
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "orders01/q9g03_primary": {
+      "table": 9,
+      "group": 3,
+      "variant": "primary",
+      "params": {
+        "ab": 0.9,
+        "ah": 0.9,
+        "S": -1,
+        "S1": 0,
+        "K": 5,
+        "left": [
+          "fixed",
+          "fixed"
+        ],
+        "right": [
+          0,
+          0
+        ],
+        "bodyL": [
+          0,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 5,
+      "unit": "lambda"
+    },
+    "reverse01/q6g01_both": {
+      "table": 6,
+      "group": 1,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g01_primary": {
+      "table": 6,
+      "group": 1,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g02_both": {
+      "table": 6,
+      "group": 2,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.6,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g02_primary": {
+      "table": 6,
+      "group": 2,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.6,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g03_both": {
+      "table": 6,
+      "group": 3,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          1,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g03_primary": {
+      "table": 6,
+      "group": 3,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          1,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g04_both": {
+      "table": 6,
+      "group": 4,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g04_primary": {
+      "table": 6,
+      "group": 4,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g05_both": {
+      "table": 6,
+      "group": 5,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g05_primary": {
+      "table": 6,
+      "group": 5,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g06_both": {
+      "table": 6,
+      "group": 6,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.6,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g06_primary": {
+      "table": 6,
+      "group": 6,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.6,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g07_both": {
+      "table": 6,
+      "group": 7,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          1,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g07_primary": {
+      "table": 6,
+      "group": 7,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          1,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g08_both": {
+      "table": 6,
+      "group": 8,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g08_primary": {
+      "table": 6,
+      "group": 8,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          2,
+          0,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g09_both": {
+      "table": 6,
+      "group": 9,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g09_primary": {
+      "table": 6,
+      "group": 9,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g10_both": {
+      "table": 6,
+      "group": 10,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.6,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g10_primary": {
+      "table": 6,
+      "group": 10,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.6,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g11_both": {
+      "table": 6,
+      "group": 11,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          1,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g11_primary": {
+      "table": 6,
+      "group": 11,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          1,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g12_both": {
+      "table": 6,
+      "group": 12,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g12_primary": {
+      "table": 6,
+      "group": 12,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g13_both": {
+      "table": 6,
+      "group": 13,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g13_primary": {
+      "table": 6,
+      "group": 13,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g14_both": {
+      "table": 6,
+      "group": 14,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.6,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g14_primary": {
+      "table": 6,
+      "group": 14,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.6,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g15_both": {
+      "table": 6,
+      "group": 15,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          1,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g15_primary": {
+      "table": 6,
+      "group": 15,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          1,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g16_both": {
+      "table": 6,
+      "group": 16,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g16_primary": {
+      "table": 6,
+      "group": 16,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          2,
+          0.3,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g17_both": {
+      "table": 6,
+      "group": 17,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g17_primary": {
+      "table": 6,
+      "group": 17,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g18_both": {
+      "table": 6,
+      "group": 18,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.6,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g18_primary": {
+      "table": 6,
+      "group": 18,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.6,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g19_both": {
+      "table": 6,
+      "group": 19,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g19_primary": {
+      "table": 6,
+      "group": 19,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g20_both": {
+      "table": 6,
+      "group": 20,
+      "variant": "both",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g20_primary": {
+      "table": 6,
+      "group": 20,
+      "variant": "primary",
+      "params": {
+        "ab": 1.2,
+        "ah": 1.2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g21_both": {
+      "table": 6,
+      "group": 21,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g21_primary": {
+      "table": 6,
+      "group": 21,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g22_both": {
+      "table": 6,
+      "group": 22,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          0.6,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g22_primary": {
+      "table": 6,
+      "group": 22,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          0.6,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g23_both": {
+      "table": 6,
+      "group": 23,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g23_primary": {
+      "table": 6,
+      "group": 23,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          1,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g24_both": {
+      "table": 6,
+      "group": 24,
+      "variant": "both",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          1000000000,
+          1000000000
+        ],
+        "bodyL": [
+          2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    },
+    "reverse01/q6g24_primary": {
+      "table": 6,
+      "group": 24,
+      "variant": "primary",
+      "params": {
+        "ab": 2,
+        "ah": 2,
+        "S": 0,
+        "S1": 0,
+        "K": 0,
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          "fixed",
+          "fixed"
+        ],
+        "bodyL": [
+          2,
+          0.6,
+          0
+        ],
+        "bodyR": [
+          0,
+          0,
+          0
+        ]
+      },
+      "modes": 3,
+      "unit": "lambda"
+    }
+  },
+  "definition": "X= x/L，均匀材料矩形截面，宽与高沿 x 线性变化，右/左比 ab,ah。以左端 EI0 与 ρA0 归一化，Ω²=ρA0ω²L⁴/EI0，lambda=√Ω。K 为全跨恒定 Winkler 刚度（左端标度），轴力正拉 S+S1 X 是统一 EI0 标度。端部 left/right 各 [平移,转动]，fixed 表示严格消元，数字均按各端本地 EI 无量纲化。端体 bodyL/R 为 [μ, γ, δ]，质量比 μ 相对于实际梁总质量，回转半径和向梁外偏心距相对 L。无剪切、无阻尼，正模态由低到高。仅指定顺序编号。",
+  "note": "只判各模型所列前 modes 个连续体频率。编号 orders01 与 reverse01 表示截断算法展开方向，物理坐标与参数保持相同。频率上限统一比较 λ=√Ω，原列 unit=Omega 也须转换。参数按十进制精确值。"
+}
