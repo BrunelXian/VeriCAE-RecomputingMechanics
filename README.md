@@ -4,6 +4,14 @@ A long-term research initiative using AI agents to independently reproduce and v
 
 [中文快速开始](README.zh-CN.md) · [run001 report](reports/run001/REPORT.md) · [Technology catalog](docs/technology/README.md) · [Maintenance](docs/maintenance/izsha.md)
 
+## EC001 · Try an offline handoff
+
+From the repository root run `& $py -I -B -X utf8 tools/ec001.py` in PowerShell, with `$py` set to the absolute path of a verified CPython 3.12. This small example uses only the standard library and synthetic data. It rejects a swapped delivery, checks a position-bound field, accepts the original once, then invalidates it on an input revision. Open the printed `decision.json` for the prior comparison, ticket and current state.
+
+[Procedure and release notes](docs/evolution/EC001/README.md) · [Ledger](docs/evolution/EC001/ledger.md) · [Assess a comparison](docs/evolution/EC001/science.md) · [One Overlord thread per paper](docs/maintenance/paper-start.md)
+
+The EC001 entry point does not run a solver. The separate run001 demo and full historical suite below include numerical solves. A discrepancy now prompts a source, version, unit and observable check before investigating convergence. The six open differences remain unresolved.
+
 ## run001 · Which frequencies agree with the printed tables?
 
 Our first study examines [Lai, Chen and Hsu (2008)](https://doi.org/10.3970/cmes.2008.034.087), a paper on non-uniform Euler–Bernoulli beams. The quick demo uses the uniform cantilever limit with a rigid end body. We transcribed selected Present columns on page 105 and independently solved the model. The lead reader had seen the printed targets.

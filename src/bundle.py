@@ -164,6 +164,9 @@ def check_evidence(state,hashes,load,*,container=''):
                 raise ValueError('archived source differs from official record')
             for item,sha in rec['artifact_hashes'].items():
                 require(ticket['write_scope']+'/'+item,sha)
+            if ticket.get('receipt_check')=='field_v1':
+                from .field_intake import verify_archive
+                verify_archive(ticket,rec,lambda rel:load(require(rel)))
 
 
 def registered_paths(state,load):
@@ -184,6 +187,9 @@ def registered_paths(state,load):
             rec=load(a['artifact'])
             include.add(rec['source'])
             include.update(ticket['write_scope']+'/'+name for name in rec['artifact_hashes'])
+            if ticket.get('receipt_check')=='field_v1':
+                from .field_intake import producer_paths
+                include.update(producer_paths(ticket))
         else:
             staged.add(ticket['write_scope'])
     return include,staged

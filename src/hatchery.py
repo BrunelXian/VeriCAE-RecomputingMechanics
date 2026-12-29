@@ -86,6 +86,10 @@ def _graph(specs, inputs):
         if (not isinstance(guards,list) or len(set(guards))!=len(guards) or
                 not set(guards).issubset(spec.get('inspect_failed',[]))):
             raise ValueError('missing failure evidence')
+        if spec['kind']=='field_export_v1' or spec.get('receipt_check')=='field_v1':
+            if (spec['kind']!='field_export_v1' or spec.get('receipt_check')!='field_v1'
+                    or 'field_plan' not in spec['uses']):
+                raise ValueError('field export requires a registered plan and field_v1')
         if 'receipt_check' in spec:
             from .receipt_checks import RULES
             if identifier(spec['receipt_check']) not in RULES:
@@ -160,6 +164,26 @@ class Hatchery:
             self.db.rollback()
             raise
 
+    def _generation(self):
+        # data_version changes for writes by other connections. total_changes
+        # also covers local SQL outside the queue API, including rolled-back work.
+        return self.db.execute('PRAGMA data_version').fetchone()[0],self.db.total_changes
+
+    def _check_ledger(self):
+        from .ledger import replay
+        replay(self._snapshot())
+
+    @contextmanager
+    def _operation(self):
+        """Check a restored or externally changed DB under the same lock as use."""
+        with self.tx():
+            if self._generation()!=getattr(self,'_checked',None):
+                self._check_ledger()
+            yield
+            stamp=self._generation()
+        # Only trust our own successful transitions. Never cache file integrity.
+        self._checked=stamp
+
     def _event(self,kind,task=None,**detail):
         self.db.execute('INSERT INTO events(at,task,kind,detail) VALUES(?,?,?,?)',
                         (now(),task,kind,canonical(detail)))
@@ -204,7 +228,7 @@ class Hatchery:
 
     def require_failure_values(self,task,dependencies,reason,*,form=None):
         """Tighten a legacy unclaimed branch once. Preserve its original plan event."""
-        with self.tx():
+        with self._operation():
             specs=self._specs()
             spec=specs[task]
             if spec.get('failure_values')==dependencies and spec.get('failure_form')==form:
@@ -231,7 +255,7 @@ class Hatchery:
         canonical(data)
         if isinstance(data,dict) and any(data.get(k,self.meta[k])!=self.meta[k] for k in ('paper','run','claim')):
             raise ValueError('foreign input context')
-        with self.tx():
+        with self._operation():
             sources=self._inputs()
             old=sources.get(name)
             if old:
@@ -253,10 +277,12 @@ class Hatchery:
             self._event('input',name=name,version=version,path=rel,sha256=digest(path),reason=reason,
                         affected=changed,previous=old)
             self._refresh()
+            if old:
+                self._check_ledger()
             return changed
 
     def plan(self, specs, reason, cost='one local operation per task', evidence=None, *, validate=None):
-        with self.tx():
+        with self._operation():
             current=self._specs()
             new=current.copy()
             for item in specs:
@@ -309,6 +335,9 @@ class Hatchery:
         for name,sha in rec['artifact_hashes'].items():
             if digest(checked(self.base,folder+'/'+name))!=sha:
                 raise ValueError('raw artifact changed '+name)
+        if rec.get('receipt_check')=='field_v1':
+            from .field_intake import verify
+            verify(self,self._verify(a['ticket'],a['ticket_hash']),rec['delivery'])
         return rec['delivery']
 
     def _refs(self,spec):
@@ -327,7 +356,7 @@ class Hatchery:
     def claim(self,task=None,executor='deterministic',seconds=120,*,kinds=None,describe=None):
         if not isinstance(seconds,int) or isinstance(seconds,bool) or not 1<=seconds<=86400:
             raise ValueError('invalid lease')
-        with self.tx():
+        with self._operation():
             state=self._status()
             specs=self._specs()
             if task is None:
@@ -406,7 +435,7 @@ class Hatchery:
         return folder
 
     def submit(self,task,instance,*,validate=None,intake_retry=None):
-        with self.tx():
+        with self._operation():
             a,t=self._active(task,instance)
             folder=t['write_scope']
             source=checked(self.base,folder+'/delivery.json')
@@ -483,7 +512,7 @@ class Hatchery:
         if reason is not None and (not dead_instance or not isinstance(reason,str) or not reason.strip()):
             raise ValueError('a specific exit explanation requires the confirmed instance')
         caught=[]
-        with self.tx():
+        with self._operation():
             for a in self.db.execute("SELECT * FROM attempts WHERE status='running' AND obsolete=0").fetchall():
                 if a['expires']>now() and a['instance']!=dead_instance:
                     continue
@@ -497,17 +526,28 @@ class Hatchery:
                                     else 'lease expired')
                 caught.append(a['task'])
             self._refresh()
+            if caught:
+                self._check_ledger()
         return caught
 
     def retry(self,task,reason):
-        with self.tx():
+        with self._operation():
             if self._status().get(task) not in ('interrupted','failed'):
                 raise ValueError('only interrupted or failed tasks may retry')
             self._invalidate(self._specs(),[task],reason)
             self._event('retry',task,reason=reason)
             self._refresh()
+            self._check_ledger()
 
     def result(self,task):
+        # A caller inside _refresh is still building a transaction, which may
+        # have several pending transitions before it can be replayed.
+        if self.db.in_transaction:
+            return self._result(task)
+        with self._operation():
+            return self._result(task)
+
+    def _result(self,task):
         a=self._load_attempt(task)
         if a is None or not a['artifact']:
             raise ValueError('no current result')
@@ -518,7 +558,10 @@ class Hatchery:
             return self._snapshot()
 
     def _snapshot(self):
-        events=[{**dict(r),'detail':json.loads(r['detail'])} for r in
+        if self.db.execute("""SELECT 1 FROM tasks t WHERE t.attempt IS NOT
+                (SELECT coalesce(max(seq),0) FROM attempts WHERE task=t.id) LIMIT 1""").fetchone():
+            raise ValueError('ledger: current attempt pointer')
+        events=[{**dict(r),'detail':parse_numeric(r['detail'])} for r in
                 self.db.execute('SELECT * FROM events ORDER BY id')]
         return dict(**self.meta,tasks=self._specs(),status=self._status(),inputs=self._inputs(),
                     attempts=[dict(r) for r in self.db.execute('SELECT * FROM attempts ORDER BY rowid')],
@@ -549,15 +592,22 @@ class Hatchery:
         finally:
             queue.close()
 
-    def verify(self,state=None):
+    def verify(self,state=None,*,before=None):
+        """Verify all generations. Optionally compare to a trusted earlier snapshot."""
         from .ledger import replay
         if state is None:
-            state=self.snapshot()
-        errors=[]
-        for item in state['inputs'].values():
             try:
+                state=self.snapshot()
+            except ValueError as exc:
+                return [str(exc)]
+        errors=[]
+        for event in state['events']:
+            if event['kind']!='input':
+                continue
+            try:
+                item=event['detail']
                 self._verify(item['path'],item['sha256'])
-            except (ValueError,OSError) as e:
+            except (ValueError,OSError,KeyError,TypeError) as e:
                 errors.append(str(e))
         for a in state['attempts']:
             try:
@@ -570,7 +620,7 @@ class Hatchery:
                 errors.append(str(e))
         if not errors:
             try:
-                replay(state,lambda p:read(checked(self.base,p)))
+                replay(state,lambda p:read(checked(self.base,p)),before=before)
             except (ValueError,KeyError,OSError,TypeError,IndexError) as exc:
                 errors.append(str(exc))
         return errors

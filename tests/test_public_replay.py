@@ -35,10 +35,16 @@ class PublicReplay(unittest.TestCase):
             anomaly, = comparison['anomalies']
             self.assertEqual((anomaly['delta'], anomaly['mode'], anomaly['decision']), (.4, 2, 'below'))
             self.assertGreater(anomaly['error'], changed['atol'])
-            self.assertEqual(comparison['next'], '另查数值截断')
+            self.assertIn('核对来源、转录、版本、单位和观测量', comparison['next'])
+            self.assertNotIn('另查数值截断', comparison['next'])
+            finding = comparison['assessment']
+            self.assertEqual(finding['execution'], 'completed')
+            self.assertEqual(finding['comparison'], 'different')
+            self.assertEqual(finding['cause'], 'undetermined')
+            self.assertEqual(finding['facts']['different'], 1)
             self.assertFalse(trial.verify())
-            # The spectrum adapter suggests a follow-up. Check the proposed
-            # degrees directly without changing the recorded comparison.
+            # A separate truncation check remains possible. It does not identify
+            # the source of a disagreement or change the original receipt.
             scan = series.scan(dict(rows=changed['rows'][:1], atol=changed['atol']))[1]
             self.assertEqual(scan['matched_degrees'], [])
             self.assertEqual(scan['unresolved'], [])

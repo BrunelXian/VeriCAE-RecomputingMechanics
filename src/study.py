@@ -296,6 +296,7 @@ def evaluate(kind,inputs):
         return response(vals,'精确基函数行列式双步长扫描与二分','sqrt(Omega), dimensionless',
                         gaps=['变号扫描本身不能保证没有漏根，需异构校核。'])
     if kind=='print_precision':
+        from .scientific import spectral_assessment
         if inputs['solve']['delivery'].get('units')!=units.FREQUENCY:
             raise ValueError('expected dimensionless spectral output')
         _tolerances(inputs['protocol'])
@@ -304,10 +305,16 @@ def evaluate(kind,inputs):
             raise ValueError('empty comparison')
         bad=[dict(mu=x['mu'],gamma=x['gamma'],delta=x['delta'],mode=x['mode'],error=x['error'],
                   decision=x['decision']) for x in vals if x['ok'] is not True]
-        undecided=any(x['ok'] is None for x in vals)
-        return response(vals,'按弱式有理惯性夹界比较无量纲有序根与容差窗',units.FREQUENCY,
-                        failed=bool(bad),anomalies=bad,gaps=['夹界与容差边界相交，未决'] if undecided else [],
-                        next_action='需更窄的数值夹界' if undecided else '另查数值截断' if bad else '回收')
+        assessment=spectral_assessment(vals, inputs['protocol'])
+        gaps=list(assessment['missing'])
+        if assessment['facts']['uncertain']:
+            gaps.append('夹界与容差边界相交，未决')
+        result=response(vals,'按弱式有理惯性夹界比较无量纲有序根与容差窗',units.FREQUENCY,
+                        failed=bool(bad),anomalies=bad,gaps=gaps,
+                        hypothesis='相容性限所列模型与所选印刷值，差异原因未定。',
+                        next_action=assessment['next'])
+        result['assessment']=assessment
+        return result
     raise ValueError('unknown local executor '+kind)
 
 
@@ -391,6 +398,8 @@ def submit_external(h,task,instance):
             expected=evaluate(kind,h.resolve(t))
             if canonical(expected['values'])!=canonical(delivery['values']):
                 raise ValueError('external comparison lacks the current certificate')
+            if 'assessment' in delivery and canonical(expected['assessment'])!=canonical(delivery['assessment']):
+                raise ValueError('scientific assessment conflicts with certified rows')
     return h.submit(task,instance,validate=confirm)
 
 

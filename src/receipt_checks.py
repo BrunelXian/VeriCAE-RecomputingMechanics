@@ -3,11 +3,14 @@ from .ledger import require
 
 ADAPTIVE='adaptive_v1'
 ORIGIN='origin_v1'
-RULES=frozenset({ADAPTIVE,ORIGIN})
+RULES=frozenset({ADAPTIVE,ORIGIN,'field_v1'})
 
 
 def verify(h,t,delivery):
     name=t['receipt_check']
+    if name=='field_v1':
+        from . import field_intake
+        return field_intake.verify(h,t,delivery)
     require(name in RULES and t['paper']=='P01','unknown numerical receipt rule')
     items=list(h.resolve(t).values())
     if name==ADAPTIVE:

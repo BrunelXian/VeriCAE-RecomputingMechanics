@@ -2,6 +2,14 @@
 
 [English](README.md) · [run001 结果](reports/run001/REPORT.md) · [离线页面](reports/run001/index.html) · [技术目录](docs/technology/README.md) · [维护手册](docs/maintenance/izsha.md)
 
+## EC001 · 两行数据复跑交接
+
+在仓库根目录打开 PowerShell，把 `$py` 设为已核验的 Python 3.12 绝对路径，执行 `& $py -I -B -X utf8 tools/ec001.py`。只用标准库和合成数据。程序拒收同长度错件，核对场位置，签收正确结果，再通过输入换版使旧结果失效。打开打印的 `decision.json` 可查原判定、工单和当前状态。
+
+[操作和发布说明](docs/evolution/EC001/README.md) · [账本恢复](docs/evolution/EC001/ledger.md) · [科研判定](docs/evolution/EC001/science.md) · [一篇论文一条主线程](docs/maintenance/paper-start.md)
+
+EC001 入口不求解。下方独立的 run001 演示和历史全套测试包含数值求解。遇到超差先查来源、转录、版本、单位和观测量，再决定是否调查模型和收敛性。
+
 ## run001 的结果
 
 首个案例检查 [Lai、Chen、Hsu 2008 年论文](https://doi.org/10.3970/cmes.2008.034.087)中的均匀悬臂梁特例。核读者看过参考值，根据原文录入第 105 页 Present 列与参数。求解器从模型重新计算无量纲频率 λ = √Ω。判据为印刷六位小数的半个末位，即绝对差不超过 0.0000005。

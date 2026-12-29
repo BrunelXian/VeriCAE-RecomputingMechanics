@@ -3,7 +3,8 @@
 This is a consistency check of the local record. It does not authenticate
 the operator, the worker's identity or the truth of a claimed measurement.
 """
-from collections import Counter
+from collections import Counter,defaultdict
+from .dispatch import identifier
 from .hatchery import canonical,_graph,accepts_failure,pending_status,tighten_guard
 
 
@@ -12,10 +13,56 @@ def require(condition,message):
         raise ValueError('ledger: '+message)
 
 
-def replay(state,load=None):
-    """Replay transition facts, including superseded attempts and dependencies."""
+def _prefix(before,state,attempts):
+    """Only a separately preserved snapshot can attest to an earlier history."""
+    replay(before)
+    for field in ('paper','run','claim','created'):
+        require(before[field]==state[field],'different baseline '+field)
+    events=before['events']
+    require(canonical(events)==canonical(state['events'][:len(events)]),'history diverges from baseline')
+    for old in before['attempts']:
+        key=old['task'],old['seq']
+        require(key in attempts,f'lost baseline attempt {key}')
+        mutable={'obsolete'} if not old['obsolete'] else set()
+        if old['status']=='running':
+            mutable.update(('ended','status','artifact','digest'))
+        require(all(canonical(old[k])==canonical(attempts[key][k]) for k in old.keys()-mutable),
+                f'changed baseline attempt {key}')
+
+
+def _affected(roots,children):
+    """Traverse the reverse edges known at this event, independently of the writer."""
+    todo=list(roots)
+    seen=set()
+    while todo:
+        task=todo.pop()
+        if task not in seen:
+            seen.add(task)
+            todo.extend(children.get(task,()))
+    return sorted(seen)
+
+
+_PENDING=('waiting','blocked','ready','skipped')
+
+
+def replay(state,load=None,*,before=None):
+    """Check a snapshot, optionally against an independently trusted earlier one.
+
+    A loader enables ticket, receipt and failure-value checks. A standalone
+    snapshot cannot expose a self-consistent rewrite or a missing whole suffix.
+    """
+    try:
+        return _replay(state,load,before)
+    except (KeyError,IndexError,TypeError,AttributeError) as exc:
+        raise ValueError(f'ledger: malformed record ({exc})') from exc
+
+
+def _replay(state,load,before):
     attempts={(a['task'],a['seq']):a for a in state['attempts']}
     require(len(attempts)==len(state['attempts']),'duplicate attempt')
+    require(all(type(seq) is int for _,seq in attempts),'attempt number')
+    if before is not None:
+        _prefix(before,state,attempts)
     for attr in ('job','instance','ticket'):
         require(len({a[attr] for a in attempts.values()})==len(attempts),'reused '+attr)
     counts=Counter()
@@ -29,6 +76,37 @@ def replay(state,load=None):
     seen={}
     pending={}
     renewals={}
+    consumers=defaultdict(list)
+    children=defaultdict(list)
+    dirty=set()
+    invalid=[]
+    damaged=None
+    input_paths=set()
+
+    def waiting_states(key):
+        spec=specs[key]
+        status=pending_status(spec,statuses)
+        if status!='ready' or not spec.get('failure_values'):
+            return (status,),[]
+        if load is None:
+            # Only the receipt can establish whether the failed parent had values.
+            return ('ready','skipped'),None
+        absent=[]
+        for dep in spec['failure_values']:
+            a=attempts[current[dep]]
+            if not accepts_failure(spec,load(a['artifact'])['delivery']['values']):
+                absent.append(dict(task=dep,attempt=a['seq'],sha256=a['digest']))
+        return (('skipped',) if absent else ('ready',)),absent
+
+    def settled():
+        # A transition can only change the pending decision for the task or its
+        # immediate children. Each refresh in turn marks its own children dirty.
+        for key in dirty:
+            if statuses[key] in _PENDING:
+                allowed,_=waiting_states(key)
+                require(statuses[key] in allowed,f'missing refresh of {key}, expected {allowed}')
+        dirty.clear()
+
     from . import renewal
     for eid,event in enumerate(state['events'],1):
         kind=event['kind']
@@ -36,14 +114,52 @@ def replay(state,load=None):
         x=event['detail']
         def check(v,why):
             require(v,f'event {eid} ({task} {kind}): {why}')
-        check(eid==event['id'],'out of sequence')
+        check(type(event['id']) is int and eid==event['id'],'out of sequence')
+        check(not pending or (kind=='running' and task in pending),'unclaimed decision')
+        check(not invalid or kind in ('invalidated','input','retry'),'orphan invalidation')
+        check(damaged is None or kind in ('invalidated','input'),'unfinished input repair')
+        # recover() records the whole group of interruptions before refreshing.
+        same_group=kind=='interrupted' and eid>1 and state['events'][eid-2]['kind']=='interrupted'
+        if kind not in _PENDING and not same_group:
+            settled()
+        if kind=='invalidated':
+            check(task in specs,'unplanned invalidation')
+            invalid.append((task,canonical(x['reason'])))
+            continue
+        # The invalidated rows precede their cause. Buffer them to preserve the
+        # pre-transaction status (especially for retry), then apply the derived set.
         if kind=='input':
-            name=x['name']
+            name=identifier(x['name'])
+            check(task is None and damaged in (None,name),'wrong input repair or task')
             old=inputs.get(name)
-            check(x['version']==(old['version'] if old else 0)+1,'input revision')
-            check(x['previous']==old,'input predecessor')
-            inputs[name]={k:x[k] for k in ('name','version','path','sha256')}
+            check(type(x['version']) is int and x['version']==(old['version'] if old else 0)+1,'input revision')
+            check(canonical(x['previous'])==canonical(old),'input predecessor')
+            check(x['path'] not in input_paths,'reused input path')
+            check(not old or damaged or x['sha256']!=old['sha256'],'unchanged input revision')
+            affected=_affected(consumers.get(name,()),children)
+            check(x['affected']==affected,f'affected list, expected {affected}')
+        elif kind=='retry':
+            check(statuses.get(task) in ('failed','interrupted'),'invalid retry root')
+            affected=_affected([task],children)
+        if kind in ('input','retry'):
+            check([key for key,_ in invalid]==affected,f'invalidation block, expected {affected}')
+            reason=canonical(x['reason'])
+            check(all(r==reason for _,r in invalid),'invalidation reason')
+            invalid.clear()
+            for key in affected:
+                if key in current:
+                    prior=current.pop(key)
+                    superseded.add(prior)
+                    if observed[prior]=='running':
+                        observed[prior]='interrupted'
+                statuses[key]='waiting'
+            dirty.update(affected)
+            if kind=='input':
+                inputs[name]={k:x[k] for k in ('name','version','path','sha256')}
+                input_paths.add(x['path'])
+                damaged=None
         elif kind=='plan':
+            check(task is None,'unexpected plan task')
             check(x['before']==list(specs),'plan predecessor')
             cause=x.get('evidence')
             # Older explicitly linked failure plans named the observation but not its field.
@@ -94,44 +210,43 @@ def replay(state,load=None):
                 check(key not in specs,'duplicate assignment')
                 specs[key]=item
                 statuses[key]='waiting'
+                dirty.add(key)
+                for source in item['uses']:
+                    consumers[source].append(key)
+                for dep in item['depends']:
+                    children[dep].append(key)
             check(x['after']==list(specs),'plan order')
             _graph(specs,inputs)
         elif kind=='damaged':
-            check(inputs.get(x['name'])==x['previous'],'unknown damaged input')
+            damaged=x['name']
+            check(task is None and damaged in inputs and canonical(inputs[damaged])==canonical(x['previous']),
+                  'unknown damaged input')
         else:
             check(task in specs,'task not planned')
             prev=statuses[task]
             spec=specs[task]
-            def missing_values():
-                missing=[]
-                for dep in spec.get('failure_values',[]):
-                    check(statuses[dep]=='failed','failure guard needs a failed dependency')
-                    u=attempts[current[dep]]
-                    if not accepts_failure(spec,load(u['artifact'])['delivery']['values']):
-                        missing.append(dict(task=dep,attempt=u['seq'],sha256=u['digest']))
-                return missing
             if kind=='failure_guard':
                 specs[task]=tighten_guard(spec,x['dependencies'],x.get('form'),x['reason'],prev)
                 _graph(specs,inputs)
-            elif kind in ('waiting','blocked','ready','skipped'):
-                check(x['previous']==prev and prev in ('waiting','blocked','ready','skipped'),'previous state')
-                expected_state=pending_status(spec,statuses)
-                if load is not None or not spec.get('failure_values'):
-                    absent=missing_values() if expected_state=='ready' and spec.get('failure_values') else []
-                    check(kind==('skipped' if absent else expected_state),'dependency decision')
-                    check(x.get('missing_values',[])==absent,'missing or inconsistent failure evidence')
+                dirty.add(task)
+            elif kind in _PENDING:
+                check(x['previous']==prev and prev in _PENDING and kind!=prev,'previous state')
+                allowed,absent=waiting_states(task)
+                check(task in dirty and kind in allowed,'dependency decision')
+                if absent is not None:
+                    check(canonical(x.get('missing_values',[]))==canonical(absent),'missing or inconsistent failure evidence')
                 statuses[task]=kind
+                dirty.discard(task)
+                dirty.update(children.get(task,()))
             elif kind=='decision':
                 check(task not in pending and prev=='ready','decision outside claim')
                 pending[task]=x
             elif kind=='running':
-                check(prev=='ready','not claimable')
-                if load is not None:
-                    check(not missing_values(),'cannot claim without failure measurements')
+                check(prev=='ready' and task not in current and 'ready' in waiting_states(task)[0],'not claimable')
                 counts[task]+=1
                 key=task,counts[task]
                 a=attempts.get(key)
-                check(a is not None and key[1]==x['attempt'],'missing or out-of-order attempt')
+                check(a is not None and type(x['attempt']) is int and key[1]==x['attempt'],'missing or out-of-order attempt')
                 check(all(x[k]==a[k] for k in ('instance','job','executor','expires','ticket')),'claim fields')
                 refs=[inputs[n] for n in spec['uses']]
                 for dep in spec['depends']:
@@ -175,7 +290,7 @@ def replay(state,load=None):
                 check(prev=='running','finish outside lease')
                 key=current[task]
                 a=attempts[key]
-                check(a['seq']==x['attempt'],'wrong completion')
+                check(type(x['attempt']) is int and a['seq']==x['attempt'],'wrong completion')
                 if kind=='interrupted':
                     check(x['instance']==a['instance'],'wrong interruption instance')
                     if 'trigger' in x:
@@ -192,26 +307,20 @@ def replay(state,load=None):
                               and retry['command']['exit_code']==0 and retry['command']['argv'],
                               'resumed host intake')
                 statuses[task]=observed[key]=kind
-            elif kind=='invalidated':
-                if task in current:
-                    key=current.pop(task)
-                    superseded.add(key)
-                    if prev=='running':
-                        observed[key]='interrupted'
-                statuses[task]='waiting'
-            elif kind=='retry':
-                check(prev=='waiting' and task not in current,'retry without release')
+                dirty.update(children.get(task,()))
             else:
                 check(False,'unsupported event')
     require(not pending,'unclaimed decision')
+    require(not invalid and damaged is None,'unfinished invalidation or input repair')
+    settled()
     require(canonical(inputs)==canonical(state['inputs']),'current inputs')
     require(canonical(specs)==canonical(state['tasks']),'task definitions')
     require(statuses==state['status'],'current statuses')
     require(attempts.keys()==observed.keys(),'attempt set')
     for key,a in attempts.items():
-        require(bool(a['obsolete'])==(key in superseded),f'visibility of {key}')
+        require(type(a['obsolete']) is int and a['obsolete']==int(key in superseded),f'visibility of {key}')
         require(a['status']==observed[key],f'final state of {key}')
-        require((a['status'] in ('done','failed'))==bool(a['artifact'] and a['digest']),f'promotion of {key}')
+        require((a['status'] in ('done','failed'))==bool(a['artifact'])==bool(a['digest']),f'promotion of {key}')
         require((a['status']=='running')==(a['ended'] is None),f'closing time of {key}')
         if load is None:
             continue

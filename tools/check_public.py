@@ -14,6 +14,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.edition import STUDY_ID
+from src.scientific import spectral_assessment
 
 
 def read(path):
@@ -81,6 +82,9 @@ def validate(summary):
                 ("done" if claim == "C1" else "failed"), "numerical status " + claim)
         require(actual["measures"] == first["values"], "unmatched observation")
         protocol = read(ROOT/"inputs"/(claim+".json"))
+        finding = spectral_assessment(first["values"], protocol)
+        require(first["assessment"] == finding and first["next"] == finding["next"],
+                "assessment differs from certified observations")
         target = [(group, i, x) for group in protocol["rows"]
                   for i, x in enumerate(group["target"], 1)]
         require(len(target) == actual["total"] == (9 if claim == "C1" else 15), "coverage")
@@ -157,8 +161,19 @@ def probe(s):
             and test["anomalies"][0]["mode"] == 1, "perturbation was not isolated")
     receipt, = (folder/"results/compare").glob("*.json")
     require(read(receipt)["delivery"] == test, "probe receipt")
+    finding = test["assessment"]
+    require(finding == spectral_assessment(changed, spec) and
+            finding["facts"]["different"] == 1 and finding["cause"] == "undetermined" and
+            finding["next"] == test["next"] and "转录" in test["next"],
+            "probe assigned a cause without independent evidence")
+    # Only this controlled pair identifies a changed reference. A lone
+    # comparison would not show whether the reference or prediction changed.
+    investigation = dict(finding, changed="one_reference", same_observations=True,
+                         excluded=finding["excluded"] + ["本次对照中各阶计算读数均未改变。"],
+                         next="先核对被改动的参考格及转录版本，原文正误仍需独立核读。")
     return {"from": before, "to": changed[0]["reference"], "decision": changed[0]["decision"],
             "status": test["status"], "anomalies": test["anomalies"], "investigate": test["next"],
+            "controlled_comparison": investigation,
             "receipt": receipt.relative_to(ROOT).as_posix()}
 
 

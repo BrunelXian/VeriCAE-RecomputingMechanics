@@ -17,29 +17,31 @@
         "src/__init__.py"
       ],
       "examples": [
-        "inputs/B01.json"
+        "inputs/B01.json",
+        "docs/evolution/EC001/ledger.md"
       ],
       "tests": [
         "tests/test_hatchery.py",
         "tests/test_flow.py",
-        "tests/__init__.py"
+        "tests/__init__.py",
+        "tests/test_invalidation.py"
       ],
-      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_hatchery.py",
+      "example": "& $py -B -E -s -X utf8 -m unittest tests.test_invalidation",
       "inputs": "带任务 ID、输入版本和追加理由的依赖图",
       "output": "每个目录独立的 SQLite 队列及票据",
       "failure": "缺依赖、重复键或越权角色被接受",
-      "origin": "项目自研，run001",
+      "origin": "项目自研，run001，EC001 修订",
       "owner": "Izsha-001",
       "dependencies": "Python 3.12 标准库",
       "scope": "通用流程",
       "adaptation": "每个研究单元独立建目录，定义角色和计算处理器",
       "limitations": "单机事务队列，不发起模型调用",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "合成样本自检",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "本次 test_hatchery.py 回归通过，覆盖所列入口",
-      "sha256": "9dbcf85b0c3532c2060303cf5bf49a5b36c1fb51638652489d33106feddf6209"
+      "result": "依赖图、独立支线和换版检查见 test_invalidation，用本地事务登记领取",
+      "sha256": "1296db1543bed01a4fd3eccf331a8d11e8111b90c20141100697a3b3fb9407e5"
     },
     {
       "id": "TECH-0002",
@@ -85,31 +87,34 @@
       "sources": [
         "src/hatchery.py",
         "src/units.py",
-        "src/study.py"
+        "src/study.py",
+        "src/ledger.py"
       ],
       "examples": [
-        "inputs/B02.json"
+        "inputs/B02.json",
+        "docs/evolution/EC001/ledger.md"
       ],
       "tests": [
         "tests/test_revisions.py",
-        "tests/test_revised_terms.py"
+        "tests/test_revised_terms.py",
+        "tests/test_invalidation.py"
       ],
-      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_revisions.py",
-      "inputs": "同一逻辑输入的新版本、单位与理由",
-      "output": "失效的后继任务和可复用的旧记录",
-      "failure": "修订后仍采纳过期结果",
-      "origin": "项目自研，run001",
+      "example": "& $py -B -E -s -X utf8 -m unittest tests.test_invalidation",
+      "inputs": "命名输入、版本内容和修订理由，任务图含 uses 与 depends",
+      "output": "当前版本和失效后继，旧尝试留存供审计",
+      "failure": "清单与按事件时点重新推导的失效集合不同，或旧结果仍可用",
+      "origin": "项目自研，run001，EC001 修订",
       "owner": "Izsha-001",
       "dependencies": "Python 3.12 标准库",
       "scope": "通用流程",
       "adaptation": "先声明变更影响范围再修订副本",
-      "limitations": "不自动迁移旧协议",
+      "limitations": "版本变更和失败重试分别核验。旧库只读回查，不就地升级",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "合成样本自检",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "本次 test_revisions.py 回归通过，覆盖所列入口",
-      "sha256": "e7c194ff94ae28b7468310b1f5e792a7fe244f8dd0227d0b158eb55c11926541"
+      "result": "对照同值写入、级联换版和在途旧尝试，保留无关支线",
+      "sha256": "90bed0839df1e15b802a8b0bf0611da5290869582478cff6d07464e6c8e23a79"
     },
     {
       "id": "TECH-0004",
@@ -153,31 +158,34 @@
       "entry": "src/interruption.py:demonstrate",
       "sources": [
         "src/interruption.py",
-        "src/hatchery.py"
+        "src/hatchery.py",
+        "src/ledger.py"
       ],
       "examples": [
-        "inputs/B01.json"
+        "inputs/B01.json",
+        "docs/evolution/EC001/ledger.md"
       ],
       "tests": [
         "src/interruption.py",
-        "tests/test_hatchery.py"
+        "tests/test_hatchery.py",
+        "tests/test_invalidation.py"
       ],
-      "example": "& $py -B -E -s -X utf8 -m src.interruption",
+      "example": "& $py -B -E -s -X utf8 -m unittest tests.test_invalidation",
       "inputs": "含实例号和租期的静力梁队列",
       "output": "领取次数、首张签收摘要、迟交结果",
       "failure": "首张签收改变、迟交被接纳或次数偏离 1/2/1",
-      "origin": "项目自研，run001",
+      "origin": "项目自研，run001，EC001 修订",
       "owner": "Izsha-001",
       "dependencies": "Python 3.12 标准库",
       "scope": "通用流程",
       "adaptation": "用新目录演练，在确认进程退出后恢复准确实例",
-      "limitations": "实测覆盖本地子进程退出，未覆盖整机断电",
+      "limitations": "受控进程退出和租期回收分开验证，未覆盖整机断电。该命令只测合成恢复",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "隔离回放与自检",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "本次进程恢复后首项签收不变，迟交拒绝，领取次数为 1/2/1",
-      "sha256": "e4055456093b58a02577101962b3919dab4750c8ff90e30431b0bde84b9c6c79"
+      "result": "run001 隔离回放保留原解析、两次求解尝试记录和一次比较，合成测试另查恢复与迟交",
+      "sha256": "de224c72c3f9f8968986297354aa1cfea426f3752eed794cc187ef72f12c5376"
     },
     {
       "id": "TECH-0006",
@@ -191,28 +199,30 @@
         "src/hatchery.py"
       ],
       "examples": [
-        "inputs/B01.json"
+        "inputs/B01.json",
+        "docs/evolution/EC001/ledger.md"
       ],
       "tests": [
         "tests/test_ledger.py",
-        "tests/test_lineage.py"
+        "tests/test_lineage.py",
+        "tests/test_invalidation.py"
       ],
-      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_ledger.py",
-      "inputs": "事件序列、快照和签收链",
-      "output": "重建状态及证据引用",
-      "failure": "重放与持久化状态不符",
-      "origin": "项目自研，run001",
+      "example": "& $py -B -E -s -X utf8 -m unittest tests.test_invalidation",
+      "inputs": "事件序列、任务图、尝试及快照，可选独立可信的早期快照 before",
+      "output": "replay 返回各项计数，冲突抛出 ValueError。Hatchery.verify 返回错误列表",
+      "failure": "清空影响清单、漏记失效或旧尝试仍可见却通过",
+      "origin": "项目自研，run001，EC001 修订",
       "owner": "Izsha-001",
       "dependencies": "Python 3.12 标准库",
       "scope": "通用流程",
-      "adaptation": "沿用事件格式并独立保存可信摘要",
-      "limitations": "一致性检查不能证明原始结论真实",
+      "adaptation": "需要核历史文件时传读取函数或调用 Hatchery.verify，可信前缀须在变更前另行保留",
+      "limitations": "内部自洽的历史改写可能无法辨认。前缀不能证明后续事件完整或签发人身份",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "合成样本自检",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "本次 test_ledger.py 回归通过，覆盖所列入口",
-      "sha256": "ae7aaeab675f00d82d4614cab7ba693cdd6065d617da7049234bd2c785b0b7df"
+      "result": "test_invalidation 的 10 项通过，包括漏失效、无关分支、重复换版和前缀核对",
+      "sha256": "2eb3fb8d072226bcc2f0f00f0baae54fcc090ed339e4eb7bfd352a3e1118060a"
     },
     {
       "id": "TECH-0007",
@@ -232,24 +242,25 @@
       ],
       "tests": [
         "tests/test_measurement.py",
-        "tests/test_receipt_checks.py"
+        "tests/test_receipt_checks.py",
+        "tests/test_field_intake.py"
       ],
-      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_measurement.py",
+      "example": "& $py -B -E -s -X utf8 -m unittest tests.test_field_intake",
       "inputs": "任务指定的模型、网格和带单位测量",
       "output": "逐任务核查与原协议评估",
       "failure": "错网格、伪造观测或错方向通过",
-      "origin": "项目自研，run001",
+      "origin": "项目自研，run001，EC001 修订",
       "owner": "Izsha-001",
       "dependencies": "Python 3.12 标准库",
       "scope": "通用流程",
-      "adaptation": "为新处理器补登记数值检查规则",
-      "limitations": "只能复算已编码的观测量",
+      "adaptation": "为工位声明独立测量校验。场导出使用 TECH-0126 和 TECH-0127",
+      "limitations": "仅覆盖已编码的观测量和约定。历史无绑定结果不得补签",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "合成样本自检",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "本次 test_measurement.py 回归通过，覆盖所列入口",
-      "sha256": "992b6858f4a2931408451dd80475fa8334f9ab820cff0be2b9cd665af99d6ee0"
+      "result": "保留梁与热工位，对新增场规则另检缺件、错件和直接提交",
+      "sha256": "cf2fde9b500daf00d0ca9ba1ff6ecba32d224fe6c864ce3ead5316b801d5dcbf"
     },
     {
       "id": "TECH-0008",
@@ -350,11 +361,11 @@
       "adaptation": "为新模型声明可观测量和鉴别实验",
       "limitations": "力与力矩一致不能排除截面方向错误",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "历史回归实测",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "本次 test_assessment.py 回归通过，覆盖所列入口",
-      "sha256": "eb396f534610fa52faffc0e565a8b5e26d22182e11ab15ca21278a5ce8e0be87"
+      "result": "run001 基线 test_assessment.py 回归通过，覆盖所列入口",
+      "sha256": "61da8d4f739337eaccec7e32a89a4bdbba321fa93aefa73b8e53318dfb3b77ff"
     },
     {
       "id": "TECH-0011",
@@ -518,11 +529,11 @@
       "adaptation": "逐项重建边界并检查零端块极限",
       "limitations": "扫描本身不保证没有漏根",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "历史回归实测",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "本次 test_research.py 回归通过，覆盖所列入口",
-      "sha256": "30bee3dc1285667188667a2d27c71b657277b9ed65d4082531fc5f30b691b6c9"
+      "result": "run001 基线 test_research.py 回归通过，覆盖所列入口",
+      "sha256": "bbbf1da041596f74a3de3dfd235de0595c187a7cf9fd6df7fa8af2913557d225"
     },
     {
       "id": "TECH-0016",
@@ -533,7 +544,9 @@
       "sources": [
         "src/spectral_window.py",
         "src/modal.py",
-        "src/enclosure.py"
+        "src/enclosure.py",
+        "src/study.py",
+        "src/scientific.py"
       ],
       "examples": [
         "inputs/C1.json",
@@ -541,24 +554,25 @@
       ],
       "tests": [
         "tests/test_numeric_window.py",
-        "tests/test_public_replay.py"
+        "tests/test_public_replay.py",
+        "tests/test_scientific.py"
       ],
       "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_numeric_window.py",
       "inputs": "印刷 λ、阶次和绝对限 5×10⁻⁷",
       "output": "逐阶相容、超差或未决",
       "failure": "未决被计为通过或错阶匹配",
-      "origin": "项目自研，run001",
+      "origin": "项目自研，run001，EC001 修订",
       "owner": "Izsha-001",
       "dependencies": "Python 3.12 标准库",
       "scope": "模型方法",
       "adaptation": "换论文时先冻结原表列、精度和舍入约定",
       "limitations": "印刷相容与连续梁 Ω 精度分开统计",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "隔离回放与自检",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "本次表 1 选列 9/9，表 2 选列 9/15，保留六项超差",
-      "sha256": "2e5cdc87d561c7aa062fdc4c723700892defbc980bbd9850512906f1138ad5b4"
+      "result": "run001 隔离复查表 1 选列 9/9，表 2 选列 9/15，保留六处超差和未定原因",
+      "sha256": "28a3f84ae32bea8361aecf463723350876ab49fcdb39265a6adece911a3b0d9b"
     },
     {
       "id": "TECH-0017",
@@ -905,11 +919,11 @@
       "adaptation": "新论文需重建范围和摘要，变参使用独立修订分支",
       "limitations": "本次只复测分支和输入，不宣称重算全部 562 阶",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "历史回归实测",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "本次测试单阶缺失、拒收错误方向和不应补发的分支",
-      "sha256": "6804cb7007fb395b8d337762e6e3f51dc8ba4b1b6240ad56b75cd544167b78e1"
+      "result": "run001 基线测试单阶缺失、拒收错误方向和不应补发的分支",
+      "sha256": "83b5d07bbf470b59bef5c3e859e7c64327a48ff9f3ebebcbdb69e907f4dd9dd6"
     },
     {
       "id": "TECH-0027",
@@ -944,11 +958,11 @@
       "adaptation": "另存独立参照并在求解后加入",
       "limitations": "覆盖核对本身不能确认每个频率准确",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "历史回归实测",
       "reuse": "固定案例",
       "visibility": "公开",
-      "result": "本次核对 562 个不同物理阶次及 68 个同模型别名",
-      "sha256": "62ac9f7d75aa33f6b298f4977f1ef21c49740efb83b08ee32c40e8b72172d862"
+      "result": "run001 基线核对 562 个不同物理阶次及 68 个同模型别名",
+      "sha256": "13deedaa385a966e5c71a50e204cbc04bfaf103444a4aef1215b981c6f1c9ce6"
     },
     {
       "id": "TECH-0028",
@@ -1487,24 +1501,25 @@
       "tests": [
         "tests/test_flow.py",
         "tests/test_ledger.py",
-        "tests/test_mission.py"
+        "tests/test_mission.py",
+        "tests/test_field_intake.py"
       ],
-      "example": "& $py -B -E -s -X utf8 -m unittest discover -s tests -p test_flow.py",
+      "example": "& $py -B -E -s -X utf8 -m unittest tests.test_field_intake",
       "inputs": "单个任务目录和已登记证据",
       "output": "载荷清单、校验结论与交付包",
       "failure": "路径越界、摘要不符或出现未登记证据",
-      "origin": "项目自研，run001",
+      "origin": "项目自研，run001，EC001 修订",
       "owner": "Izsha-001",
       "dependencies": "Python 3.12 标准库",
       "scope": "通用流程",
-      "adaptation": "先核实所有输入和允许分发范围",
-      "limitations": "导出包仍须独立保密审查",
+      "adaptation": "先核实所有输入和允许分发范围。场任务按原版本带入绑定和终态记录",
+      "limitations": "包内一致性不认证签发者。仍须独立保密审查",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "合成样本自检",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "本次 test_flow.py 回归通过，覆盖所列入口",
-      "sha256": "f45776c24a51cd91f54cba27843f314ff0eb2f74777efd4f8096852f74c5803c"
+      "result": "合成场签收后导出并审计。另核输入换版时的当前可见性",
+      "sha256": "402e3a959a27cf7f2d933ab60dceb11e5491ba28a94f1f419be8be7bbafb65a8"
     },
     {
       "id": "TECH-0044",
@@ -1535,18 +1550,18 @@
       "inputs": "模型与协议文件、已登记的 SHA-256",
       "output": "冻结输入或版本不符异常",
       "failure": "更换协议和清单后仍被接受",
-      "origin": "项目自研，run001",
+      "origin": "项目自研，run001，EC001 修订",
       "owner": "Izsha-001",
       "dependencies": "Python 3.12 标准库",
       "scope": "通用流程",
       "adaptation": "登记新基线并保留可信仓库版本",
       "limitations": "摘要依赖代码和初始基线可信",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "隔离回放与自检",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "本次 test_public_replay.py 回归通过，覆盖所列入口",
-      "sha256": "da64394560b125a1e3f1fd9160d8db1395878ef19a1b690fdadef4be9a27b5c7"
+      "result": "隔离回放核查输入锁，test_public_replay 四项均通过",
+      "sha256": "348c931ff666f906012f34b6e8a404a8ca34d599697a6a28d09f2b724235120e"
     },
     {
       "id": "TECH-0045",
@@ -1602,7 +1617,8 @@
         "src/edition.py"
       ],
       "examples": [
-        "inputs/P01.json"
+        "inputs/P01.json",
+        "reports/run001/claims.json"
       ],
       "tests": [
         "tests/test_public_replay.py",
@@ -1612,18 +1628,18 @@
       "inputs": "主张清单、文件摘要和相对链接",
       "output": "可查验的证据链及断链报告",
       "failure": "缺失记录、摘要错位、失效锚点或活动内容",
-      "origin": "项目自研，run001",
+      "origin": "项目自研，run001，EC001 修订",
       "owner": "Izsha-001",
       "dependencies": "Python 3.12 标准库",
       "scope": "通用流程",
       "adaptation": "为每项主张写清缺失证据及范围",
       "limitations": "静态检查不代表浏览器渲染通过",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "历史回归与登记核对",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "本次检查公开主张摘要及链接，包含断链负例",
-      "sha256": "29288b4fe87927e939c621bd185b58d57fc9302a4ff17d86c830b1991acfe86c"
+      "result": "run001 历史核对公开主张和断链负例。EC001 更改实现后按对应版本复核主张映射",
+      "sha256": "76c2f9439fcf6ff9b3acc54c8301516f4a46f503ea54eb212c3424bab6030566"
     },
     {
       "id": "TECH-0047",
@@ -1632,31 +1648,35 @@
       "purpose": "在交付前验证单点扰动与失败判据",
       "entry": "tools/check_public.py:probe",
       "sources": [
-        "tools/check_public.py"
+        "tools/check_public.py",
+        "src/study.py",
+        "src/scientific.py"
       ],
       "examples": [
         "inputs/C1.json",
         "reports/run001/checks.json"
       ],
       "tests": [
-        "tools/check_public.py"
+        "tools/check_public.py",
+        "tests/test_public_replay.py",
+        "tests/test_scientific.py"
       ],
       "example": "& $py -B -E -s -X utf8 tools/check_public.py $summary --probe",
       "inputs": "新生成摘要和临时改动的一阶参考值",
       "output": "单阶异常、调查建议及签收位置",
-      "failure": "求解值变化、其他阶误报或丢失调查建议",
-      "origin": "项目自研，run001",
+      "failure": "漏报、多报、改动计算读数，或在无独立证据时归因于数值截断",
+      "origin": "项目自研，run001，EC001 修订",
       "owner": "Izsha-001",
       "dependencies": "Python 3.12 标准库",
       "scope": "run001 专项",
       "adaptation": "替换观测对象后重新设计负对照",
       "limitations": "只测试明确的比较规则",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "隔离回放与自检",
       "reuse": "固定案例",
       "visibility": "公开",
-      "result": "本次只修改首阶参考值，恰好一项异常且有调查建议",
-      "sha256": "dadba690fa9415d0bed7d6989f1af6a43af24ad51717071d12cf5573011c9f57"
+      "result": "单改一阶参照，计算读数不变且唯一异常仍保留。调查先查参照与转录版本",
+      "sha256": "3894026847b6c6f47eb794c8a2837771d89405f70bb29f33bef766196e8c55ed"
     },
     {
       "id": "TECH-0048",
@@ -1703,27 +1723,28 @@
         "tools/check_registry.py"
       ],
       "examples": [
-        ".codex/agents/izsha.toml"
+        ".codex/agents/izsha.toml",
+        ".codex/agents/evolution_chamber.toml"
       ],
       "tests": [
         "tools/check_registry.py"
       ],
       "example": "& $py -B -E -s -X utf8 tools/check_registry.py",
-      "inputs": "稳定 ID、实现、测试、示例和摘要",
+      "inputs": "技术记录、已分配编号上限、保留号段、角色、实现、测试及示例",
       "output": "漏登记、路径与内容一致性检查",
-      "failure": "重复 ID、缺失文件、内容变化或断链",
-      "origin": "项目自研，run001",
+      "failure": "漏登记、编号重复或丢失、占用保留号、退役替代无效、摘要不符或断链",
+      "origin": "项目自研，run001，EC001 修订",
       "owner": "Izsha-001",
       "dependencies": "Python 3.12 标准库",
       "scope": "通用流程",
-      "adaptation": "增量核对后手工登记新技术并更新摘要",
-      "limitations": "静态关联不能证明科学结论",
+      "adaptation": "新能力分配未占用的下一编号并同步 issued_through，退役保留原号，替代项须为有效条目或 null",
+      "limitations": "角色配置检查不验证宿主加载。摘要用于一致性核对，无法认证发布者或科研结论",
       "implementation": "已实现",
-      "validation": "回归实测",
+      "validation": "目录自检",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "本次漏登记与断链负例均拒绝，连续两次正常检查结果一致",
-      "sha256": "d4c856da4cdf926faf529e7905bfcf3b7f1dd793ec58bbc44ffe735561bc3bed"
+      "result": "静态检查覆盖稳定编号、退役替代关系、角色、源码、示例和本地链接",
+      "sha256": "8b176e597608be2b3c0baa881bf5dcb19339c87972c06de026379bac93a984ca"
     },
     {
       "id": "TECH-0050",
@@ -1820,7 +1841,157 @@
       "visibility": "公开",
       "result": "本次九次试多项式已得到五个负主元",
       "sha256": "4176c3ac7c5b5fa3e906742b7d28c7004d1e1504d93fb4a17b87859b01fb1c87"
+    },
+    {
+      "id": "TECH-0125",
+      "name": "区分交付、稳定性与数值相容",
+      "area": "离线交接与判定",
+      "purpose": "对同一观测量分别记录执行、收件、稳定性、相容性和证据支持范围",
+      "entry": "src/scientific.py:assess",
+      "sources": [
+        "src/scientific.py",
+        "src/study.py"
+      ],
+      "examples": [
+        "docs/evolution/EC001/science.md"
+      ],
+      "tests": [
+        "tests/test_scientific.py",
+        "tests/test_public_replay.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest tests.test_scientific",
+      "inputs": "预测与参照、共同单位、容差和扰动范围。相对容差用比例，绝对容差沿观测量单位",
+      "output": "中心值、误差区间、状态、证据范围和下一项核查，原因可保持未定",
+      "failure": "把缺证据写成相容、把跨线区间写成确定，或用同表拟合替代独立判断",
+      "origin": "项目自研，EC001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "同量纲、同定义的单点比较。另有 spectral_assessment 用于逐阶复核",
+      "adaptation": "先声明参照分母、阈值和来源。quadrature_check 按同一单位核对两档求积读数",
+      "limitations": "调用者独立提供可信度、稳定性和证据类型。两档一致不证明积分已收敛",
+      "implementation": "已实现",
+      "validation": "合成样本自检",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "8 项合成自检通过，包括闭边界、零分母、缺证据、同表拟合和求积冲突",
+      "sha256": "a3f3f61d92fccfbb10b69b2c6fc72a819482c2fdec68f603b6d198456479f7be"
+    },
+    {
+      "id": "TECH-0126",
+      "name": "绑定场导出与工单尝试",
+      "area": "离线交接与判定",
+      "purpose": "核对生产前登记和本次完成记录，拒收同规模错件并保留缺证据状态",
+      "entry": "src/field_intake.py:receive",
+      "sources": [
+        "src/field_intake.py",
+        "src/hatchery.py",
+        "src/receipt_checks.py",
+        "src/bundle.py",
+        "src/field_identity.py"
+      ],
+      "examples": [
+        "tools/ec001.py"
+      ],
+      "tests": [
+        "tests/test_field_intake.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest tests.test_field_intake.DeliveryTests",
+      "inputs": "field_plan、活动工单、原始与转换输入字节、成功终态、独立点参照和结果字节，单位由各分量约定",
+      "output": "签收记录，证据不足抛出 Unverified，其他内容冲突抛出 ValueError",
+      "failure": "缺少终态、不同结果、过期尝试或绕开必检规则后仍获得当前签收",
+      "origin": "项目自研，EC001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "field_export_v1 任务，计划指定 field_v1，文件系统须支持硬链接",
+      "adaptation": "先 prepare，再由可信生产方 complete，移交后 receive。先捕获 Unverified，再处理其父类 ValueError",
+      "limitations": "受信记录须独立保护。摘要不认证生产方，收件时不能倒填历史凭据",
+      "implementation": "已实现",
+      "validation": "合成样本自检",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "6 项收件测试通过，包括改名、同规模错件、并发重复交付、恢复和归档",
+      "sha256": "959400714f2e5324eaa15f1375b683fbd254e46bf134a26eec7b1fc50325efea"
+    },
+    {
+      "id": "TECH-0127",
+      "name": "按位置核验场值和分量",
+      "area": "离线交接与判定",
+      "purpose": "用独立场参照核对单元、局部点、分量和数值，允许整行合法重排",
+      "entry": "src/field_identity.py:compare_field",
+      "sources": [
+        "src/field_identity.py",
+        "src/field_intake.py"
+      ],
+      "examples": [
+        "tools/ec001.py"
+      ],
+      "tests": [
+        "tests/test_field_intake.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest tests.test_field_intake.IdentityTests",
+      "inputs": "单元族、部件、步、帧、点坐标、编号双射、分量与单位、独立参考行和导出行",
+      "output": "比较行数、首个错位键、错配数、不可辨数和数值一致性，enforce 负责拦截",
+      "failure": "拒绝合法重排，放行错位、缺点、重号或错分量，或将同值平台当作身份已证",
+      "origin": "项目自研，EC001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "每个单元族一个同构数据块。键和坐标精确匹配，分量绝对差限为 atol + rtol × 参考绝对值",
+      "adaptation": "分别声明物理点与导出编号映射。atol 用对应数值单位，rtol 无量纲。同一块采用相同容差参数",
+      "limitations": "没有独立点参照或多个位置同样匹配时身份待证。诊断本身不签收",
+      "implementation": "已实现",
+      "validation": "合成样本自检",
+      "reuse": "可按条件复用",
+      "visibility": "公开",
+      "result": "5 项位置测试通过，含双射、单点单元、局部交换、同值平台与畸形输入",
+      "sha256": "82f4c7ffd5fd017350c6fae8442f1dff1d7a45cbb17db8537448be8196b63bdb"
+    },
+    {
+      "id": "TECH-0128",
+      "name": "复跑合成场交接与换版",
+      "area": "离线交接与判定",
+      "purpose": "在新目录串联错件拒收、合法签收、旧版数值判定、输入换版和账本核查",
+      "entry": "tools/ec001.py:run",
+      "sources": [
+        "tools/ec001.py",
+        "src/field_intake.py",
+        "src/field_identity.py",
+        "src/scientific.py",
+        "src/hatchery.py",
+        "src/ledger.py"
+      ],
+      "examples": [
+        "tools/ec001.py"
+      ],
+      "tests": [
+        "tests/test_field_intake.py",
+        "tests/test_invalidation.py",
+        "tests/test_scientific.py"
+      ],
+      "example": "& $py -I -B -X utf8 tools/ec001.py",
+      "inputs": "内置的两点合成场，分量为 MPa，边载从 3 N 改为 4 N，可用 --out 指定不存在的目录",
+      "output": "decision.json、before.json 和 after.json，保留原始工单与签收位置",
+      "failure": "错件写入、正常件失败、换版后仍返回旧结果，或回放出现错误",
+      "origin": "项目自研，EC001",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "无求解器的交接示例，同一进程扮演不同角色",
+      "adaptation": "以 specimen 的结构替换为本案例计划、独立见证和预定判据。实际生产须分开控制证据",
+      "limitations": "不证明独立签发或新载荷下的物理结果，旧判定只对应 v1",
+      "implementation": "已实现",
+      "validation": "合成样本自检",
+      "reuse": "交接示例",
+      "visibility": "公开",
+      "result": "错件被拒，峰值与 9 MPa 的绝对差在 0.001 MPa 内，换版后为 ready 且当前结果为空",
+      "sha256": "aa565009287fb590ab412a03e625087b023c6ed657bf13cd9f6f300b1beb1fed"
     }
   ],
-  "retired": []
+  "retired": [],
+  "edition": "EC001",
+  "issued_through": 128,
+  "reserved_ranges": [
+    [
+      53,
+      124
+    ]
+  ]
 }
