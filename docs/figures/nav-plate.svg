@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="25" viewBox="0 0 132 25" lang="en" role="img" aria-labelledby="title desc">
+<title id="title">Plate study</title>
+<desc id="desc">Plate study</desc>
+<g font-family="Segoe UI, Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="132" height="25" rx="5" fill="#315f91" stroke="none" stroke-width="1"/>
+<rect x="7" y="6" width="21" height="13" rx="0.8" fill="none" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="17.5" cy="12.5" r="4" fill="none" stroke="#ffffff" stroke-width="1.4"/>
+<text x="78" y="17.6" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="600">Plate study</text>
+</g>
+</svg>

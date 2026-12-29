@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="25" viewBox="0 0 132 25" lang="zh-CN" role="img" aria-labelledby="title desc">
+<title id="title">梁频数据</title>
+<desc id="desc">梁频数据</desc>
+<g font-family="Segoe UI, Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="132" height="25" rx="5" fill="#127464" stroke="none" stroke-width="1"/>
+<path d="M8 6V19H27 M13 16V13M19 16V6M25 16V10" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="17.6" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="600">梁频数据</text>
+</g>
+</svg>

@@ -1,70 +1,57 @@
-# VeriCAE-Recomputing-Mechanics
+# VeriCAE · Recomputing Mechanics
 
-A long-term research initiative using AI agents to independently reproduce and verify key numerical results from selected computational mechanics papers, building a growing library of reproducible models and scientific evidence.
+**Agent-led reproduction and verification in computational mechanics** · [简体中文](README.zh-CN.md)
 
-[中文快速开始](README.zh-CN.md) · [run001 report](reports/run001/REPORT.md) · [Technology catalog](docs/technology/README.md) · [Maintenance](docs/maintenance/izsha.md)
+[![Plate study](docs/figures/nav-plate.svg)](docs/case-studies/plate.md) [![Beam data](docs/figures/nav-beam.svg)](reports/run001/frequencies.csv) [![Workflow](docs/figures/nav-workflow.svg)](#how-agents-test-a-claim) [![Reproduce](docs/figures/nav-reproduce.svg)](#reproduce)
 
-## EC001 · Try an offline handoff
+## Does a closer match to the paper mean a better simulation?
 
-From the repository root run `& $py -I -B -X utf8 tools/ec001.py` in PowerShell, with `$py` set to the absolute path of a verified CPython 3.12. This small example uses only the standard library and synthetic data. It rejects a swapped delivery, checks a position-bound field, accepts the original once, then invalidates it on an input revision. Open the printed `decision.json` for the prior comparison, ticket and current state.
+In a post-reveal check of a plate with a circular hole, CST triangles differed from the printed stress concentration factor by 0.25% and refined Q8 quadrilaterals by 2.02%. **The ranking reversed** against the continuum estimate for the same idealised model.
 
-[Procedure and release notes](docs/evolution/EC001/README.md) · [Ledger](docs/evolution/EC001/ledger.md) · [Assess a comparison](docs/evolution/EC001/science.md) · [One Overlord thread per paper](docs/maintenance/paper-start.md)
+[![Plate in tension. At d/W = 0.7, the CST and Q8 differences are 0.24949% and 2.01834% against print, then 2.21301% and 0.01018% against the continuum estimate.](docs/figures/plate-ranking.svg)](docs/figures/plate-ranking.svg)
 
-The EC001 entry point does not run a solver. The separate run001 demo and full historical suite below include numerical solves. A discrepancy now prompts a source, version, unit and observable check before investigating convergence. The six open differences remain unresolved.
+*We held the symmetric end tractions fixed. Both mesh and stress recovery changed, so we cannot isolate the effect of element order.* [Plate study and calculations](docs/case-studies/plate.md)
 
-## run001 · Which frequencies agree with the printed tables?
+**Initial predictions · partial support.** Modelling agents froze predictions before seeing the seven targets. Six met the 2% criterion. Five stayed inside when we varied both predictions and printed values. Changing the end restraint could also change the verdict. The authors’ exact constraints remain unknown.
 
-Our first study examines [Lai, Chen and Hsu (2008)](https://doi.org/10.3970/cmes.2008.034.087), a paper on non-uniform Euler–Bernoulli beams. The quick demo uses the uniform cantilever limit with a rigid end body. We transcribed selected Present columns on page 105 and independently solved the model. The lead reader had seen the printed targets.
+## Six beam frequencies remain unexplained
 
-| Observation | Recomputed result | Evidence |
-|---|---|---|
-| Table 1, n = 30 | 6/6 primary cells and 3/3 extension cells inside ±0.0000005 in √Ω | [Protocol](inputs/C1.json) |
-| Table 2, first five modes in each of three groups | 9/15 inside. Five below and one above. Maximum absolute difference ≈ 4.413 × 10⁻⁶ | [All 24 rows](reports/run001/frequencies.csv) |
-| Static benchmark, known width/height swap | 5.580357 → 22.321429 mm. Force and moment still balance. Repair returns 5.580357 mm | [Fixed checks](reports/run001/checks.json) |
-| Worker exits before submitting a solution | One reference, two solve attempts and one comparison. The stale worker cannot submit | [Recovery implementation](src/interruption.py) |
+For a uniform cantilever with a rigid tip body, agents reconstructed the vibration model and checked selected *Present* columns mode by mode. The lead reader had seen the targets.
 
-**Partial support.** The authors’ per-mode stopping history is unavailable. The six discrepancies remain open. The separate frequency check of 562 modal targets across 158 models uses a continuous-beam tolerance and cannot be counted as matches to the paper’s last printed digit.
+[![Of 24 dimensionless frequencies, all 9 in Table 1 are within the print window. In Table 2, 9 of 15 are inside, 5 below and 1 above.](docs/figures/beam-residuals.svg)](docs/figures/beam-residuals.svg)
 
-## Recompute on Windows
+*Each point is one mode. The shaded band spans ±0.0000005 in λ = √Ω, half the last printed place.* [24 rows of data](reports/run001/frequencies.csv) · [Parameters and method](reports/run001/REPORT.md)
 
-Clone or download the complete repository. Open PowerShell at its root. Use a verified CPython 3.12 with the standard library, including SQLite and venv. No packages, API keys, paper download or network are needed to run the demo. On first use, paste the absolute path to the Python executable when prompted.
+**Partial support.** All 9 selected Table 1 values agree at n = 30. In Table 2, 9 of 15 agree, five are low and one is high. Without the authors’ stopping history for each mode, we cannot attribute those differences to a particular error.
+
+## How agents test a claim
+
+Researchers set the question and limits. A host assigns work to AI agents. They identify the physical quantity, reconstruct the model and challenge their assumptions. Numerical programs compute predictions. Independent reviewers check source material, inputs and results.
+
+[![Claim, observable, model, frozen prediction, comparison and assessment. The plate targets were held separately. Disagreements trigger competing explanations and new checks.](docs/figures/investigation.svg)](docs/figures/investigation.svg)
+
+*The plate team kept targets separate by agreement. The beam study used visible references. In both studies a discrepancy can remain open.* [How comparisons are assessed](docs/evolution/EC001/science.md)
+
+One test of the plate result changed only the model length from 200 to 300 mm. The continuum estimate then fell inside the 2% window. That explains why agreement alone cannot identify the authors’ model. [See the counterexample](docs/case-studies/plate.md#what-can-change-the-verdict)
+
+## Evidence
+
+| Access | What you can check |
+|---|---|
+| Read now | [Beam report](reports/run001/REPORT.md) · [Model](inputs/P01.json) · [Comparison records](reports/run001/checks.json) · [Evidence index](reports/run001/claims.json) |
+| Run locally | [Solver-free handoff](docs/evolution/EC001/README.md) · [Numerical beam demo and tests](docs/reproduction/README.md) |
+| Summary only | [Plate study](docs/case-studies/plate.md). The full model, meshes and execution records are outside this release. Neither study establishes whole-paper replication. |
+
+## Reproduce
+
+For a solver-free check, set `$py` to a verified Python 3.12 executable’s absolute path. Run this in PowerShell at the repository root.
 
 ```powershell
-$env:VERICAE_PYTHON = (Resolve-Path -LiteralPath (Read-Host "Full path to a verified Python 3.12 executable")).Path
-& $env:VERICAE_PYTHON -B -I -c "import sys, venv, sqlite3, fractions, hashlib; print(sys.executable, sys.version)"
-if ($LASTEXITCODE -ne 0) { throw "Interpreter check failed" }
-.\RUN_DEMO.cmd
-if ($LASTEXITCODE -ne 0) { throw "Demo failed" }
+& $py -I -B -X utf8 tools/ec001.py
 ```
 
-The launcher creates a project-only environment without pip. An existing environment takes priority. It leaves an incomplete environment untouched. If that check fails, use a fresh checkout and an intact Python installation. For later runs use `.\RUN_DEMO.cmd`.
+Open the printed path to `decision.json` to see how a revised input invalidates an accepted result. This synthetic example exercises one handoff. The [full guide](docs/reproduction/README.md) separates it from numerical solves and explains which decisions still require a host.
 
-Each launch prints the new batch directory under `runs/`. Open its `index.html` for fresh results or open [reports/run001/index.html](reports/run001/index.html) from a local checkout for the fixed offline report. On GitHub use [the Markdown report](reports/run001/REPORT.md). The study stays `run001` while each batch gets a new ID. The control generated after the first solve varies on purpose.
+[Plate paper · Fethallah & Deghboudj (2022)](https://doi.org/10.18280/rcma.320503) · [Beam paper · Lai, Chen & Hsu (2008)](https://doi.org/10.3970/cmes.2008.034.087)
 
-## Check the evidence
-
-Run the commands below after a successful demo. If several launches overlap, set `$summary` to the file named by the desired batch. Stop on unexpected errors.
-
-```powershell
-$py = (Resolve-Path .\.venv\Scripts\python.exe).Path
-& $py -B -I -c "import sys, sqlite3, tomllib, unittest; print(sys.executable, sys.version)"
-$batch = Get-ChildItem -Directory -Path .\runs -Filter 'demo-*' | Sort-Object Name -Descending | Select-Object -First 1
-$summary = Join-Path $batch.FullName 'summary.json'
-& $py -B -E -s -X utf8 tools/check_public.py $summary --probe
-& $py -B -E -s -X utf8 tools/render_report.py $summary
-& $py -B -E -s -X utf8 -m unittest discover -s tests -v
-& $py -B -E -s -X utf8 tools/check_registry.py
-& $py -B -E -s -X utf8 -m src.catalog
-& $py -B -E -s -X utf8 -m src.offline
-```
-
-- The probe changes only the first Table 1 reference in a fresh copy. Look for one failed mode, its investigation recommendation and the comparison receipt. It never edits the locked inputs.
-- The report command compares five generated files with the checkout. Add `--write` only to regenerate the published projection after review. It excludes volatile execution metadata and the random control.
-- The default suite covers public inputs and isolated fixtures. Checks requiring private databases, historical assignments, archived bundles or independent review attachments belong to a separate local suite. Historical review opinions apply only to their original versions.
-- A passing workflow preserves the failed injected comparison and Table 2 discrepancies. Open `summary.json` and inspect `beam.control.status`, `modal.C2.status` and `recovery`. The fresh run also contains per-task input snapshots, raw numerical output and receipts.
-
-## Scope and reuse
-
-The original study involved 68 host-mediated research assignments including 52 additions to initial plans. Model-call counts and concurrency cannot be inferred from these work orders. The scripts implement a persistent queue, deterministic numerical work, an evidence-triggered benchmark investigation and controlled restart. A host still reads papers, evaluates ambiguities and coordinates native agents.
-
-Start with the [model record](inputs/P01.json), [evidence map](reports/run001/claims.json) and [structured technology registry](docs/technology/registry.json). The [project rules](AGENTS.md) separate maintenance from independent review. The public tree omits the paper itself, conversation records, private case histories and raw execution logs. Some locked protocols retain relative citations to historical material. The [public replay inputs](inputs/replay/guard.json) specify the corresponding portable datasets. The fixed reports document a single study. Transfer to a different paper requires a new model, provenance review and comparison protocol.
+Related work · [VeriCAE research framework](https://github.com/BrunelXian/VeriCAE) · [RL-LAM-ScanOpt for additive manufacturing](https://github.com/BrunelXian/RL-LAM-ScanOpt)

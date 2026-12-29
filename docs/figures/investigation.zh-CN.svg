@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410" lang="zh-CN" role="img" aria-labelledby="title desc">
+<title id="title">从文献主张到有条件的判定</title>
+<desc id="desc">智能体定义观测量与模型，数值程序给出预测。差异触发竞争假设与反例检查并回到比较。独立复核者另查证据。</desc>
+<g font-family="Segoe UI, Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="960" height="410" rx="0" fill="#f7fafc" stroke="none" stroke-width="1"/>
+<path d="M74 86V37H692V83" fill="none" stroke="#315f91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M692 85l-4.05 -9.0l8.1 0.0Z" fill="#315f91" stroke="#315f91" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="105" y="16" width="555" height="39" rx="0" fill="#f7fafc" stroke="none" stroke-width="1"/>
+<text x="382" y="43" text-anchor="middle" fill="#315f91" font-size="20" font-weight="600">仅孔板隔离参考值，待预测冻结后揭盲</text>
+<path d="M117 117H178" fill="none" stroke="#465e71" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M183 117l-11.0 4.95l0.0 -9.9Z" fill="#465e71" stroke="#465e71" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M269 117H330" fill="none" stroke="#465e71" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M335 117l-11.0 4.95l0.0 -9.9Z" fill="#465e71" stroke="#465e71" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M421 117H482" fill="none" stroke="#465e71" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M487 117l-11.0 4.95l0.0 -9.9Z" fill="#465e71" stroke="#465e71" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M573 117H644" fill="none" stroke="#465e71" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M649 117l-11.0 4.95l0.0 -9.9Z" fill="#465e71" stroke="#465e71" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M735 117H815" fill="none" stroke="#465e71" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M820 117l-11.0 4.95l0.0 -9.9Z" fill="#465e71" stroke="#465e71" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M54 91H82L94 103V143H54Z M82 91V103H94 M63 112H85 M63 122H85 M63 132H77" fill="none" stroke="#315f91" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="226" cy="117" r="21" fill="#ffffff" stroke="#315f91" stroke-width="2.8"/>
+<circle cx="226" cy="117" r="7" fill="#d6eee7" stroke="#127464" stroke-width="2.5"/>
+<path d="M226 86V104 M226 130V148 M195 117H213 M239 117H257" fill="none" stroke="#315f91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 97H406V137H350Z M350 97L378 137L406 97 M350 137L378 97L406 137 M378 97V137" fill="none" stroke="#315f91" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="350" cy="97" r="3.7" fill="#315f91" stroke="none" stroke-width="1"/>
+<circle cx="350" cy="137" r="3.7" fill="#315f91" stroke="none" stroke-width="1"/>
+<circle cx="378" cy="97" r="3.7" fill="#315f91" stroke="none" stroke-width="1"/>
+<circle cx="378" cy="137" r="3.7" fill="#315f91" stroke="none" stroke-width="1"/>
+<circle cx="406" cy="97" r="3.7" fill="#315f91" stroke="none" stroke-width="1"/>
+<circle cx="406" cy="137" r="3.7" fill="#315f91" stroke="none" stroke-width="1"/>
+<path d="M517 111V105A13 13 0 0 1 543 105V111" fill="none" stroke="#127464" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="510" y="111" width="40" height="30" rx="4" fill="#d6eee7" stroke="#127464" stroke-width="2.7"/>
+<circle cx="530" cy="123" r="3.8" fill="#127464" stroke="none" stroke-width="1"/>
+<path d="M530 123V131" fill="none" stroke="#127464" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M664 107H718 M664 128H718" fill="none" stroke="#465e71" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="678" cy="107" r="6.5" fill="#315f91" stroke="none" stroke-width="1"/>
+<rect x="697" y="121" width="14" height="14" rx="1" fill="#127464" stroke="none" stroke-width="1"/>
+<path d="M678 94H704 M678 91V97 M704 91V97" fill="none" stroke="#ae431e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M837 96H868L889 117L868 138H837Z" fill="#d6eee7" stroke="#127464" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M847 117L856 126L872 108" fill="none" stroke="#127464" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="74" y="176" text-anchor="middle" fill="#16344e" font-size="21" font-weight="700">文献主张</text>
+<text x="74" y="202" text-anchor="middle" fill="#465e71" font-size="18" font-weight="400">原文</text>
+<text x="226" y="176" text-anchor="middle" fill="#16344e" font-size="21" font-weight="700">定义观测量</text>
+<text x="226" y="202" text-anchor="middle" fill="#465e71" font-size="18" font-weight="400">智能体</text>
+<text x="378" y="176" text-anchor="middle" fill="#16344e" font-size="21" font-weight="700">重建模型</text>
+<text x="378" y="202" text-anchor="middle" fill="#465e71" font-size="18" font-weight="400">智能体</text>
+<text x="530" y="176" text-anchor="middle" fill="#16344e" font-size="21" font-weight="700">冻结预测</text>
+<text x="530" y="202" text-anchor="middle" fill="#465e71" font-size="18" font-weight="400">数值程序输出</text>
+<text x="692" y="176" text-anchor="middle" fill="#16344e" font-size="21" font-weight="700">两值比较</text>
+<text x="692" y="202" text-anchor="middle" fill="#465e71" font-size="18" font-weight="400">按预定判据</text>
+<text x="863" y="176" text-anchor="middle" fill="#16344e" font-size="21" font-weight="700">科学判定</text>
+<text x="863" y="202" text-anchor="middle" fill="#465e71" font-size="18" font-weight="400">依据证据</text>
+<path d="M692 215V243H134V269" fill="none" stroke="#ae431e" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M134 271l-4.05 -9.0l8.1 0.0Z" fill="#ae431e" stroke="#ae431e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="294" y="224" width="244" height="37" rx="0" fill="#f7fafc" stroke="none" stroke-width="1"/>
+<text x="416" y="249" text-anchor="middle" fill="#ae431e" font-size="20" font-weight="700">若出现差异</text>
+<path d="M260 299H313 M506 299H609 M609 299V117H645" fill="none" stroke="#ae431e" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M320 299l-9.0 4.05l0.0 -8.1Z" fill="#ae431e" stroke="#ae431e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M647 117l-9.0 4.05l0.0 -8.1Z" fill="#ae431e" stroke="#ae431e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="609" cy="243" r="6" fill="#f7fafc" stroke="none" stroke-width="1"/>
+<path d="M609 223V255" fill="none" stroke="#ae431e" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="135" y="294" text-anchor="middle" fill="#ae431e" font-size="19" font-weight="600">智能体提出并修订</text>
+<text x="135" y="319" text-anchor="middle" fill="#ae431e" font-size="19" font-weight="600">竞争假设</text>
+<text x="410" y="294" text-anchor="middle" fill="#ae431e" font-size="18" font-weight="600">构造反例</text>
+<text x="410" y="319" text-anchor="middle" fill="#ae431e" font-size="18" font-weight="600">针对性检验</text>
+<text x="863" y="260" text-anchor="middle" fill="#127464" font-size="18" font-weight="700">部分支持</text>
+<text x="863" y="286" text-anchor="middle" fill="#127464" font-size="18" font-weight="700">或未决</text>
+<path d="M863 216V231" fill="none" stroke="#127464" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M863 236l-4.05 -9.0l8.1 0.0Z" fill="#127464" stroke="#127464" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 348H874" fill="none" stroke="#cfdee6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="27" y="382" text-anchor="start" fill="#127464" font-size="19" font-weight="700">独立复核者</text>
+<text x="242" y="382" text-anchor="start" fill="#16344e" font-size="18" font-weight="500">复查来源、输入与结果，保留首次失败记录。</text>
+<path d="M801 375H933V117H908" fill="none" stroke="#127464" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M903 117l9.0 -4.05l0.0 8.1Z" fill="#127464" stroke="#127464" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

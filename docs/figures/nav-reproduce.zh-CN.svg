@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="25" viewBox="0 0 132 25" lang="zh-CN" role="img" aria-labelledby="title desc">
+<title id="title">本地复跑</title>
+<desc id="desc">本地复跑</desc>
+<g font-family="Segoe UI, Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="132" height="25" rx="5" fill="#127464" stroke="none" stroke-width="1"/>
+<path d="M9 7L15 12L9 17 M17 18H26" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="17.6" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="600">本地复跑</text>
+</g>
+</svg>

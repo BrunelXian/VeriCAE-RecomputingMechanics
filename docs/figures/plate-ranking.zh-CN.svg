@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="342" viewBox="0 0 960 342" lang="zh-CN" role="img" aria-labelledby="title desc">
+<title id="title">换一个参照，排名就会反转</title>
+<desc id="desc">受拉含孔板。CST 更接近印刷值，Q8 更接近该模型的连续解估计。</desc>
+<g font-family="Segoe UI, Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="960" height="342" rx="0" fill="#f7fafc" stroke="none" stroke-width="1"/>
+<text x="202" y="39" text-anchor="middle" fill="#16344e" font-size="25" font-weight="700">单向受拉  ·  d/W = 0.7</text>
+<path d="M412 26V316" fill="none" stroke="#cfdee6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="444" y="39" text-anchor="start" fill="#16344e" font-size="24" font-weight="700">Kt 的绝对相对差</text>
+<rect x="67" y="103" width="240" height="120" rx="0" fill="#d7e6f4" stroke="#315f91" stroke-width="2.5"/>
+<circle cx="187" cy="163" r="42" fill="#f7fafc" stroke="#315f91" stroke-width="2.5"/>
+<path d="M55 163H319 M187 89V237" fill="none" stroke="#465e71" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 5 2 5"/>
+<path d="M157.3 192.7L216.7 133.3" fill="none" stroke="#16344e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M157.3 192.7l4 -10l6 6Z" fill="#16344e" stroke="#16344e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M216.7 133.3l-4 10l-6 -6Z" fill="#16344e" stroke="#16344e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="168" y="150" text-anchor="middle" fill="#16344e" font-size="19" font-weight="600">d</text>
+<path d="M67 111H31 M307 111H343" fill="none" stroke="#315f91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30 111l10.0 -4.5l0.0 9.0Z" fill="#315f91" stroke="#315f91" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M344 111l-10.0 4.5l0.0 -9.0Z" fill="#315f91" stroke="#315f91" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M67 137H31 M307 137H343" fill="none" stroke="#315f91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30 137l10.0 -4.5l0.0 9.0Z" fill="#315f91" stroke="#315f91" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M344 137l-10.0 4.5l0.0 -9.0Z" fill="#315f91" stroke="#315f91" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M67 163H31 M307 163H343" fill="none" stroke="#315f91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30 163l10.0 -4.5l0.0 9.0Z" fill="#315f91" stroke="#315f91" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M344 163l-10.0 4.5l0.0 -9.0Z" fill="#315f91" stroke="#315f91" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M67 189H31 M307 189H343" fill="none" stroke="#315f91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30 189l10.0 -4.5l0.0 9.0Z" fill="#315f91" stroke="#315f91" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M344 189l-10.0 4.5l0.0 -9.0Z" fill="#315f91" stroke="#315f91" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M67 215H31 M307 215H343" fill="none" stroke="#315f91" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30 215l10.0 -4.5l0.0 9.0Z" fill="#315f91" stroke="#315f91" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M344 215l-10.0 4.5l0.0 -9.0Z" fill="#315f91" stroke="#315f91" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="187" y="79" text-anchor="middle" fill="#315f91" font-size="20" font-weight="600">100 MPa</text>
+<path d="M318 103H368M318 223H368M363 109V217" fill="none" stroke="#465e71" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M363 104l4.05 9.0l-8.1 0.0Z" fill="#465e71" stroke="#465e71" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M363 222l-4.05 -9.0l8.1 0.0Z" fill="#465e71" stroke="#465e71" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="385" y="170" text-anchor="middle" fill="#16344e" font-size="19" font-weight="600">W</text>
+<circle cx="187" cy="121" r="4.8" fill="#127464" stroke="#ffffff" stroke-width="1.7"/>
+<circle cx="187" cy="205" r="4.8" fill="#127464" stroke="#ffffff" stroke-width="1.7"/>
+<text x="202" y="267" text-anchor="middle" fill="#465e71" font-size="18" font-weight="500">含孔板示意  ·  平面应力</text>
+<text x="202" y="305" text-anchor="middle" fill="#16344e" font-size="20" font-weight="600">Kt = 孔缘轴向应力峰值 / 100 MPa</text>
+<path d="M513 91v72" fill="none" stroke="#465e71" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M513 215v72" fill="none" stroke="#465e71" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="513" y="317" text-anchor="middle" fill="#465e71" font-size="18" font-weight="500">0</text>
+<path d="M572 91v72" fill="none" stroke="#cfdee6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M572 215v72" fill="none" stroke="#cfdee6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="572" y="317" text-anchor="middle" fill="#465e71" font-size="18" font-weight="500">0.5</text>
+<path d="M631 91v72" fill="none" stroke="#cfdee6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M631 215v72" fill="none" stroke="#cfdee6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="631" y="317" text-anchor="middle" fill="#465e71" font-size="18" font-weight="500">1</text>
+<path d="M690 91v72" fill="none" stroke="#cfdee6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M690 215v72" fill="none" stroke="#cfdee6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="690" y="317" text-anchor="middle" fill="#465e71" font-size="18" font-weight="500">1.5</text>
+<path d="M749 91v72" fill="none" stroke="#cfdee6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M749 215v72" fill="none" stroke="#cfdee6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="749" y="317" text-anchor="middle" fill="#465e71" font-size="18" font-weight="500">2</text>
+<path d="M808 91v72" fill="none" stroke="#cfdee6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M808 215v72" fill="none" stroke="#cfdee6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="808" y="317" text-anchor="middle" fill="#465e71" font-size="18" font-weight="500">2.5</text>
+<text x="832" y="317" text-anchor="middle" fill="#465e71" font-size="18" font-weight="500">%</text>
+<text x="444" y="76" text-anchor="start" fill="#465e71" font-size="20" font-weight="600">论文印刷值  6.92</text>
+<text x="933" y="76" text-anchor="end" fill="#315f91" font-size="20" font-weight="700">CST 更近</text>
+<text x="444" y="115" text-anchor="start" fill="#315f91" font-size="20" font-weight="700">CST</text>
+<path d="M513 108H808" fill="none" stroke="#cfdee6" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M513 108H542.4398" fill="none" stroke="#315f91" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<path d="M542.4398 99l9 16h-18Z" fill="#315f91" stroke="#315f91" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="933" y="115" text-anchor="end" fill="#315f91" font-size="21" font-weight="700">0.24949%</text>
+<text x="444" y="153" text-anchor="start" fill="#127464" font-size="20" font-weight="700">Q8</text>
+<path d="M513 146H808" fill="none" stroke="#cfdee6" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M513 146H751.1642" fill="none" stroke="#127464" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="743.6642" y="138.5" width="15" height="15" rx="1" fill="#127464" stroke="none" stroke-width="1"/>
+<text x="933" y="153" text-anchor="end" fill="#127464" font-size="21" font-weight="700">2.01834%</text>
+<text x="444" y="200" text-anchor="start" fill="#465e71" font-size="20" font-weight="600">连续解估计  ≈ 7.058951</text>
+<text x="933" y="200" text-anchor="end" fill="#127464" font-size="20" font-weight="700">Q8 更近</text>
+<text x="444" y="239" text-anchor="start" fill="#315f91" font-size="20" font-weight="700">CST</text>
+<path d="M513 232H808" fill="none" stroke="#cfdee6" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M513 232H774.1355" fill="none" stroke="#315f91" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<path d="M774.1355 223l9 16h-18Z" fill="#315f91" stroke="#315f91" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="933" y="239" text-anchor="end" fill="#315f91" font-size="21" font-weight="700">2.21301%</text>
+<text x="444" y="277" text-anchor="start" fill="#127464" font-size="20" font-weight="700">Q8</text>
+<path d="M513 270H808" fill="none" stroke="#cfdee6" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M513 270H514.2009" fill="none" stroke="#127464" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="506.70090000000005" y="262.5" width="15" height="15" rx="1" fill="#127464" stroke="none" stroke-width="1"/>
+<text x="933" y="277" text-anchor="end" fill="#127464" font-size="21" font-weight="700">0.01018%</text>
+</g>
+</svg>

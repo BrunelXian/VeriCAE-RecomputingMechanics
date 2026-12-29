@@ -1,54 +1,57 @@
-# VeriCAE 计算力学复核
+# VeriCAE · Recomputing Mechanics
 
-[English](README.md) · [run001 结果](reports/run001/REPORT.md) · [离线页面](reports/run001/index.html) · [技术目录](docs/technology/README.md) · [维护手册](docs/maintenance/izsha.md)
+**智能体主导的计算力学复算与验证** · [English](README.md)
 
-## EC001 · 两行数据复跑交接
+[![孔板研究](docs/figures/nav-plate.zh-CN.svg)](docs/case-studies/plate.zh-CN.md) [![梁频数据](docs/figures/nav-beam.zh-CN.svg)](reports/run001/frequencies.csv) [![研究流程](docs/figures/nav-workflow.zh-CN.svg)](#智能体如何检验一项主张) [![本地复跑](docs/figures/nav-reproduce.zh-CN.svg)](#本地复跑)
 
-在仓库根目录打开 PowerShell，把 `$py` 设为已核验的 Python 3.12 绝对路径，执行 `& $py -I -B -X utf8 tools/ec001.py`。只用标准库和合成数据。程序拒收同长度错件，核对场位置，签收正确结果，再通过输入换版使旧结果失效。打开打印的 `decision.json` 可查原判定、工单和当前状态。
+## 仿真越接近论文，就越可靠吗？
 
-[操作和发布说明](docs/evolution/EC001/README.md) · [账本恢复](docs/evolution/EC001/ledger.md) · [科研判定](docs/evolution/EC001/science.md) · [一篇论文一条主线程](docs/maintenance/paper-start.md)
+揭盲后复查同一块含孔板，三角形单元（CST）算出的应力集中系数与印刷值相差约 0.25%，加密四边形单元（Q8）相差约 2.02%。改用同一理想化模型的连续解估计作参照，**排名反转了**。
 
-EC001 入口不求解。下方独立的 run001 演示和历史全套测试包含数值求解。遇到超差先查来源、转录、版本、单位和观测量，再决定是否调查模型和收敛性。
+[![在孔径比 0.7 下，CST 和 Q8 对印刷值的偏差分别为 0.24949% 和 2.01834%，对连续解估计的偏差分别为 2.21301% 和 0.01018%。](docs/figures/plate-ranking.zh-CN.svg)](docs/figures/plate-ranking.zh-CN.svg)
 
-## run001 的结果
+*两种网格采用相同的双对称端面牵引条件。网格与应力恢复方法均有变化，无法把排名反转单独归因于单元阶次。* [孔板研究与计算依据](docs/case-studies/plate.zh-CN.md)
 
-首个案例检查 [Lai、Chen、Hsu 2008 年论文](https://doi.org/10.3970/cmes.2008.034.087)中的均匀悬臂梁特例。核读者看过参考值，根据原文录入第 105 页 Present 列与参数。求解器从模型重新计算无量纲频率 λ = √Ω。判据为印刷六位小数的半个末位，即绝对差不超过 0.0000005。
+**首轮预测得到部分支持。** 建模智能体在看到七个参考值前冻结了预测。六项通过 2% 筛查，联合扰动预测值和印刷值后仍有五项稳定相容。改变端部约束也能改变判定，原作者的具体约束仍未知。
 
-- 表 1 的 n = 30 列主项 6/6、扩展 3/3 相容。表 2 仅 9/15 相容，5 项偏低、1 项偏高。[24 项逐格数据](reports/run001/frequencies.csv)保留数值区间和差值。尚缺作者逐阶输出、截断和停机记录，无法确定六处超差的成因。
-- 已知故障组把梁截面宽高交换，端挠度从 5.580357 变为 22.321429 mm，支反力和力矩不变。检测后由 3 张工单增至 7 张，另建作业完成修正，首次失败仍可追溯。另有一维稳态导热基准。
-- 工作进程在求解结束、提交之前受控退出。重启进程复用解析结果，只重领取一次求解，旧实例迟交被拒。[核验数据](reports/run001/checks.json)保留状态变化。
-- 首轮研究由宿主分派 68 张研究工单，其中 52 张为追加任务。工单数量不能推算并行对话数。原文理解、开放式研究决策和原生智能体调用仍依赖宿主。公开演示只执行本地计算和规则驱动的调查。
-- 158 组模型的 562 阶频率采用另一套连续梁误差判据，不能与印刷值相容率混计。全篇论文尚未复现。
+## 六项梁频率偏差仍未解释
+
+针对带端部刚体的均匀悬臂梁，智能体重建振动模型，按模态逐项核对所选的 *Present* 列。原文核读者看过目标值。
+
+[![24 项无量纲频率中，表 1 的 9 项均在印刷精度窗内，表 2 的 15 项有 9 项在窗内、5 项偏低、1 项偏高。](docs/figures/beam-residuals.zh-CN.svg)](docs/figures/beam-residuals.zh-CN.svg)
+
+*每点代表一个模态，阴影带为 λ = √Ω 的印刷精度窗 ±0.0000005，即末位的一半。* [24 项逐格数据](reports/run001/frequencies.csv) · [参数与方法](reports/run001/REPORT.md)
+
+**部分支持。** 表 1 在 n = 30 时所选 9 项全部相容。表 2 的 15 项中有 9 项相容，5 项偏低，1 项偏高。缺少作者的逐阶停机记录，无法把差异归因于某个特定错误。
+
+## 智能体如何检验一项主张
+
+研究人员设定问题和边界，宿主调度原生智能体。智能体明确观测量、重建模型、质疑原有假设。数值程序负责计算预测，独立复核者另查来源、输入与结果。
+
+[![从文献主张、观测量、建模与预测冻结，到比较和判定。孔板参考值由另一条路径保管。发现差异后，提出竞争假设并重新检验。](docs/figures/investigation.zh-CN.svg)](docs/figures/investigation.zh-CN.svg)
+
+*孔板研究按协作约定隔离参考值，梁研究的参考值可见。两项研究都允许保留未决差异。* [比较判据](docs/evolution/EC001/science.md)
+
+一次针对孔板的检查只把板长从 200 改为 300 mm，连续解估计就落入了 2% 窗口。仅凭吻合程度，无法反推作者采用的模型。[查看反例](docs/case-studies/plate.zh-CN.md#哪些条件会改变判定)
+
+## 证据
+
+| 可用范围 | 可核查内容 |
+|---|---|
+| 直接查看 | [梁研究报告](reports/run001/REPORT.md) · [模型](inputs/P01.json) · [比较记录](reports/run001/checks.json) · [证据索引](reports/run001/claims.json) |
+| 本地复跑 | [无求解器交接](docs/evolution/EC001/README.md) · [梁数值演示与测试](docs/reproduction/README.zh-CN.md) |
+| 仅有摘要 | [孔板研究](docs/case-studies/plate.zh-CN.md)。完整模型、网格和执行记录未随附，两项研究都只核对了论文的部分结果。 |
 
 ## 本地复跑
 
-完整克隆或解压仓库，进入项目根目录。使用已核验的 Python 3.12 和标准库。首次运行下面的 PowerShell 命令，按提示输入解释器的完整路径。启动器自动创建无 pip 的项目环境，已有环境优先，损坏的环境会被保留。后续只需运行 `.\RUN_DEMO.cmd`。
+先把 `$py` 设为已核验的 Python 3.12 解释器绝对路径，在仓库根目录用 PowerShell 执行无求解器检查。
 
 ```powershell
-$env:VERICAE_PYTHON = (Resolve-Path -LiteralPath (Read-Host "Full path to a verified Python 3.12 executable")).Path
-& $env:VERICAE_PYTHON -B -I -c "import sys, venv, sqlite3, fractions, hashlib; print(sys.executable, sys.version)"
-if ($LASTEXITCODE -ne 0) { throw "Interpreter check failed" }
-.\RUN_DEMO.cmd
-if ($LASTEXITCODE -ne 0) { throw "Demo failed" }
+& $py -I -B -X utf8 tools/ec001.py
 ```
 
-每次新建一个演示目录，路径打印到终端。打开该目录的 index.html 查看新结果。后生成的随机变参组会变化，正式研究编号仍是 run001。GitHub 直接阅读 Markdown，离线网页请从完整克隆中打开。
+按终端提示打开 `decision.json`，查看输入换版后已签收结果如何失效。这个合成示例只演示一次交接。[完整指南](docs/reproduction/README.zh-CN.md)另列数值求解路径，并说明哪些决策仍需宿主参与。
 
-## 复查与重建报告
+[孔板论文 · Fethallah 与 Deghboudj（2022）](https://doi.org/10.18280/rcma.320503) · [梁论文 · Lai、Chen 与 Hsu（2008）](https://doi.org/10.3970/cmes.2008.034.087)
 
-```powershell
-$py = (Resolve-Path .\.venv\Scripts\python.exe).Path
-& $py -B -I -c "import sys, sqlite3, tomllib, unittest; print(sys.executable, sys.version)"
-$batch = Get-ChildItem -Directory -Path .\runs -Filter 'demo-*' | Sort-Object Name -Descending | Select-Object -First 1
-$summary = Join-Path $batch.FullName 'summary.json'
-& $py -B -E -s -X utf8 tools/check_public.py $summary --probe
-& $py -B -E -s -X utf8 tools/render_report.py $summary
-& $py -B -E -s -X utf8 -m unittest discover -s tests -v
-& $py -B -E -s -X utf8 tools/check_registry.py
-& $py -B -E -s -X utf8 -m src.catalog
-& $py -B -E -s -X utf8 -m src.offline
-```
-
-首个脚本直接核对数值判定、签收和恢复记录。附加的 `--probe` 只在新副本改变一阶参考值，检查唯一异常、调查建议和实际证据。频谱超差会给出建议，基准梁异常可自动增派。第二个脚本在内存重建并核对报告，审定后可追加 `--write` 生成公开文件。随后运行公开测试、技术目录、主张索引和链接核验。
-
-公开测试使用可发放的输入或临时夹具。需要私有研究记录、历史数据库和封存件的测试单独保留。历史审查意见仅约束当时的版本。公开树中不附私有记录及论文全文，原文来源、参数、边界与许可见[文献记录](inputs/P01.json)。
+相关项目 · [VeriCAE 研究框架](https://github.com/BrunelXian/VeriCAE) · [RL-LAM-ScanOpt 增材制造优化](https://github.com/BrunelXian/RL-LAM-ScanOpt)
