@@ -12,6 +12,10 @@
 
 先看 [TECH-0128](#tech-0128) 的输出。它用 [场收件](#tech-0126) 拒绝错件，按[位置与分量](#tech-0127) 核对正常件，再对已签收的旧版读数做[数值判定](#tech-0125)。最后[换版](#tech-0003)，用[账本](#tech-0006)确认旧结果不再可用。
 
+## 检索与复算
+
+公开阶段用 [TECH-0130](#tech-0130) 查经验和撤回条件，按[使用说明](../evolution/usage.md)选择视图。冻结前由隔离区外的协调者只取固定盲测响应。经授权后用 [TECH-0131](#tech-0131) 在私有目录留存候选。复算悬臂梁低载图见 [TECH-0129](#tech-0129)。
+
 ## 按目标查找
 
 在仓库根目录按首页准备 Python 3.12。以下 PowerShell 示例中的 `$py` 是虚拟环境解释器的绝对路径，`$summary` 指向按首页演示生成的 summary.json。下方另列的 run001 历史实验和测试可能发起本地数值求解。只做离线交接时使用上面的单条命令。
@@ -32,9 +36,13 @@
 
 **离线交接与判定**　[区分交付、稳定性与数值相容](#tech-0125) · [绑定场导出与工单尝试](#tech-0126) · [按位置核验场值和分量](#tech-0127) · [复跑合成场交接与换版](#tech-0128)
 
+**离线观测复算**　[核对悬臂梁低载反例](#tech-0129)
+
+**项目经验**　[检索带证据的项目经验](#tech-0130) · [留存和撤回待审经验](#tech-0131)
+
 ## 如何解读
 
-共 56 项公开能力。未列的历史编号继续保留。每项摘要覆盖所列源码、示例和验证文件。验证说明的范围限于所列版本与场景。run001 的历史结果不代表 EC001 重新求解。宿主提供原生委派，研究者核读原文和选择主张。签收成功、数值相容和论文主张获得支持分别判断。
+共 59 项公开能力。未列的历史编号继续保留。每项摘要覆盖所列源码、示例和验证文件。验证说明的范围限于所列版本与场景。run001 的历史结果不代表 EC001 重新求解。宿主提供原生委派，研究者核读原文和选择主张。签收成功、数值相容和论文主张获得支持分别判断。
 
 <a id="tech-0001"></a>
 ### TECH-0001　按依赖派工
@@ -809,11 +817,11 @@
 
 在交付前核对技术登记与变更。已实现 · 目录自检 · 可按条件复用 · 公开
 
-- 来源　项目自研，run001，EC001 修订。维护者 Izsha-001。
-- 输入为技术记录、已分配编号上限、保留号段、角色、实现、测试及示例。输出为漏登记、路径与内容一致性检查。
+- 来源　项目自研，run001，EC001 与 EC002 修订。维护者 Izsha-001。
+- 输入为技术记录、已分配编号上限、保留号段、角色、项目 Skill、实现、测试及示例。输出为漏登记、路径与内容一致性检查。
 - 调用 `tools/check_registry.py:check`。源码见 [check_registry.py](../../tools/check_registry.py)。
 - 最小示例　[izsha.toml](../../.codex/agents/izsha.toml)、[evolution_chamber.toml](../../.codex/agents/evolution_chamber.toml)
-- 验证　[check_registry.py](../../tools/check_registry.py)。静态检查覆盖稳定编号、退役替代关系、角色、源码、示例和本地链接。失败判据为漏登记、编号重复或丢失、占用保留号、退役替代无效、摘要不符或断链。
+- 验证　[check_registry.py](../../tools/check_registry.py)、[test_registry_scope.py](../../tests/test_registry_scope.py)。静态检查覆盖稳定编号、退役替代关系、角色、源码、技能文件、示例和本地链接。失败判据为漏登记、未知 Skill 文件、编号重复或丢失、占用保留号、退役替代无效、摘要不符或断链。
 - 范围　通用流程。新能力分配未占用的下一编号并同步 issued_through，退役保留原号，替代项须为有效条目或 null。角色配置检查不验证宿主加载。摘要用于一致性核对，无法认证发布者或科研结论。
 
 ```powershell
@@ -930,4 +938,52 @@
 
 ```powershell
 & $py -I -B -X utf8 tools/ec001.py
+```
+
+<a id="tech-0129"></a>
+### TECH-0129　核对悬臂梁低载反例
+
+在同一构形上比较两个反算载荷与给定参照，复生成双语低载图。已实现 · 冻结观测复算及负例 · 低载示例 · 公开
+
+- 来源　项目自研，run003 P04 观测与 EC002 离线小例。维护者 Izsha-001。
+- 输入为19 个冻结构形，含端角（rad）、无量纲载荷 q、水平投影 X 与竖向挠度 Y。输出为两项带符号的相对误差（%）与双语 SVG 核对结果，--write 另行覆盖两张图。
+- 调用 `tools/low_load.py:replay`。源码见 [low_load.py](../../tools/low_load.py)。
+- 最小示例　[low-load.csv](../../inputs/low-load.csv)、[run003.md](../../docs/case-studies/run003.md)、[run003.zh-CN.md](../../docs/case-studies/run003.zh-CN.md)、[low-load.svg](../../docs/figures/low-load.svg)、[low-load.zh-CN.svg](../../docs/figures/low-load.zh-CN.svg)
+- 验证　[test_low_load.py](../../tests/test_low_load.py)。端角 5° 时两式分别高估 0.405034% 和 0.432191%，7 项测试通过。失败判据为输入字节或位置异常、反例缺失、任一误差绝对值未超过 0.4% 或图文失配。
+- 范围　同一悬臂构形的非零载荷，用已存观测检验连续外推。复用时另行确定变量、定义域、相对误差分母和取位规则，重建样本及独立校验值。不重求平衡、不重核整张表、不估计全域最大值。
+
+```powershell
+& $py -I -B -X utf8 tools/low_load.py
+```
+
+<a id="tech-0130"></a>
+### TECH-0130　检索带证据的项目经验
+
+核对公开记录及依赖，按阶段和问题查询，标明适用域、禁用条件与证据漂移。已实现 · 检索与反例测试 · 按条件检索 · 公开
+
+- 来源　项目自研，EC002。维护者 Izsha-001。
+- 输入为项目经验库、技术目录中有效的 TECH 编号、公开证据、阶段、视图和检索词。单位沿用各条记录。输出为JSON 格式的命中、限制、证据与回执。冻结前只给固定空响应。
+- 调用 `.agents/skills/vericae-evolution/scripts/experience.py:catalogue`。源码见 [experience.py](../../.agents/skills/vericae-evolution/scripts/experience.py)、[experience.json](../../docs/evolution/experience.json)、[SKILL.md](../../.agents/skills/vericae-evolution/SKILL.md)、[openai.yaml](../../.agents/skills/vericae-evolution/agents/openai.yaml)。
+- 最小示例　[usage.md](../../docs/evolution/usage.md)、[README.md](../../docs/evolution/README.md)、[AGENTS.md](../../AGENTS.md)、[paper-start.md](../../docs/maintenance/paper-start.md)、[izsha.md](../../docs/maintenance/izsha.md)
+- 验证　[test_experience.py](../../tests/test_experience.py)、[test_experience_examples.py](../../tests/test_experience_examples.py)。15 条记录中 8 条有限适用、7 条提示，公开中英文检索、盲测固定响应、冲突及失效传播均有测试。失败判据为证据漂移未降级、关系错误未拒绝、盲测泄露普通内容或只读查询写入文件。
+- 范围　逻辑隔离下的公开检索。需按原证据区分有限适用与待核提示。新条目补来源和正常对照，按版本指明前提、撤回条件与依赖，发布前执行 check。匹配不判断单位或上下文。命中不授权采用、发布或接触隔离材料，宿主自动发现另验。
+
+```powershell
+& $py -I -B -X utf8 .agents/skills/vericae-evolution/scripts/experience.py query --stage release -- "发布前如何核对撤回？"
+```
+
+<a id="tech-0131"></a>
+### TECH-0131　留存和撤回待审经验
+
+在显式指定的独立私有目录记录候选、审阅与撤回事件，按原字段区分重试与新提交。已实现 · 私有事件演练 · 按条件记录 · 公开
+
+- 来源　项目自研，EC002。维护者 Izsha-001。
+- 输入为克隆外的受控绝对目录、九个非空文本字段或已有候选 ID 与事件依据。物理量与单位按原文保留。输出为私有追加事件、候选标识、是否新建和当前状态。示例仅在临时目录写演练件。
+- 调用 `.agents/skills/vericae-evolution/scripts/experience.py:record_event`。源码见 [experience.py](../../.agents/skills/vericae-evolution/scripts/experience.py)。
+- 最小示例　[usage.md](../../docs/evolution/usage.md)
+- 验证　[test_experience.py](../../tests/test_experience.py)。临时目录演练覆盖重复提交、原始单位差异、历史格式兼容、审阅和撤回。失败判据为不同单位被合并、相同重试重写、撤回后仍返回、无效或库内路径获准。
+- 范围　单一写入者管理的私有待审单，不改公开经验库。在已授权的独立目录使用 submit、review 和 withdraw，保留初判与撤回理由。旧格式摘要不能认证原拼写，工具不核实身份、不代签或改变科研判据。
+
+```powershell
+& $py -B -E -s -X utf8 -m unittest tests.test_experience.Private.test_append_only_lifecycle
 ```

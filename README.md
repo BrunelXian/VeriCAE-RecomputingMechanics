@@ -2,7 +2,17 @@
 
 **Agent-led reproduction and verification in computational mechanics** · [简体中文](README.zh-CN.md)
 
-[![Plate study](docs/figures/nav-plate.svg)](docs/case-studies/plate.md) [![Beam data](docs/figures/nav-beam.svg)](reports/run001/frequencies.csv) [![Workflow](docs/figures/nav-workflow.svg)](#how-agents-test-a-claim) [![Reproduce](docs/figures/nav-reproduce.svg)](#reproduce)
+[![Three studies](docs/figures/nav-studies.svg)](docs/case-studies/run003.md) [![Plate study](docs/figures/nav-plate.svg)](docs/case-studies/plate.md) [![Beam data](docs/figures/nav-beam.svg)](reports/run001/frequencies.csv) [![Reproduce](docs/figures/nav-reproduce.svg)](#reproduce)
+
+## Can every tabulated point pass while a continuous error bound fails?
+
+**Yes.** For a bent cantilever, both load formulas stay within 0.4% at all 16 positive loads in the tables. At an unlisted tip angle of **5°**, the horizontal projection gives a load **0.405034%** too high and the vertical deflection gives one **0.432191%** too high.
+
+[![Low-load check. At 5°, the horizontal and vertical fits both exceed the dashed 0.4% line before the first positive table entry.](docs/figures/low-load.svg)](docs/figures/low-load.svg)
+
+*Relative error is undefined at zero load. We tested whether the table-based observation holds below the first positive load.* [P04 · Check the 5° example](docs/case-studies/run003.md#p04)
+
+**Two more comparisons** · [P03 · Centre crack](docs/case-studies/run003.md#p03) matched 2 of 7 printed stress intensity factors. [P05 · Moving front](docs/case-studies/run003.md#p05) tracked the similarity solution closely yet missed all 32 VSG-FEM print windows.
 
 ## Does a closer match to the paper mean a better simulation?
 
@@ -34,23 +44,32 @@ Researchers set the question and limits. A host assigns work to AI agents. They 
 
 One test of the plate result changed only the model length from 200 to 300 mm. The continuum estimate then fell inside the 2% window. That explains why agreement alone cannot identify the authors’ model. [See the counterexample](docs/case-studies/plate.md#what-can-change-the-verdict)
 
+### Check prior experience
+
+Before using a previous result, check the quantity, units and exclusions. The [project Skill](.agents/skills/vericae-evolution/SKILL.md) searches public records with English or Chinese terms. [Usage and examples in Chinese](docs/evolution/usage.md) cover missing evidence, conflicts and withdrawals. A match suggests checks to run. It does not authorise a decision.
+
+For a blind prediction, keep the repository outside the prediction workspace. Only a separate coordinator should request the fixed blind response. The public example below is for use after the prediction is frozen.
+
 ## Evidence
 
 | Access | What you can check |
 |---|---|
+| Three studies | [Low-load example](docs/case-studies/run003.md#p04) · [Crack and front summaries](docs/case-studies/run003.md) · [Workflow](#how-agents-test-a-claim) |
 | Read now | [Beam report](reports/run001/REPORT.md) · [Model](inputs/P01.json) · [Comparison records](reports/run001/checks.json) · [Evidence index](reports/run001/claims.json) |
 | Run locally | [Solver-free handoff](docs/evolution/EC001/README.md) · [Numerical beam demo and tests](docs/reproduction/README.md) |
-| Summary only | [Plate study](docs/case-studies/plate.md). The full model, meshes and execution records are outside this release. Neither study establishes whole-paper replication. |
+| Summary only | [Plate study](docs/case-studies/plate.md). The full model, meshes and execution records are outside this release. All studies here check selected results only. |
 
 ## Reproduce
 
-For a solver-free check, set `$py` to a verified Python 3.12 executable’s absolute path. Run this in PowerShell at the repository root.
+For these solver-free checks, set `$py` to a verified Python 3.12 executable’s absolute path. Run these commands in PowerShell at the repository root.
 
 ```powershell
+& $py -I -B -X utf8 tools/low_load.py
 & $py -I -B -X utf8 tools/ec001.py
+& $py -I -B -X utf8 .agents/skills/vericae-evolution/scripts/experience.py query --stage diagnosis -- 'Can we check the entire interval?'
 ```
 
-Open the printed path to `decision.json` to see how a revised input invalidates an accepted result. This synthetic example exercises one handoff. The [full guide](docs/reproduction/README.md) separates it from numerical solves and explains which decisions still require a host.
+The first command checks the low-load example and both figures. The second simulates one handoff. Open the printed path to `decision.json` to see how a revised input invalidates an accepted result. The third retrieves EX-009, a hint about sampling. Read its conditions before using it. The [full guide](docs/reproduction/README.md) separates it from numerical solves and explains which decisions still require a host.
 
 [Plate paper · Fethallah & Deghboudj (2022)](https://doi.org/10.18280/rcma.320503) · [Beam paper · Lai, Chen & Hsu (2008)](https://doi.org/10.3970/cmes.2008.034.087)
 

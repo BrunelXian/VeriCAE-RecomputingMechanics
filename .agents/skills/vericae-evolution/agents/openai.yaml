@@ -1,0 +1,3 @@
+interface:
+  display_name: "VeriCAE 进化腔"
+  short_description: "检索力学复算的已知反例、证据边界和最小验证，提交待审经验"

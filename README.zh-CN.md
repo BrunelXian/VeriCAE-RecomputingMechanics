@@ -2,7 +2,17 @@
 
 **智能体主导的计算力学复算与验证** · [English](README.md)
 
-[![孔板研究](docs/figures/nav-plate.zh-CN.svg)](docs/case-studies/plate.zh-CN.md) [![梁频数据](docs/figures/nav-beam.zh-CN.svg)](reports/run001/frequencies.csv) [![研究流程](docs/figures/nav-workflow.zh-CN.svg)](#智能体如何检验一项主张) [![本地复跑](docs/figures/nav-reproduce.zh-CN.svg)](#本地复跑)
+[![三篇新研究](docs/figures/nav-studies.zh-CN.svg)](docs/case-studies/run003.zh-CN.md) [![孔板研究](docs/figures/nav-plate.zh-CN.svg)](docs/case-studies/plate.zh-CN.md) [![梁频数据](docs/figures/nav-beam.zh-CN.svg)](reports/run001/frequencies.csv) [![本地复跑](docs/figures/nav-reproduce.zh-CN.svg)](#本地复跑)
+
+## 所有表点都达标，表点之间还会超限吗？
+
+**会。** 用悬臂梁的变形反推载荷，两式在表内 16 个正载点的误差均未超过 0.4%。但在表中未列的端角 **5°** 处，水平投影式高估了 **0.405034%**，竖向挠度式高估了 **0.432191%**。
+
+[![低载段检验。在首个正载表点之前，水平式和竖向式在端角 5° 时均越过 0.4% 虚线。](docs/figures/low-load.zh-CN.svg)](docs/figures/low-load.zh-CN.svg)
+
+*零载时相对误差无定义。原文结合表格讨论精度。我们检验这项表内观察能否推广到首个正载表点以下。* [P04 · 复算 5° 反例](docs/case-studies/run003.zh-CN.md#p04)
+
+**另两项比较** · [P03 · 中心裂纹](docs/case-studies/run003.zh-CN.md#p03)的七项应力强度因子有两项落在印刷取位窗内。[P05 · 移动前沿](docs/case-studies/run003.zh-CN.md#p05)紧贴相似解，但 32 项都未落入 VSG-FEM 的印刷取位窗。
 
 ## 仿真越接近论文，就越可靠吗？
 
@@ -34,23 +44,32 @@
 
 一次针对孔板的检查只把板长从 200 改为 300 mm，连续解估计就落入了 2% 窗口。仅凭吻合程度，无法反推作者采用的模型。[查看反例](docs/case-studies/plate.zh-CN.md#哪些条件会改变判定)
 
+### 查阅既有经验
+
+复用旧结论前，先核对观测量、单位和排除条件。[项目 Skill](.agents/skills/vericae-evolution/SKILL.md) 支持中英文检索。[使用说明与示例](docs/evolution/usage.md)列出证据缺失、冲突与撤回的处理办法。命中可提示应做的检查，不能作为采纳授权。
+
+盲算时将仓库置于预测工作区以外，由独立协调者只取固定的盲测响应。下方公开检索示例适用于预测冻结之后。
+
 ## 证据
 
 | 可用范围 | 可核查内容 |
 |---|---|
+| 三篇研究 | [悬臂梁低载小例](docs/case-studies/run003.zh-CN.md#p04) · [裂纹与前沿摘要](docs/case-studies/run003.zh-CN.md) · [研究流程](#智能体如何检验一项主张) |
 | 直接查看 | [梁研究报告](reports/run001/REPORT.md) · [模型](inputs/P01.json) · [比较记录](reports/run001/checks.json) · [证据索引](reports/run001/claims.json) |
 | 本地复跑 | [无求解器交接](docs/evolution/EC001/README.md) · [梁数值演示与测试](docs/reproduction/README.zh-CN.md) |
-| 仅有摘要 | [孔板研究](docs/case-studies/plate.zh-CN.md)。完整模型、网格和执行记录未随附，两项研究都只核对了论文的部分结果。 |
+| 仅有摘要 | [孔板研究](docs/case-studies/plate.zh-CN.md)。完整模型、网格和执行记录未随附，本站各项研究都只核对了论文的部分结果。 |
 
 ## 本地复跑
 
 先把 `$py` 设为已核验的 Python 3.12 解释器绝对路径，在仓库根目录用 PowerShell 执行无求解器检查。
 
 ```powershell
+& $py -I -B -X utf8 tools/low_load.py
 & $py -I -B -X utf8 tools/ec001.py
+& $py -I -B -X utf8 .agents/skills/vericae-evolution/scripts/experience.py query --stage diagnosis -- '表点全部通过能保证整个范围吗？'
 ```
 
-按终端提示打开 `decision.json`，查看输入换版后已签收结果如何失效。这个合成示例只演示一次交接。[完整指南](docs/reproduction/README.zh-CN.md)另列数值求解路径，并说明哪些决策仍需宿主参与。
+第一条命令核对低载反例与双语图。第二条命令演示一次交接。按终端提示打开 `decision.json`，查看输入换版后已签收结果如何失效。第三条命令检索到 EX-009，这是一条关于采样的提示，需另读适用范围。[完整指南](docs/reproduction/README.zh-CN.md)另列数值求解路径，并说明哪些决策仍需宿主参与。
 
 [孔板论文 · Fethallah 与 Deghboudj（2022）](https://doi.org/10.18280/rcma.320503) · [梁论文 · Lai、Chen 与 Hsu（2008）](https://doi.org/10.3970/cmes.2008.034.087)
 

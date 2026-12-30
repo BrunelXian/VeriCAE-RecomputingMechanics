@@ -1727,13 +1727,14 @@
         ".codex/agents/evolution_chamber.toml"
       ],
       "tests": [
-        "tools/check_registry.py"
+        "tools/check_registry.py",
+        "tests/test_registry_scope.py"
       ],
       "example": "& $py -B -E -s -X utf8 tools/check_registry.py",
-      "inputs": "技术记录、已分配编号上限、保留号段、角色、实现、测试及示例",
+      "inputs": "技术记录、已分配编号上限、保留号段、角色、项目 Skill、实现、测试及示例",
       "output": "漏登记、路径与内容一致性检查",
-      "failure": "漏登记、编号重复或丢失、占用保留号、退役替代无效、摘要不符或断链",
-      "origin": "项目自研，run001，EC001 修订",
+      "failure": "漏登记、未知 Skill 文件、编号重复或丢失、占用保留号、退役替代无效、摘要不符或断链",
+      "origin": "项目自研，run001，EC001 与 EC002 修订",
       "owner": "Izsha-001",
       "dependencies": "Python 3.12 标准库",
       "scope": "通用流程",
@@ -1743,8 +1744,8 @@
       "validation": "目录自检",
       "reuse": "可按条件复用",
       "visibility": "公开",
-      "result": "静态检查覆盖稳定编号、退役替代关系、角色、源码、示例和本地链接",
-      "sha256": "8b176e597608be2b3c0baa881bf5dcb19339c87972c06de026379bac93a984ca"
+      "result": "静态检查覆盖稳定编号、退役替代关系、角色、源码、技能文件、示例和本地链接",
+      "sha256": "f8c96cc4ec77d8c4f3f5c2d09a019413d1ab1c11d4c311ec664625fb9c552938"
     },
     {
       "id": "TECH-0050",
@@ -1983,11 +1984,119 @@
       "visibility": "公开",
       "result": "错件被拒，峰值与 9 MPa 的绝对差在 0.001 MPa 内，换版后为 ready 且当前结果为空",
       "sha256": "aa565009287fb590ab412a03e625087b023c6ed657bf13cd9f6f300b1beb1fed"
+    },
+    {
+      "id": "TECH-0129",
+      "name": "核对悬臂梁低载反例",
+      "area": "离线观测复算",
+      "purpose": "在同一构形上比较两个反算载荷与给定参照，复生成双语低载图",
+      "entry": "tools/low_load.py:replay",
+      "sources": [
+        "tools/low_load.py"
+      ],
+      "examples": [
+        "inputs/low-load.csv",
+        "docs/case-studies/run003.md",
+        "docs/case-studies/run003.zh-CN.md",
+        "docs/figures/low-load.svg",
+        "docs/figures/low-load.zh-CN.svg"
+      ],
+      "tests": [
+        "tests/test_low_load.py"
+      ],
+      "example": "& $py -I -B -X utf8 tools/low_load.py",
+      "inputs": "19 个冻结构形，含端角（rad）、无量纲载荷 q、水平投影 X 与竖向挠度 Y",
+      "output": "两项带符号的相对误差（%）与双语 SVG 核对结果，--write 另行覆盖两张图",
+      "failure": "输入字节或位置异常、反例缺失、任一误差绝对值未超过 0.4% 或图文失配",
+      "origin": "项目自研，run003 P04 观测与 EC002 离线小例",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "scope": "同一悬臂构形的非零载荷，用已存观测检验连续外推",
+      "adaptation": "复用时另行确定变量、定义域、相对误差分母和取位规则，重建样本及独立校验值",
+      "limitations": "不重求平衡、不重核整张表、不估计全域最大值",
+      "implementation": "已实现",
+      "validation": "冻结观测复算及负例",
+      "reuse": "低载示例",
+      "visibility": "公开",
+      "result": "端角 5° 时两式分别高估 0.405034% 和 0.432191%，7 项测试通过",
+      "sha256": "15c9240bfb9352eb1b9860b74b0215548cfb553b0ceadd14b35eeb72a66f1bf2"
+    },
+    {
+      "area": "项目经验",
+      "origin": "项目自研，EC002",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "implementation": "已实现",
+      "visibility": "公开",
+      "id": "TECH-0130",
+      "name": "检索带证据的项目经验",
+      "purpose": "核对公开记录及依赖，按阶段和问题查询，标明适用域、禁用条件与证据漂移",
+      "entry": ".agents/skills/vericae-evolution/scripts/experience.py:catalogue",
+      "sources": [
+        ".agents/skills/vericae-evolution/scripts/experience.py",
+        "docs/evolution/experience.json",
+        ".agents/skills/vericae-evolution/SKILL.md",
+        ".agents/skills/vericae-evolution/agents/openai.yaml"
+      ],
+      "examples": [
+        "docs/evolution/usage.md",
+        "docs/evolution/README.md",
+        "AGENTS.md",
+        "docs/maintenance/paper-start.md",
+        "docs/maintenance/izsha.md"
+      ],
+      "tests": [
+        "tests/test_experience.py",
+        "tests/test_experience_examples.py"
+      ],
+      "example": "& $py -I -B -X utf8 .agents/skills/vericae-evolution/scripts/experience.py query --stage release -- \"发布前如何核对撤回？\"",
+      "inputs": "项目经验库、技术目录中有效的 TECH 编号、公开证据、阶段、视图和检索词。单位沿用各条记录",
+      "output": "JSON 格式的命中、限制、证据与回执。冻结前只给固定空响应",
+      "failure": "证据漂移未降级、关系错误未拒绝、盲测泄露普通内容或只读查询写入文件",
+      "scope": "逻辑隔离下的公开检索。需按原证据区分有限适用与待核提示",
+      "adaptation": "新条目补来源和正常对照，按版本指明前提、撤回条件与依赖，发布前执行 check",
+      "limitations": "匹配不判断单位或上下文。命中不授权采用、发布或接触隔离材料，宿主自动发现另验",
+      "validation": "检索与反例测试",
+      "reuse": "按条件检索",
+      "result": "15 条记录中 8 条有限适用、7 条提示，公开中英文检索、盲测固定响应、冲突及失效传播均有测试",
+      "sha256": "5d37a638fcf209cd73f91a9a71d4d3d816258f7aca9af269b7249458361c14ec"
+    },
+    {
+      "area": "项目经验",
+      "origin": "项目自研，EC002",
+      "owner": "Izsha-001",
+      "dependencies": "Python 3.12 标准库",
+      "implementation": "已实现",
+      "visibility": "公开",
+      "id": "TECH-0131",
+      "name": "留存和撤回待审经验",
+      "purpose": "在显式指定的独立私有目录记录候选、审阅与撤回事件，按原字段区分重试与新提交",
+      "entry": ".agents/skills/vericae-evolution/scripts/experience.py:record_event",
+      "sources": [
+        ".agents/skills/vericae-evolution/scripts/experience.py"
+      ],
+      "examples": [
+        "docs/evolution/usage.md"
+      ],
+      "tests": [
+        "tests/test_experience.py"
+      ],
+      "example": "& $py -B -E -s -X utf8 -m unittest tests.test_experience.Private.test_append_only_lifecycle",
+      "inputs": "克隆外的受控绝对目录、九个非空文本字段或已有候选 ID 与事件依据。物理量与单位按原文保留",
+      "output": "私有追加事件、候选标识、是否新建和当前状态。示例仅在临时目录写演练件",
+      "failure": "不同单位被合并、相同重试重写、撤回后仍返回、无效或库内路径获准",
+      "scope": "单一写入者管理的私有待审单，不改公开经验库",
+      "adaptation": "在已授权的独立目录使用 submit、review 和 withdraw，保留初判与撤回理由",
+      "limitations": "旧格式摘要不能认证原拼写，工具不核实身份、不代签或改变科研判据",
+      "validation": "私有事件演练",
+      "reuse": "按条件记录",
+      "result": "临时目录演练覆盖重复提交、原始单位差异、历史格式兼容、审阅和撤回",
+      "sha256": "36e50f0928ee37a238dd5501836bb3dea0390b93c88817361e8edb33687669bc"
     }
   ],
   "retired": [],
-  "edition": "EC001",
-  "issued_through": 128,
+  "edition": "EC002",
+  "issued_through": 131,
   "reserved_ranges": [
     [
       53,

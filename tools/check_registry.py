@@ -27,9 +27,19 @@ def require(ok, message):
 def files():
     """Include untracked implementations. Do not traverse local runs or VCS state."""
     for folder, folders, names in ROOT.walk():
-        folders[:] = sorted(x for x in folders if x not in (IGNORED if folder == ROOT else {"__pycache__", ".pytest_cache"}))
+        ignored = IGNORED if folder == ROOT else {"__pycache__", ".pytest_cache"}
+        if folder.is_relative_to(ROOT / '.agents' / 'skills'):
+            ignored = set()  # Inspect hidden skill folders too, including extensionless scripts.
+        folders[:] = sorted(x for x in folders if x not in ignored)
         for name in sorted(names):
             yield folder / name
+
+
+def needs_record(p):
+    if p.is_relative_to(ROOT / '.agents' / 'skills'):
+        return not (p.parent.name == '__pycache__' and p.suffix == '.pyc')
+    return (p.suffix.lower() in CODE or p == ROOT / 'docs/evolution/experience.json' or
+            (p.is_relative_to(ROOT / 'inputs') and p.suffix in ('.csv', '.json')))
 
 
 def path(name):
@@ -83,6 +93,10 @@ def render(records, retired):
              '先看 [TECH-0128](#tech-0128) 的输出。它用 [场收件](#tech-0126) 拒绝错件，按'
              '[位置与分量](#tech-0127) 核对正常件，再对已签收的旧版读数做[数值判定](#tech-0125)。'
              '最后[换版](#tech-0003)，用[账本](#tech-0006)确认旧结果不再可用。', '',
+             '## 检索与复算', '',
+             '公开阶段用 [TECH-0130](#tech-0130) 查经验和撤回条件，按[使用说明](../evolution/usage.md)选择视图。'
+             '冻结前由隔离区外的协调者只取固定盲测响应。经授权后用 [TECH-0131](#tech-0131) 在私有目录留存候选。'
+             '复算悬臂梁低载图见 [TECH-0129](#tech-0129)。', '',
              '## 按目标查找', '',
              '在仓库根目录按首页准备 Python 3.12。以下 PowerShell 示例中的 `$py` 是虚拟环境解释器的绝对路径，`$summary` 指向按首页演示生成的 summary.json。'
              '下方另列的 run001 历史实验和测试可能发起本地数值求解。只做离线交接时使用上面的单条命令。', '']
@@ -154,7 +168,7 @@ def check(write=False):
                 nodes = found[0].body
         require(signature(r) == r['sha256'], 'material changed, review evidence for ' + r['id'])
     public = list(files())
-    missing = [p.relative_to(ROOT).as_posix() for p in public if (p.suffix.lower() in CODE or (p.is_relative_to(ROOT / 'inputs') and p.suffix in ('.csv', '.json')))
+    missing = [p.relative_to(ROOT).as_posix() for p in public if needs_record(p)
                and p.relative_to(ROOT).as_posix() not in owned]
     require(not missing, 'unregistered implementation or input ' + ', '.join(missing))
     for name in ('izsha', 'evolution_chamber'):

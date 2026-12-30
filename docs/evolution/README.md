@@ -12,3 +12,7 @@
 - 改科研假设、阈值、判据和自动评分需 Abathur 决策。完成交接后停止，保存下次恢复点。
 
 [EC001 对照与复用](EC001/README.md) · [技术目录](../technology/README.md)
+
+## 先查进化腔
+
+调用 [$vericae-evolution](../../.agents/skills/vericae-evolution/SKILL.md) 或按[离线查询与回写](usage.md)使用 CLI。用 index 从[版本化记录](experience.json)生成当前摘要。开题前总控查资源，冻结前仅隔离区外取盲测响应，分歧和增援前核反例，独立审查先封题，收尾回写，发布前核撤回与技术归属。每次只在私有区留回执。无常驻线程也能只读查公开材料，候选留待进化腔恢复后处理。
